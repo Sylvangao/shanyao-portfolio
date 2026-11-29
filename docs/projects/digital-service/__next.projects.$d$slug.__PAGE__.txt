@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[54,["976","static/chunks/976-8ac312c900b1ab78.js","419","static/chunks/app/projects/%5Bslug%5D/page-39935b7cbd9e6b27.js"],"ProjectDetailClient"]
+2:I[54,["976","static/chunks/976-0b9e9e07dd739c89.js","419","static/chunks/app/projects/%5Bslug%5D/page-6996191a700a7df8.js"],"ProjectDetailClient"]
 3:I[1683,[],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"project":{"slug":"digital-service","en":"Digital service","zh":"数字化服务","labels":["Website","Product"],"tone":"green"}}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"4CvsnwdZDyreNFXGzNKCr"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"project":{"slug":"digital-service","en":"Digital service","zh":"数字化服务","labels":["Website","Product"],"tone":"green"}}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"DiFfwGocxJZHil9oWyAVC"}
 5:null
