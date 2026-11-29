@@ -29,7 +29,7 @@
 .yunji-back {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   color: #727278;
   font-size: 14px;
   margin-bottom: 32px;
@@ -49,7 +49,7 @@
 .yunji-hero h1 {
   margin: 0;
   font-size: clamp(90px, 11vw, 156px);
-  letter-spacing: -0.065em;
+  letter-spacing: var(--display-title-tracking);
   font-weight: 650;
   line-height: 1.03;
 }
@@ -58,10 +58,30 @@
   margin-top: 24px;
   font-size: clamp(36px, 4.8vw, 68px);
   font-weight: 400;
-  letter-spacing: -0.045em;
+  letter-spacing: var(--display-title-tracking);
   line-height: 1.17;
   max-width: 1100px;
   text-wrap: balance;
+}
+.yunji-hero {
+  container-type: inline-size;
+}
+.yunji-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.22em;
+  font-size: min(140px, 7cqw);
+  white-space: nowrap;
+}
+.yunji-case[lang='zh-CN'] .yunji-title-row {
+  font-size: min(156px, 10cqw);
+}
+.yunji-title-context {
+  font-size: inherit;
+  font-weight: 300;
+  letter-spacing: inherit;
+  line-height: inherit;
 }
 .yunji-case[lang='zh-CN'] .yunji-hero h1 {
   letter-spacing: -0.045em;
@@ -71,11 +91,22 @@
   font-weight: 450;
 }
 .yunji-intro {
-  max-width: 820px;
+  max-width: none;
   margin: 36px 0 64px;
   font-size: clamp(17px, 1.5vw, 21px);
   color: #606067;
   line-height: 1.8;
+}
+.yunji-intro > p {
+  margin: 0 0 20px;
+}
+.yunji-intro > p:last-child {
+  margin-bottom: 0;
+}
+.project-detail-page .project-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .yunji-facts {
   display: grid;
@@ -86,9 +117,17 @@
   border-top: 1px solid #17171717;
 }
 .yunji-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12px;
   color: #83838a;
   margin-bottom: 12px;
+}
+.yunji-fact-icon {
+  width: 19px;
+  height: 19px;
+  flex: none;
 }
 .yunji-facts dd {
   font-size: 14px;
@@ -130,13 +169,16 @@
 .yunji-case [data-reveal-surface]:not([data-revealed='true']) {
   opacity: 0;
 }
+.yunji-case .yunji-index {
+  width: calc(100% - 40px);
+  max-width: 1180px;
+}
 .yunji-index {
-  position: sticky;
-  top: 100px;
+  position: relative;
   z-index: 8;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
   padding: 16px 24px;
   margin-top: 52px;
   margin-bottom: 100px;
@@ -149,6 +191,7 @@
 .yunji-index a {
   padding: 8px 12px;
   display: inline-flex;
+  justify-content: center;
   align-items: center;
   gap: 12px;
   color: #606067;
@@ -179,7 +222,7 @@
   font-size: clamp(30px, 3vw, 43px);
   line-height: 1.35;
   font-weight: 550;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--display-title-tracking);
   white-space: pre-line;
   text-wrap: balance;
 }
@@ -212,7 +255,7 @@
 .yunji-pillars h3 {
   font-size: 25px;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--display-title-tracking);
   margin: 30px 0 12px;
 }
 .yunji-pillars p {
@@ -255,7 +298,7 @@
   line-height: 1.4;
   font-weight: 500;
   margin: 0 0 20px;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--display-title-tracking);
 }
 .yunji-decision > p:last-child {
   color: #777386;
@@ -337,9 +380,6 @@
     grid-template-columns: repeat(2, 1fr);
     row-gap: 24px;
   }
-  .yunji-index {
-    top: 94px;
-  }
 }
 @media (max-width: 600px) {
   .yunji-width {
@@ -385,7 +425,6 @@
     margin-top: 0;
   }
   .yunji-index {
-    top: 83px;
     margin-top: 30px;
     margin-bottom: 56px;
     padding: 9px 8px;
@@ -467,6 +506,123 @@
     opacity: 1;
   }
   .yunji-return svg {
+    transition: none;
+  }
+}
+
+/* One sticky shell exchanges its contents when the inline index reaches it. */
+.yunji-case .site-header[data-case-nav] > :is(.wordmark, .page-tabs, .language-switch) {
+  transition:
+    opacity 240ms ease,
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 320ms;
+}
+.yunji-case .site-header[data-case-nav='true'] > :is(.wordmark, .page-tabs, .language-switch) {
+  opacity: 0;
+  translate: 0 -10px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.header-case-navigation {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  padding: 0 26px;
+  opacity: 0;
+  translate: 0 12px;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    translate 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 340ms;
+}
+.site-header[data-case-nav='true'] .header-case-navigation {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 90ms;
+}
+.header-case-back {
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: #727278;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.header-case-links {
+  display: contents;
+}
+.header-case-links a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #727278;
+  transition: color 200ms;
+}
+.header-case-links a:last-child {
+  justify-content: flex-end;
+}
+.header-case-links a[aria-current='location'],
+.header-case-links a:hover,
+.header-case-back:hover {
+  color: #171717;
+}
+.header-case-links a[aria-current='location'] {
+  font-weight: 600;
+}
+.header-case-number {
+  font-size: 10px;
+  color: #a1a1a8;
+}
+.yunji-case:has(.site-header[data-case-nav='true']) .yunji-index {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .yunji-case .yunji-index {
+    width: calc(100% - 16px);
+  }
+  .header-case-navigation {
+    padding-inline: 12px;
+  }
+  .header-case-number {
+    display: none;
+  }
+  .header-case-links a,
+  .header-case-back {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .header-case-navigation {
+    padding-inline: 8px;
+  }
+  .header-case-back {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .header-case-back svg {
+    width: 14px;
+    height: 14px;
+  }
+  .header-case-links a {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yunji-case .site-header[data-case-nav] > :is(.wordmark, .page-tabs, .language-switch),
+  .header-case-navigation {
     transition: none;
   }
 }

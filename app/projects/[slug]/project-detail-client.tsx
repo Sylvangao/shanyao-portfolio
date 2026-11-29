@@ -2,25 +2,22 @@
 
 import { useLanguage } from '../../use-language';
 import { TextReveal } from '../../text-reveal';
+import { ProjectBack, ProjectMeta } from '../project-chrome';
+import type { Project } from '../../project-data';
 import { SiteHeader } from '../../site-header';
 
-export function ProjectDetailClient({
-  project,
-}: {
-  project: { en: string; zh: string; tone: string };
-}) {
+export function ProjectDetailClient({ project }: { project: Project }) {
   const lang = useLanguage();
   const zh = lang === 'zh';
   return (
     <main className="project-detail-page" lang={zh ? 'zh-CN' : 'en'}>
-      <SiteHeader active="work" lang={lang} />
+      <SiteHeader active="work" lang={lang} languagePath={`/projects/${project.slug}/`} />
       <section className="project-detail-hero">
-        <a href={`../../work/?lang=${lang}`} className="project-back">
-          <TextReveal>{zh ? '← 返回作品集' : '← Back to portfolio'}</TextReveal>
-        </a>
-        <p>
-          <TextReveal delay={100}>{zh ? '项目案例' : 'Case study'}</TextReveal>
-        </p>
+        <ProjectBack href={`../../work/?lang=${lang}`} className="project-back" zh={zh} />
+        <ProjectMeta
+          company={zh ? (project.companyZh ?? project.company) : project.company}
+          period={project.period}
+        />
         <h1>
           <TextReveal delay={200}>{zh ? project.zh : project.en}</TextReveal>
         </h1>

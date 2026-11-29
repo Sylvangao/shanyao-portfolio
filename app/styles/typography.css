@@ -1,0 +1,5 @@
+/* English headings share the homepage display tracking across all pages. */
+main[lang='en'] :is(h1, h2, h3, .focus-title, .yunji-title-row, .yunji-title-context),
+main[lang='en'] .yunji-hero h1 > span:last-child {
+  letter-spacing: var(--display-title-tracking);
+}

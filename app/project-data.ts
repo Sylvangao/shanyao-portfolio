@@ -1,8 +1,11 @@
-type Project = {
+export type Project = {
   slug: string;
   en: string;
   zh: string;
   tone: string;
+  company?: string;
+  companyZh?: string;
+  period?: string;
   cover?: string;
   coverLayout?: 'bleed';
   labels: string[];
@@ -11,6 +14,9 @@ type Project = {
 export const projects: readonly Project[] = [
   {
     slug: 'yunji',
+    company: 'TENCENT',
+    companyZh: '腾讯',
+    period: '2023—2025',
     cover: '/projects/yunji/cover.webp',
     coverLayout: 'bleed',
     en: 'Yunji · Content collaboration',

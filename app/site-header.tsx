@@ -1,36 +1,74 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TextReveal } from './text-reveal';
 import { observeScroll } from './motion/runtime';
+
+export type CaseNavigation = {
+  triggerId: string;
+  links: readonly { id: string; zh: string; en: string }[];
+};
 
 export function SiteHeader({
   active,
   lang,
   languagePath,
+  caseNavigation,
 }: {
   active: 'work' | 'resume';
   lang: 'zh' | 'en';
   languagePath?: string;
+  caseNavigation?: CaseNavigation;
 }) {
   const headerRef = useRef<HTMLElement>(null);
+  const [caseMode, setCaseMode] = useState(false);
+  const [chapter, setChapter] = useState('');
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
     return observeScroll(() => {
       header.dataset.compact = `${window.scrollY > 10}`;
+      if (!caseNavigation) return;
+      const trigger = document.getElementById(caseNavigation.triggerId);
+      const edge = header.getBoundingClientRect().bottom;
+      setCaseMode(!!trigger && trigger.getBoundingClientRect().top <= edge + 16);
+      let current = caseNavigation.links[0]?.id ?? '';
+      for (const link of caseNavigation.links) {
+        const section = document.getElementById(link.id);
+        if (!section) continue;
+        // Anchor scrolling stops at scroll-margin-top. Use that same boundary
+        // for scroll tracking so a completed jump activates its own chapter.
+        const anchorOffset = parseFloat(getComputedStyle(section).scrollMarginTop) || edge;
+        if (section.getBoundingClientRect().top <= anchorOffset + 2) current = link.id;
+      }
+      setChapter(current);
     });
-  }, []);
+  }, [caseNavigation]);
   const suffix = lang === 'zh' ? '?lang=zh' : '?lang=en';
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   return (
-    <header ref={headerRef} className="site-header shape-header">
-      <a className="wordmark" href={`${basePath}/work/${suffix}`} aria-label="Shanyao work">
+    <header
+      ref={headerRef}
+      className="site-header shape-header"
+      data-case-nav={caseNavigation ? caseMode : undefined}
+    >
+      <a
+        inert={caseMode}
+        aria-hidden={caseMode || undefined}
+        className="wordmark"
+        href={`${basePath}/work/${suffix}`}
+        aria-label="Shanyao work"
+      >
         <b>
           <TextReveal>Shanyao</TextReveal>
         </b>
       </a>
-      <nav className={`page-tabs active-${active}`} aria-label="Primary navigation">
+      <nav
+        inert={caseMode}
+        aria-hidden={caseMode || undefined}
+        className={`page-tabs active-${active}`}
+        aria-label="Primary navigation"
+      >
         <span className="tab-glider" aria-hidden="true" />
         <a
           className={active === 'work' ? 'active' : ''}
@@ -51,6 +89,8 @@ export function SiteHeader({
       </nav>
       <a
         className="language-switch"
+        inert={caseMode}
+        aria-hidden={caseMode || undefined}
         href={`${basePath}${languagePath ?? `/${active === 'work' ? 'work' : 'resume'}/`}?lang=${lang === 'zh' ? 'en' : 'zh'}`}
         aria-label={lang === 'zh' ? 'Switch to English' : '切换到中文'}
       >
@@ -62,6 +102,39 @@ export function SiteHeader({
           <TextReveal delay={200}>中</TextReveal>
         </span>
       </a>
+      {caseNavigation && (
+        <nav
+          className="header-case-navigation"
+          inert={!caseMode}
+          aria-hidden={!caseMode || undefined}
+          aria-label={lang === 'zh' ? '项目导航' : 'Project navigation'}
+        >
+          <a className="header-case-back" href={`${basePath}/work/${suffix}`}>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M16 10H4m5-5-5 5 5 5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>{lang === 'zh' ? '全部作品' : 'All projects'}</span>
+          </a>
+          <div className="header-case-links">
+            {caseNavigation.links.map((link, index) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                aria-current={chapter === link.id ? 'location' : undefined}
+              >
+                <span className="header-case-number">0{index + 1}</span>
+                {lang === 'zh' ? link.zh : link.en}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

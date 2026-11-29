@@ -151,8 +151,8 @@ export const yunjiChapters = [
         'The team built the early core capabilities in roughly six months and put them into internal use. I continued through detailed design, engineering collaboration and acceptance reviews, refining tasks, database views, comments, page width and side panels. By June 2024, the project covered its core scenarios and had completed internal enterprise validation.',
       ],
       [
-        '2025 年 1 月，云迹与原乐享融合，形成乐享 2.0 MVP。后续整体设计陆续移交设计中心，我更多负责移动端及部分功能体验。',
-        'In January 2025, Yunji merged with the existing Lexiang product to form the Lexiang 2.0 MVP. Overall design ownership gradually moved to the design center; my later scope focused more on mobile and selected feature experiences.',
+        'MVP 版本在事业部内部达成产品目标后，云迹升级为事业部重点项目。2025 年 1 月，腾讯乐享以云迹为核心升级至 2.0 MVP。我持续负责 PC 编辑器及全部 Block、任务系统、消息系统与智能表格等核心模块，同时负责移动端产品设计与用户体验，并搭建完整的移动端数据看板。',
+        'After the MVP met its product goals within the business unit, Yunji became a priority initiative. In January 2025, Tencent Lexiang evolved into the 2.0 MVP with Yunji at its core. I continued to design the PC editor and all its blocks, tasks, messaging and databases, while owning mobile product design and user experience and building a comprehensive mobile data dashboard.',
       ],
     ],
     image: 'S04',

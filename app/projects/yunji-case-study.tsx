@@ -1,13 +1,28 @@
 'use client';
 
+import { IconUser, IconTools, IconUsers, IconCalendar } from '@tabler/icons-react';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { SiteFooter } from '../site-footer';
 import { TextReveal } from '../text-reveal';
+import { ProjectBack, ProjectMeta } from './project-chrome';
 import { yunjiChapters } from './yunji-content';
 
 type Copy = readonly [string, string];
+function FactIcon({ index }: { index: number }) {
+  const Icon = [IconUser, IconTools, IconUsers, IconCalendar][index];
+  return <Icon className="yunji-fact-icon" size={19} stroke={1.5} aria-hidden="true" />;
+}
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const caseNavigation = {
+  triggerId: 'yunji-index',
+  links: [
+    { id: 'context', zh: '项目背景', en: 'Context' },
+    { id: 'workspace', zh: '设计展开', en: 'Design' },
+    { id: 'tasks', zh: '关键取舍', en: 'Trade-offs' },
+    { id: 'delivery', zh: '落地与反思', en: 'Delivery' },
+  ],
+};
 function Arrow({ back = false }: { back?: boolean }) {
   return (
     <svg
@@ -58,7 +73,6 @@ function Figure({
       </a>
       <figcaption>
         <TextReveal granularity="line">{caption[zh ? 0 : 1]}</TextReveal>
-        <span aria-hidden="true">↗</span>
       </figcaption>
     </figure>
   );
@@ -71,33 +85,55 @@ export function YunjiCaseStudy() {
   const back = `${basePath}/work/?lang=${lang}`;
   return (
     <main id="top" className="project-detail-page yunji-case" lang={zh ? 'zh-CN' : 'en'}>
-      <SiteHeader active="work" lang={lang} languagePath="/projects/yunji/" />
+      <SiteHeader
+        active="work"
+        lang={lang}
+        languagePath="/projects/yunji/"
+        caseNavigation={caseNavigation}
+      />
       <div className="yunji-ambient" aria-hidden="true" />
       <header className="yunji-hero yunji-width">
-        <a href={back} className="yunji-back">
-          <Arrow back />
-          <TextReveal>{zh ? '全部作品' : 'All projects'}</TextReveal>
-        </a>
-        <p className="yunji-eyebrow">
-          <TextReveal delay={80}>
-            {zh ? '腾讯 · 企业内容协作 · 2023—2025' : 'TENCENT · CONTENT COLLABORATION · 2023—2025'}
-          </TextReveal>
-        </p>
+        <ProjectBack href={back} className="yunji-back" zh={zh} />
+        <ProjectMeta
+          company={zh ? '腾讯' : 'TENCENT'}
+          period="2023—2025"
+          className="yunji-eyebrow"
+        />
         <h1>
-          <TextReveal delay={140}>{zh ? '云迹' : 'Yunji'}</TextReveal>
+          <span className="yunji-title-row">
+            <TextReveal delay={140}>{zh ? '云迹' : 'Yunji'}</TextReveal>
+            <span className="yunji-title-context">
+              <TextReveal delay={180}>{zh ? '腾讯乐享 2.0' : 'Tencent Lexiang 2.0'}</TextReveal>
+            </span>
+          </span>
           <span>
             <TextReveal delay={220}>
               {zh ? '让内容，连接协作。' : 'Where content meets collaboration.'}
             </TextReveal>
           </span>
         </h1>
-        <p className="yunji-intro">
-          <TextReveal delay={300} granularity="line">
-            {zh
-              ? '独立完成企业内容协作产品的早期体验设计，将文档、任务与智能表格组织进统一的工作空间，支持内部孵化与后续产品演进。'
-              : 'Designing an enterprise collaboration product from its earliest stage—bringing documents, tasks and databases into one workspace, from internal incubation to the next chapter of Lexiang.'}
-          </TextReveal>
-        </p>
+        <div className="yunji-intro">
+          {[
+            [
+              '云迹是腾讯事业部内部孵化的企业内容协作产品。我作为项目早期唯一的产品设计师，独立完成信息架构、交互与 UI 等全部产品设计。',
+              'Yunji began as an internally incubated enterprise content collaboration product at Tencent. As its sole early-stage product designer, I independently delivered all product design, from information architecture and interaction design to UI.',
+            ],
+            [
+              'MVP 版本在事业部内部达成产品目标，项目随后升级为事业部重点项目。腾讯乐享在此基础上，以云迹为核心升级至 2.0 版本。',
+              'The MVP met its product goals within the business unit, and Yunji became a priority initiative. Tencent Lexiang subsequently evolved into version 2.0 with Yunji at its core.',
+            ],
+            [
+              '产品演进阶段，我持续负责 PC 编辑器及全部 Block、任务系统、消息系统与智能表格等核心模块的设计，同时负责移动端产品设计与用户体验，并搭建完整的移动端数据看板。',
+              'As the product evolved, I continued to design the PC editor and its full set of blocks, the task and messaging systems, and databases. I also owned mobile product design and user experience, and built a comprehensive mobile data dashboard.',
+            ],
+          ].map((paragraph, index) => (
+            <p key={paragraph[1]}>
+              <TextReveal delay={300 + index * 80} granularity="line">
+                {copy(paragraph)}
+              </TextReveal>
+            </p>
+          ))}
+        </div>
         <dl className="yunji-facts">
           {[
             [
@@ -116,9 +152,10 @@ export function YunjiCaseStudy() {
               ['核心建设', 'Core build'],
               ['2023.11—2024.06', 'Nov 2023—Jun 2024'],
             ],
-          ].map(([label, value]) => (
+          ].map(([label, value], index) => (
             <div key={label[1]}>
-              <dt>
+              <dt data-reveal-surface>
+                <FactIcon index={index} />
                 <TextReveal delay={350}>{copy(label)}</TextReveal>
               </dt>
               <dd>
@@ -140,18 +177,14 @@ export function YunjiCaseStudy() {
         />
       </div>
       <nav
+        id="yunji-index"
         className="yunji-index yunji-width"
         aria-label={zh ? '案例章节' : 'Case study navigation'}
       >
-        {[
-          ['context', '项目背景', 'Context'],
-          ['workspace', '设计展开', 'Design'],
-          ['tasks', '关键取舍', 'Trade-offs'],
-          ['delivery', '落地与反思', 'Delivery'],
-        ].map(([id, cn, en], i) => (
-          <a href={`#${id}`} key={id}>
+        {caseNavigation.links.map((link, i) => (
+          <a href={`#${link.id}`} key={link.id}>
             <span>0{i + 1}</span>
-            {zh ? cn : en}
+            {zh ? link.zh : link.en}
           </a>
         ))}
       </nav>
@@ -269,8 +302,8 @@ export function YunjiCaseStudy() {
                     '2025.01',
                     '融合乐享 2.0',
                     'Into Lexiang 2.0',
-                    '融合形成 MVP，后续转向移动端及部分功能',
-                    'Merged MVP; later scope shifts to mobile and selected features',
+                    '以云迹为核心升级 2.0，持续负责 PC 核心模块及移动端体验',
+                    'Yunji becomes the core of 2.0; ongoing PC and mobile design',
                   ],
                 ].map(([date, cn, en, desc, descEn]) => (
                   <li key={date} data-reveal-surface>
