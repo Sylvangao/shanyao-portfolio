@@ -175,7 +175,7 @@
   flex-direction: column;
   align-items: center;
   gap: clamp(18px, 2.5vw, 32px);
-  padding: clamp(28px, 5vw, 64px) 20px 0;
+  padding: clamp(28px, 5vw, 64px) 20px clamp(14px, 2.1vw, 32px);
 }
 .yunji-image-brand .yunji-image-logo {
   width: clamp(128px, 19vw, 240px);
