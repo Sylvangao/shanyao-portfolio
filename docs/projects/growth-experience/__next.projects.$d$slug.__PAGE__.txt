@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[54,["976","static/chunks/976-0b9e9e07dd739c89.js","419","static/chunks/app/projects/%5Bslug%5D/page-905eb42640923443.js"],"ProjectDetailClient"]
+2:I[54,["976","static/chunks/976-0b9e9e07dd739c89.js","419","static/chunks/app/projects/%5Bslug%5D/page-fcfdda5b04d8401a.js"],"ProjectDetailClient"]
 3:I[1683,[],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"project":{"slug":"growth-experience","en":"Growth experience","zh":"增长体验","labels":["Product","Growth"],"tone":"amber"}}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"08uMdmA62wBrseVbYLQmt"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"project":{"slug":"growth-experience","en":"Growth experience","zh":"增长体验","labels":["Product","Growth"],"tone":"amber"}}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"h4fOmW29AK6CB5MaiggPP"}
 5:null
