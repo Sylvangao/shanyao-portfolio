@@ -118,25 +118,25 @@ export const yunjiChapters = [
   },
   {
     id: 'tasks',
-    label: ['核心取舍', 'A key trade-off'],
+    label: ['任务闭环', 'Task workflow'],
     title: [
-      '先让任务流转起来，\n再扩展协作规则。',
-      'Make the task flow work.\nThen add complexity.',
+      '从文档中的行动项，\n到企业内任务闭环。',
+      'From action items in documents\nto a connected task workflow.',
     ],
     paragraphs: [
       [
-        '早期规划希望支持执行人、参与者等多种角色，以及更复杂的完成权限与条件。我从 MVP 的角度推动收敛：优先建立容易理解、可以使用的任务流程，而不是让首版承担大量配置成本。',
-        'Early plans included multiple roles and complex completion permissions and conditions. I advocated an MVP approach: prioritize an understandable, usable task flow rather than burdening the first release with extensive configuration.',
+        '会议讨论与协作文档中的行动项，需要落到明确的负责人和执行进度上。我围绕任务创建、下发、处理与跟踪设计流程，让讨论结果转化为可执行、可追踪的任务，形成企业内的协作闭环。',
+        'Action items from meetings and collaborative documents need clear owners and visible progress. I designed task creation, assignment, execution and tracking to turn discussion into actionable work and close the loop within the enterprise.',
       ],
       [
-        '这一阶段围绕创建、通知与执行跟踪组织体验，企业微信联动与通知是重点方向。任务保留来源、负责人、时间和状态，侧栏让用户在当前文档旁查看任务详情。',
-        'The experience centered on task creation, notifications and execution tracking, with WeCom integration and notifications as a priority direction. Tasks retained their source, owner, dates and status, while a side panel kept task details alongside the current document.',
+        '任务跟踪打通企业微信，将任务通知与企业日常沟通衔接起来。任务保留来源文档、负责人、时间和状态，用户可在文档旁的侧栏查看详情与处理进展，让内容上下文与任务执行保持关联。',
+        'Task tracking integrated with WeCom, connecting task notifications with everyday workplace communication. Tasks retained their source document, owner, dates and status, while a side panel kept task details and progress alongside the document, linking execution to its original context.',
       ],
     ],
     image: 'S11',
     caption: [
-      '任务详情与跟踪设计；复杂协作规则留待后续迭代。',
-      'Task details and tracking, with advanced collaboration rules left for later iterations.',
+      '从任务下发到执行跟踪，打通企业微信，形成企业内任务闭环。',
+      'Task assignment and execution tracking, connected through WeCom to close the loop within the enterprise.',
     ],
   },
   {

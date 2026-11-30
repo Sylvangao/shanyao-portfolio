@@ -25,10 +25,14 @@ export const projects: readonly Project[] = [
     tone: 'blue',
   },
   {
-    slug: 'brand-identity',
-    en: 'Brand identity',
-    zh: '品牌焕新',
-    labels: ['Branding', 'Visual design'],
+    slug: 'robot-launch',
+    cover: '/projects/robot-launch/cover-draft.png',
+    company: 'X SQUARE ROBOT',
+    companyZh: '自变量机器人',
+    period: '2026',
+    en: 'X Square Robot · Launch presentation',
+    zh: '自变量机器人 · 发布会演示设计',
+    labels: ['Visual design', 'Presentation', 'Motion'],
     tone: 'coral',
   },
   {

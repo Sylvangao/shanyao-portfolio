@@ -1,3 +1,4 @@
+import { RobotLaunchCaseStudy } from '../robot-launch-case-study';
 import type { Metadata } from 'next';
 import { YunjiCaseStudy } from '../yunji-case-study';
 import { notFound } from 'next/navigation';
@@ -11,6 +12,7 @@ export function generateStaticParams() {
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (slug === 'yunji' || slug === 'product-experience') return <YunjiCaseStudy />;
+  if (slug === 'robot-launch') return <RobotLaunchCaseStudy />;
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
   return <ProjectDetailClient project={project} />;

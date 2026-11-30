@@ -95,7 +95,17 @@ function Figure({
           loading={hero ? 'eager' : 'lazy'}
           decoding="async"
           width={id === 'S01' ? 2800 : 2400}
-          height={id === 'S01' ? 1400 : id === 'S10' ? 1351 : id === 'S11' ? 1348 : 1500}
+          height={
+            id === 'S01'
+              ? 1400
+              : id === 'S03'
+                ? 1222
+                : id === 'S10'
+                  ? 1351
+                  : id === 'S11'
+                    ? 1348
+                    : 1500
+          }
         />
       </a>
       <figcaption>
