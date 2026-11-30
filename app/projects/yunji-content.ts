@@ -36,6 +36,24 @@ export const yunjiChapters = [
     ],
   },
   {
+    id: 'design-system',
+    label: ['设计规范与协作', 'Design foundations & collaboration'],
+    title: [
+      '精简规范，\n让设计与开发高效对齐。',
+      'Lean foundations.\nAligned design and engineering.',
+    ],
+    paragraphs: [
+      [
+        '考虑早期 MVP 的交付节奏，我以最小必要范围建立云迹的设计规范，优先统一颜色、交互状态及常用界面规则。规范服务于当下的核心场景，随产品演进逐步补充，避免在早期投入过重的体系建设。',
+        'For the early MVP, I established a lean set of design guidelines focused on shared colors, interaction states and recurring interface rules. The foundations served immediate core scenarios and expanded with the product, keeping system-building effort proportionate to delivery needs.',
+      ],
+      [
+        '我将颜色等基础样式 Token 化，与开发对齐命名和使用方式；组件层面结合腾讯 TDesign，优先复用可用能力，仅针对业务差异进行补充。在有限投入下，保持设计与实现的一致性，以及跨模块体验的完整性。',
+        'I tokenized foundational styles such as color and aligned their naming and usage with engineering. At the component level, we reused Tencent TDesign wherever suitable and added only what specific business needs required, maintaining consistency between design and implementation across modules.',
+      ],
+    ],
+  },
+  {
     id: 'navigation',
     label: ['信息架构', 'Information architecture'],
     title: ['结构要清楚，\n也要容易被用起来。', 'Clear structure.\nPractical to set up.'],
@@ -162,20 +180,46 @@ export const yunjiChapters = [
     ],
   },
   {
-    id: 'reflection',
-    label: ['回看项目', 'Reflection'],
+    id: 'mobile',
+    label: ['小程序设计与研究', 'Mini program design & research'],
     title: [
-      '新产品的起点，\n未必是一张空白页。',
-      'A new product rarely\nstarts with a blank page.',
+      '从整体体验设计，\n到数据与用户研究。',
+      'From end-to-end design\nto data and user research.',
     ],
     paragraphs: [
       [
-        '首版以直接创建内容为主，导入能力后期才加入。在自己的使用中，我逐渐意识到，企业早已有大量积累：迁移、调整与重新组织已有资料，可能比从空白开始更接近真实起点。',
-        'The first release emphasized creating new content; import capabilities came later. Using the product myself made clear that enterprises already have substantial content. Migrating, adapting and reorganizing it may be a more realistic starting point than a blank page.',
+        '在内部验证与产品方向确认后，项目进一步推进小程序。我负责乐享知识库小程序的整体产品设计与用户体验，并搭建移动端数据看板，持续整理月度使用行为数据。工作不仅覆盖界面与交互，也延伸到上线后的数据建设与体验验证。',
+        'After internal validation and confirmation of the product direction, the project expanded into a mini program. I took responsibility for its overall design and user experience. I also built the mobile data dashboard and maintained monthly usage-behavior records, extending my work beyond interfaces and interactions into post-launch measurement and validation.',
       ],
       [
-        '如果重新开展，我会更早梳理已有内容的来源与迁移任务，用更具体的业务任务检验导航、权限和协作流程。完整的产品能力，需要持续与真实工作中的使用条件对照。',
-        'Starting again, I would map existing content sources and migration tasks earlier, then test navigation, permissions and collaboration against more specific business tasks. A complete feature set must continually be checked against the conditions of real work.',
+        '我输出小程序用户调研报告，围绕高频任务的可用性与易用性展开测试，将数据表现与用户操作中的具体卡点结合，梳理信息层级、团队切换与 AI 提问范围等问题，形成后续优化方向。',
+        'I produced a user research report testing the usability of frequent mini program tasks. Combining task results with observed friction helped identify issues in information hierarchy, team switching and the scope of AI queries, and define directions for further improvement.',
+      ],
+    ],
+  },
+  {
+    id: 'reflection',
+    label: ['回看项目', 'Reflection'],
+    title: [
+      '信息架构的清晰，\n应先于视觉表现。',
+      'Clear information architecture.\nBefore visual expression.',
+    ],
+    paragraphs: [
+      [
+        '上线版本最终保留了“公司—团队空间—知识库—文档”的四层结构。但后续用户访谈发现，许多客户并不需要完整的四层组织方式，区分这些概念本身就带来了较高的学习成本。这也让我更确信早期简化结构的方向：层级应由实际使用需求决定，而不应要求所有客户适应同一套复杂模型。',
+        'The released product retained four levels: company, team space, knowledge base and document. Later user interviews revealed that many customers did not need the full hierarchy, and distinguishing these concepts created a substantial learning burden. This reinforced my earlier direction: hierarchy should follow actual needs, rather than require every customer to adopt the same complex model.',
+      ],
+      [
+        '即使需要保留四层结构，我仍倾向于将全局主导航与知识库目录清晰分开。上线版本将两者合并到同一侧栏，使产品功能入口与知识库内的内容层级混在一起，增加了用户理解知识库与其他功能关系的难度。减少面板数量，并不等于降低认知复杂度。',
+        'Even when four levels are necessary, I still favor separating global navigation from the knowledge-base directory. The released sidebar combined product-level destinations with content hierarchy, making the relationship between knowledge bases and other features harder to understand. Fewer panels do not necessarily mean less cognitive complexity.',
+      ],
+      [
+        '回看这一取舍，我更认可早期方案中“空间切换、全局功能与内容浏览各有边界”的原则。方案仍需解决图标识别与初始配置成本，但这些问题应在清晰的结构上优化。信息架构的清晰应始终优先于视觉上的整合，让用户先理解自己在哪里、内容属于哪里，再追求界面的简洁。',
+        'Looking back, I stand by the early principle of clear boundaries between space switching, global features and content browsing. Icon recognition and setup effort still needed refinement, but those issues should be solved within a clear structure. Users should first understand where they are and where content belongs; visual simplicity should build on that understanding.',
+      ],
+      [
+        '另一个反思是内容迁移。首版主要围绕新建内容展开，导入能力在后期才加入。企业已有大量积累，迁移与重新组织现有资料，往往比从空白开始更贴近真实起点。如果重新开展，我会更早结合迁移任务与客户访谈，验证层级、导航和权限是否真正服务日常工作。',
+        'Content migration was another lesson. The first release centered on creating new content, with import added later. Enterprises already hold substantial knowledge; migrating and reorganizing it is often a more realistic starting point than a blank page. Starting again, I would use migration tasks and customer interviews earlier to validate hierarchy, navigation and permissions against everyday work.',
       ],
     ],
   },

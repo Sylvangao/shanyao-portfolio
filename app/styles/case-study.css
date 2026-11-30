@@ -1,5 +1,6 @@
 /* Yunji is scoped so long-form case layouts cannot alter the home or resume. */
 .yunji-case {
+  --case-media-width: 100%;
   display: flow-root;
   position: relative;
   isolation: isolate;
@@ -7,7 +8,7 @@
   color: var(--ink, #171717);
 }
 .yunji-width {
-  width: min(1280px, calc(100% - 112px));
+  width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
 }
 .yunji-ambient {
@@ -78,6 +79,14 @@
   font-size: min(156px, 10cqw);
 }
 .yunji-title-context {
+  /* The bundled Google Sans starts at 400; use a family with true light weights. */
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    sans-serif;
   font-size: inherit;
   font-weight: 300;
   letter-spacing: inherit;
@@ -165,6 +174,294 @@
 }
 .yunji-opening-image {
   margin-top: 0;
+}
+.yunji-milestones {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 64px;
+}
+.yunji-mobile-evidence {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 40px;
+}
+.yunji-design-foundations {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  margin-bottom: 30px;
+}
+.yunji-design-foundations figure {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 400px;
+  min-width: 0;
+  margin: 0;
+}
+.yunji-guidelines-scroll {
+  display: block;
+  contain: size;
+  min-height: 0;
+  border: 1px solid #e9ecf3;
+  border-radius: 24px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b8c0d2 #f6f8fc;
+  background: #fff;
+}
+.yunji-guidelines-scroll:focus-visible {
+  outline: 2px solid #1a79ff;
+  outline-offset: 3px;
+}
+.yunji-design-foundations img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.yunji-design-foundations figcaption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 12px;
+  color: #88888f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.yunji-token-panel {
+  align-self: stretch;
+  padding: 24px;
+  border-radius: 24px;
+  background: #f6f8fc;
+}
+.yunji-token-panel h3 {
+  margin: 0 0 16px;
+  font-size: clamp(23px, 2.1vw, 28px);
+  line-height: 1.3;
+  font-weight: 550;
+}
+.yunji-token-panel dl {
+  margin: 0;
+}
+.yunji-token-panel dl > div {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e0e5ee;
+}
+.yunji-token-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.yunji-token-panel dt span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #606067;
+}
+.yunji-token-panel code {
+  font-size: 14px;
+}
+.yunji-token-panel dd {
+  margin: 0;
+  font-size: 12px;
+  color: #88888f;
+}
+.yunji-token-panel > p:last-child {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #606067;
+}
+.yunji-token-panel > .yunji-eyebrow {
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .yunji-design-foundations {
+    grid-template-columns: 1fr;
+    row-gap: 54px;
+  }
+  .yunji-design-foundations figure {
+    height: 380px;
+    min-height: 0;
+  }
+}
+.yunji-mobile-summary {
+  align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.yunji-evidence-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  row-gap: 18px;
+  min-width: 0;
+  padding: clamp(24px, 2.5vw, 32px);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #f7f8fc, #f1f4fa);
+  border: 1px solid #e9ecf3;
+}
+.yunji-evidence-card h3 {
+  margin: 0;
+  font-size: clamp(23px, 2.3vw, 30px);
+  line-height: 1.25;
+  font-weight: 550;
+}
+.yunji-evidence-card > p:not(.yunji-eyebrow) {
+  margin: 0;
+  color: #606067;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.yunji-evidence-card > .yunji-eyebrow {
+  margin: 0;
+}
+.yunji-evidence-preview {
+  margin-top: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+}
+.yunji-data-scroll {
+  height: 190px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b8c0d2 #fff;
+}
+.yunji-data-scroll:focus-visible {
+  outline: 2px solid #1a79ff;
+  outline-offset: -2px;
+}
+.yunji-evidence-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.yunji-evidence-preview > span {
+  display: block;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #606067;
+}
+.yunji-research-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.yunji-research-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dce1ec;
+}
+.yunji-research-stats dt {
+  font-size: 13px;
+  color: #606067;
+}
+.yunji-research-stats dd {
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 25px);
+  font-weight: 500;
+  letter-spacing: var(--display-title-tracking);
+}
+.yunji-mobile-evidence .yunji-research-note {
+  font-size: 12px;
+  color: #88888f;
+  line-height: 1.8;
+}
+.yunji-report-preview {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  margin: 0;
+}
+.yunji-report-preview img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0;
+}
+.yunji-report-preview figcaption {
+  margin-top: 0;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #88888f;
+}
+@media (max-width: 760px) {
+  .yunji-mobile-summary {
+    grid-template-columns: 1fr;
+  }
+}
+.yunji-milestone + .yunji-milestone {
+  margin-top: 72px;
+}
+.yunji-milestone h3 {
+  margin: 0 0 20px;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: var(--display-title-tracking);
+}
+.yunji-milestone > p {
+  max-width: 880px;
+  margin: 0 0 32px;
+  color: #606067;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.8;
+}
+.yunji-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+.yunji-photo-grid figure {
+  margin: 0;
+  min-width: 0;
+}
+.yunji-photo-grid a {
+  display: block;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f6f6f8;
+}
+.yunji-photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.yunji-photo-grid figcaption {
+  margin-top: 12px;
+  color: #88888f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .yunji-photo-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .yunji-milestones {
+    margin-top: 40px;
+  }
+  .yunji-milestone + .yunji-milestone {
+    margin-top: 48px;
+  }
 }
 .yunji-opening-image > a {
   border-radius: 36px;
@@ -411,8 +708,8 @@
   outline-offset: 6px;
 }
 @media (max-width: 1000px) {
-  .yunji-width {
-    width: calc(100% - 64px);
+  .yunji-case {
+    --case-media-width: 100%;
   }
   .yunji-chapter {
     column-gap: 48px;
@@ -423,9 +720,6 @@
   }
 }
 @media (max-width: 600px) {
-  .yunji-width {
-    width: calc(100% - 40px);
-  }
   .yunji-hero {
     padding-top: 36px;
     padding-bottom: 32px;
@@ -665,5 +959,30 @@
   .yunji-case .site-header[data-case-nav] > :is(.wordmark, .page-tabs, .language-switch),
   .header-case-navigation {
     transition: none;
+  }
+}
+
+/* Keep case content and media on the shared header-width canvas. */
+.yunji-case
+  :is(.yunji-figure, .yunji-design-foundations, .yunji-mobile-evidence, .yunji-milestones) {
+  width: var(--case-media-width);
+  margin-inline: auto;
+}
+.project-detail-page:not(.yunji-case) .project-detail-hero {
+  width: min(1180px, calc(100% - 40px));
+  max-width: none;
+  padding-inline: 0;
+}
+.project-detail-page:not(.yunji-case) .project-detail-cover {
+  width: min(1180px, calc(100% - 40px));
+}
+@media (max-width: 760px) {
+  .yunji-case {
+    --case-media-width: 100%;
+  }
+  .yunji-width,
+  .project-detail-page:not(.yunji-case) .project-detail-hero,
+  .project-detail-page:not(.yunji-case) .project-detail-cover {
+    width: calc(100% - 16px);
   }
 }

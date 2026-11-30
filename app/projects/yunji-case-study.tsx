@@ -7,6 +7,7 @@ import { SiteFooter } from '../site-footer';
 import { TextReveal } from '../text-reveal';
 import { ProjectBack, ProjectMeta } from './project-chrome';
 import { yunjiChapters } from './yunji-content';
+import { YunjiMobileEvidence } from './yunji-mobile-evidence';
 
 type Copy = readonly [string, string];
 function FactIcon({ index }: { index: number }) {
@@ -101,6 +102,87 @@ function Figure({
         <TextReveal granularity="line">{caption[zh ? 0 : 1]}</TextReveal>
       </figcaption>
     </figure>
+  );
+}
+
+function ProjectMilestones({ zh }: { zh: boolean }) {
+  const groups = [
+    {
+      id: 'sharing',
+      title: zh
+        ? '代表业务，分享设计实践。'
+        : 'Representing the business. Sharing the design practice.',
+      description: zh
+        ? '我代表业务在事业部内分享云迹的产品设计，围绕信息层级、核心工作界面与关键设计取舍，介绍从内部孵化到产品落地的设计实践。'
+        : 'I represented the business in a design presentation within the division, sharing Yunji’s information hierarchy, core workspace and key design decisions from incubation through delivery.',
+      captions: zh
+        ? [
+            '事业部分享：讲解云迹的信息层级与工作界面。',
+            '事业部分享：介绍产品设计实践与后续迭代方向。',
+          ]
+        : [
+            'Division presentation: Yunji’s information hierarchy and workspace.',
+            'Division presentation: design practice and directions for iteration.',
+          ],
+    },
+    {
+      id: 'launch',
+      title: zh ? '从内部验证，走向对外推广。' : 'From internal validation to a wider audience.',
+      description: zh
+        ? '云迹在事业部内达成 MVP 产品目标，随后成为重点项目，并作为腾讯乐享 2.0 的核心持续演进。产品进一步出现在腾讯云峰会与企业活动的展示中，成为面向企业客户介绍内容协同、知识管理与 AI 应用的产品实践。'
+        : 'After meeting its internal MVP goals, Yunji became a priority initiative and the core of Tencent Lexiang 2.0. The product subsequently appeared in Tencent Cloud summit and enterprise event presentations, bringing its content collaboration, knowledge management and AI capabilities to business audiences.',
+      captions: zh
+        ? [
+            '腾讯云城市峰会：企业协同办公与知识沉淀场景。',
+            '企业活动：腾讯乐享知识库与客户应用案例。',
+            '腾讯云 AI 产业应用峰会：知识库建设与 AI 落地。',
+            '腾讯云城市峰会：企业知识组织与 AI 助手。',
+          ]
+        : [
+            'Tencent Cloud City Summit: collaboration and knowledge retention.',
+            'Enterprise event: Lexiang knowledge bases and a customer use case.',
+            'Tencent Cloud AI industry summit: knowledge bases and AI adoption.',
+            'Tencent Cloud City Summit: enterprise knowledge and AI assistants.',
+          ],
+    },
+  ];
+  return (
+    <div className="yunji-milestones">
+      {groups.map((group) => (
+        <section className="yunji-milestone" key={group.id}>
+          <h3>
+            <TextReveal granularity="line">{group.title}</TextReveal>
+          </h3>
+          <p>
+            <TextReveal granularity="line">{group.description}</TextReveal>
+          </p>
+          <div className="yunji-photo-grid">
+            {group.captions.map((caption, index) => (
+              <figure key={caption} data-reveal-surface>
+                <a
+                  href={`${basePath}/projects/yunji/${group.id}-${index + 1}.webp`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={zh ? '打开照片查看细节' : 'Open photo to view details'}
+                >
+                  <img
+                    src={`${basePath}/projects/yunji/${group.id}-${index + 1}.webp`}
+                    alt={caption}
+                    loading="lazy"
+                    decoding="async"
+                    width="1800"
+                    height="1350"
+                  />
+                </a>
+                <figcaption>
+                  <TextReveal granularity="line">{caption}</TextReveal>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -342,6 +424,84 @@ export function YunjiCaseStudy() {
                 ))}
               </ol>
             )}
+            {chapter.id === 'mobile' && <YunjiMobileEvidence zh={zh} />}
+            {chapter.id === 'design-system' && (
+              <div className="yunji-design-foundations">
+                <figure data-reveal-surface>
+                  <div
+                    className="yunji-guidelines-scroll"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={
+                      zh ? '颜色设计规范，可滚动浏览' : 'Color guidelines, scroll to browse'
+                    }
+                  >
+                    <img
+                      src={`${basePath}/projects/yunji/color-guidelines.webp`}
+                      width="1000"
+                      height="3814"
+                      alt={
+                        zh
+                          ? '云迹颜色规范：品牌色、功能色、中性色及颜色梯度'
+                          : 'Yunji color guidelines: brand, functional and neutral palettes and color scales'
+                      }
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <TextReveal>
+                      {zh
+                        ? '颜色设计规范 · 在图内滚动浏览 ↓'
+                        : 'Color guidelines · Scroll within the image ↓'}
+                    </TextReveal>
+                  </figcaption>
+                </figure>
+                <div className="yunji-token-panel" data-reveal-surface>
+                  <p className="yunji-eyebrow">
+                    {zh ? '从设计样式到实现' : 'FROM STYLES TO IMPLEMENTATION'}
+                  </p>
+                  <h3>
+                    <TextReveal>
+                      {zh ? '统一规则，优先复用。' : 'Shared rules. Reuse first.'}
+                    </TextReveal>
+                  </h3>
+                  <dl>
+                    {[
+                      ['#1A79FF', 'brand–50', zh ? '品牌色 · 标准状态' : 'Brand · Default state'],
+                      [
+                        '#F73149',
+                        'error–50',
+                        zh ? '功能色 · 错误反馈' : 'Functional · Error feedback',
+                      ],
+                      [
+                        '#222222',
+                        'grey–80',
+                        zh ? '中性色 · 正文与标题' : 'Neutral · Body and headings',
+                      ],
+                    ].map(([color, token, usage]) => (
+                      <div key={token}>
+                        <span
+                          className="yunji-token-swatch"
+                          style={{ backgroundColor: color }}
+                          aria-hidden="true"
+                        />
+                        <dt>
+                          <code>{token}</code>
+                          <span>{usage}</span>
+                        </dt>
+                        <dd>{color}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p>
+                    {zh
+                      ? '基础样式 Token 化 → 与开发对齐 → 复用 TDesign 组件 → 按业务需要补充'
+                      : 'Tokenize foundations → Align with engineering → Reuse TDesign components → Extend for business needs'}
+                  </p>
+                </div>
+              </div>
+            )}
+            {chapter.id === 'delivery' && <ProjectMilestones zh={zh} />}
           </section>
         ))}
       </article>
