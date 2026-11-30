@@ -62,13 +62,39 @@ function Figure({
         rel="noreferrer"
         aria-label={zh ? '打开原图查看细节' : 'Open image to view details'}
       >
+        {hero && (
+          <div className="yunji-image-brand">
+            <img
+              className="yunji-image-logo"
+              src={`${basePath}/projects/yunji/logo-horizontal.svg`}
+              width="321"
+              height="91"
+              alt={zh ? '云迹' : 'Yunji'}
+            />
+            {zh ? (
+              <img
+                className="yunji-image-tagline"
+                src={`${basePath}/projects/yunji/tagline-zh.svg`}
+                width="536"
+                height="24"
+                alt="支持多人实时在线协同办公｜新一代企业级内容协同平台"
+              />
+            ) : (
+              <p className="yunji-image-tagline-en">
+                <span>Real-time collaboration for teams</span>
+                <span aria-hidden="true">｜</span>
+                <span>A new generation of enterprise content collaboration</span>
+              </p>
+            )}
+          </div>
+        )}
         <img
           src={`${basePath}/projects/yunji/${id.toLowerCase()}.webp`}
           alt={caption[zh ? 0 : 1]}
           loading={hero ? 'eager' : 'lazy'}
           decoding="async"
-          width="2400"
-          height={id === 'S10' ? 1351 : id === 'S11' ? 1348 : 1500}
+          width={id === 'S01' ? 2800 : 2400}
+          height={id === 'S01' ? 1400 : id === 'S10' ? 1351 : id === 'S11' ? 1348 : 1500}
         />
       </a>
       <figcaption>

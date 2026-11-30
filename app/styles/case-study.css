@@ -83,6 +83,9 @@
   letter-spacing: inherit;
   line-height: inherit;
 }
+.yunji-case[lang='en'] .yunji-title-context {
+  font-weight: 200;
+}
 .yunji-case[lang='zh-CN'] .yunji-hero h1 {
   letter-spacing: -0.045em;
 }
@@ -165,6 +168,44 @@
 }
 .yunji-opening-image > a {
   border-radius: 36px;
+  background: #fff;
+}
+.yunji-image-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 32px);
+  padding: clamp(28px, 5vw, 64px) 20px 0;
+}
+.yunji-image-brand .yunji-image-logo {
+  width: clamp(128px, 19vw, 240px);
+  height: auto;
+}
+.yunji-image-brand .yunji-image-tagline {
+  width: min(100%, 800px);
+  height: auto;
+}
+.yunji-image-tagline-en {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(13px, 1.55vw, 20px);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: var(--display-title-tracking);
+}
+@media (max-width: 760px) {
+  .yunji-image-tagline-en {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .yunji-image-tagline-en > [aria-hidden='true'] {
+    display: none;
+  }
 }
 .yunji-case [data-reveal-surface]:not([data-revealed='true']) {
   opacity: 0;
