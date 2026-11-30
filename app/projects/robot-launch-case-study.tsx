@@ -31,7 +31,11 @@ export function RobotLaunchCaseStudy() {
   const zh = lang === 'zh';
   const copy = (pair: readonly [string, string]) => pair[zh ? 0 : 1];
   return (
-    <main className="project-detail-page yunji-case launch-case" lang={zh ? 'zh-CN' : 'en'}>
+    <main
+      id="top"
+      className="project-detail-page yunji-case launch-case"
+      lang={zh ? 'zh-CN' : 'en'}
+    >
       <SiteHeader
         active="work"
         lang={lang}
@@ -56,8 +60,8 @@ export function RobotLaunchCaseStudy() {
           <p>
             <TextReveal granularity="line">
               {zh
-                ? '为自变量机器人「一个家庭成员的诞生」发布会独立完成主视觉、演示页面与 Keynote 动效设计。在约一周的制作中，以生活场景、可读图解和熟悉物件转译技术内容，完成从视觉方向到正式现场的交付。'
-                : 'Independent key visual, presentation and Keynote motion design for X Square Robot’s “The Birth of a Family Member” launch. Over approximately one week, I translated technical content through everyday settings, readable diagrams and familiar objects, taking the visual direction through to the live event.'}
+                ? '甲方仅提供文案，我独立完成自变量机器人「一个家庭成员的诞生」发布会的全部演示画面、主视觉与 Keynote 动效。在约一周内，调用多种 AI 工具将技术文案转译为生活场景、可读图解和概念视觉，并完成发布会现场调试。'
+                : 'Starting with client-supplied copy only, I independently created all presentation imagery, the key visual and Keynote animation for X Square Robot’s “The Birth of a Family Member” launch. In approximately one week, I used multiple AI tools to translate technical copy into everyday settings, readable diagrams and conceptual visuals, then tuned the presentation on site.'}
             </TextReveal>
           </p>
         </div>
@@ -65,11 +69,14 @@ export function RobotLaunchCaseStudy() {
           {[
             [
               ['我的角色', 'My role'],
-              ['独立视觉与动效设计', 'Independent visual & motion designer'],
+              ['独立 AI 视觉与动效设计', 'Independent AI visual & motion designer'],
             ],
             [
               ['设计范围', 'Scope'],
-              ['KV / 演示页面 / 素材合成 / Keynote', 'KV / Slides / Compositing / Keynote'],
+              [
+                'AI 视觉 / 演示页面 / Keynote / 现场调试',
+                'AI visuals / Slides / Keynote / On-site tuning',
+              ],
             ],
             [
               ['制作周期', 'Timeline'],
@@ -159,6 +166,35 @@ export function RobotLaunchCaseStudy() {
                 </p>
               ))}
             </div>
+            {(['launch-direction', 'launch-expression', 'launch-production'] as string[]).includes(
+              chapter.id,
+            ) && (
+              <figure className="yunji-figure launch-placeholder-figure">
+                <a
+                  href={`${basePath}/projects/robot-launch/${chapter.id === 'launch-direction' ? 'visual-direction' : chapter.id === 'launch-expression' ? 'visual-approaches' : 'deck-production'}.webp`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={zh ? '查看配图示意' : 'View illustrative layout'}
+                >
+                  <img
+                    src={`${basePath}/projects/robot-launch/${chapter.id === 'launch-direction' ? 'visual-direction' : chapter.id === 'launch-expression' ? 'visual-approaches' : 'deck-production'}.webp`}
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    alt={
+                      zh
+                        ? `${copy(chapter.label)}：AI 生成的构图与排版示意，非原始成稿`
+                        : `${copy(chapter.label)}: AI-generated composition and layout illustration, not original project artwork`
+                    }
+                  />
+                </a>
+                <figcaption>
+                  {zh
+                    ? '配图示意，后续替换为实际 Keynote 成稿。'
+                    : 'Illustrative layout; to be replaced with actual Keynote artwork.'}
+                </figcaption>
+              </figure>
+            )}
             {'themes' in chapter && (
               <div className="launch-expression-themes">
                 {chapter.themes.map((theme, i) => (
@@ -196,7 +232,10 @@ export function RobotLaunchCaseStudy() {
                   ],
                   [
                     ['现场 · 试播交付', 'On site · Delivery'],
-                    ['随讲述拆合页，核对屏幕效果', 'Rehearsal, slide refinement and screen checks'],
+                    [
+                      '结合现场环境调试画面与播放节奏',
+                      'On-site visual tuning and presentation pacing',
+                    ],
                   ],
                 ].map(([title, detail], i) => (
                   <li key={i}>
@@ -229,6 +268,21 @@ export function RobotLaunchCaseStudy() {
           </section>
         ))}
       </article>
+      <div className="yunji-return yunji-width">
+        <a href={`../../work/?lang=${lang}`} data-reveal-surface>
+          <TextReveal>{zh ? '返回全部作品' : 'Back to all projects'}</TextReveal>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4 10h12m-5-5 5 5-5 5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </a>
+        <a href="#top">{zh ? '回到顶部' : 'Back to top'} ↑</a>
+      </div>
       <SiteFooter lang={lang} />
     </main>
   );

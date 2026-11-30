@@ -9,8 +9,8 @@ export const launchChapters = [
         '“The Birth of a Family Member” introduced model capabilities alongside a plan to bring robots into homes. The presentation needed to explain technical progress while helping prospective families imagine a robot in everyday life.',
       ],
       [
-        '策划方已有讲述内容，并提供实验室实拍视频。我以这些输入为基础，独立负责主视觉、后续演示页面、素材合成与 Keynote 动效，在有限品牌规范与紧凑周期下完成整套视觉交付。',
-        'Working from the supplied narrative and laboratory footage, I independently designed the key visual, presentation slides, composited imagery and Keynote animation, delivering a coherent presentation with limited brand guidance and a tight schedule.',
+        '甲方仅提供文案。我从文案出发，独立确定视觉方向，调用多种 AI 工具生成全部演示画面，并完成主视觉、页面排版与 Keynote 动效，将文字内容推进为可在发布会现场播放的整套演示。',
+        'The client supplied copy only. I independently developed the visual direction, generated all presentation imagery using multiple AI tools, and completed the key visual, slide layouts and Keynote animation, taking the written content through to a presentation ready for the live event.',
       ],
     ],
   },
@@ -87,12 +87,12 @@ export const launchChapters = [
     ],
     paragraphs: [
       [
-        '素材包括品牌官网产品图、策划方提供的实验室视频，以及借助 ChatGPT、Gemini 和 Midjourney 生成与合成的视觉。我负责筛选素材、确定画面主次，并与标题和说明文字组合成最终演示页面。',
-        'Inputs included official product imagery, supplied laboratory footage and visuals generated or composited with ChatGPT, Gemini and Midjourney. I selected materials, defined their visual hierarchy and combined them with typography in the final slides.',
+        '从文案到画面，整套视觉由我独立制作。我结合不同内容的表达需要，调用 ChatGPT、Gemini 和 Midjourney 等工具生成与合成图像，再完成构图、文字层级与页面动效。工作贯穿视觉方向、AI 生成、结果筛选与人工调整，最终形成约 150—160 页设计。',
+        'I independently produced the full visual presentation from the supplied copy. Using tools including ChatGPT, Gemini and Midjourney, I generated and composited imagery for each communication need, then developed the compositions, typographic hierarchy and slide animation. The work spanned visual direction, AI generation, selection and manual refinement across approximately 150–160 slides.',
       ],
       [
-        '生成过程中，机器人外形的一致性是持续需要处理的问题。我反复调整提示词与外形约束，对照产品形象筛选结果，再人工调整不协调的素材与页面。实拍视频用于具体能力演示，合成图像用于视觉与场景表达。最终完成约 150—160 页设计，并将构图、文字层级与动画衔接逐页统一。',
-        'Maintaining the robot’s identity required repeated prompt refinement and appearance constraints. I checked results against the product references and manually adjusted inconsistent imagery and layouts. Real footage showed demonstrations; composited imagery supported visual and contextual expression. Across approximately 150–160 slides, I refined compositions, typography and animation transitions individually to maintain coherence.',
+        '多工具生成带来的挑战，是机器人形象与整套画面的一致性。我反复调整提示词与外形约束，核对生成结果中的产品特征，再人工修正不协调的图像与页面；同时逐页统一构图、文字层级和动画衔接，让不同内容延续同一视觉方向。',
+        'Working across multiple AI tools required close attention to the robot’s identity and the consistency of the full presentation. I repeatedly refined prompts and appearance constraints, checked product features in the generated results and manually corrected inconsistent imagery and layouts. Slide-by-slide refinement aligned compositions, typography and animation transitions with the visual direction.',
       ],
     ],
   },
@@ -105,8 +105,8 @@ export const launchChapters = [
     ],
     paragraphs: [
       [
-        '整体制作周期约一周，包含前期准备与北京集中制作。我与策划方沟通页面内容，并与演讲者共同试播。依据实际讲述拆分或合并页面，同时检查现场屏幕显示，完成正式演示前的调整。',
-        'The approximately one-week schedule covered preparation and focused production in Beijing. I aligned slide content with the planning team and rehearsed with the speaker. I split or merged slides to fit the actual delivery and checked their appearance on the venue screen before the final presentation.',
+        '整体制作周期约一周，包含前期准备与北京集中制作。到达发布会现场后，我结合实际场景环境与屏幕呈现调试画面，并与演讲者共同试播，依据讲述节奏拆分或合并页面、调整动效衔接，完成正式演示前的现场适配。',
+        'The approximately one-week schedule covered preparation and focused production in Beijing. At the venue, I tuned the visuals for the actual setting and screen presentation, rehearsed with the speaker, and split or merged slides and adjusted animation transitions to fit the delivery before the live event.',
       ],
       [
         '经过内容删减与现场调整，最终 110 多页用于正式发布会。交付覆盖主视觉、演示页面、素材合成与 Keynote 动效，从单页制作延伸到整场演示的连续播放。',
