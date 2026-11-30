@@ -311,15 +311,31 @@ export function YunjiCaseStudy() {
                 <TextReveal granularity="line">{copy(chapter.title)}</TextReveal>
               </h2>
             </div>
-            <div className="yunji-copy">
-              {chapter.paragraphs.map((p, i) => (
-                <p key={i}>
-                  <TextReveal granularity="line" delay={i * 80}>
-                    {copy(p)}
-                  </TextReveal>
-                </p>
-              ))}
-            </div>
+            {'reflectionHeadings' in chapter ? (
+              <div className="yunji-reflection-points">
+                {chapter.paragraphs.map((paragraph, i) => (
+                  <section key={i}>
+                    <span className="yunji-reflection-number">0{i + 1}</span>
+                    <h3>
+                      <TextReveal>{copy(chapter.reflectionHeadings[i])}</TextReveal>
+                    </h3>
+                    <p>
+                      <TextReveal granularity="line">{copy(paragraph)}</TextReveal>
+                    </p>
+                  </section>
+                ))}
+              </div>
+            ) : (
+              <div className="yunji-copy">
+                {chapter.paragraphs.map((p, i) => (
+                  <p key={i}>
+                    <TextReveal granularity="line" delay={i * 80}>
+                      {copy(p)}
+                    </TextReveal>
+                  </p>
+                ))}
+              </div>
+            )}
             {chapter.id === 'system' && (
               <div className="yunji-pillars">
                 {[

@@ -986,3 +986,41 @@
     width: calc(100% - 16px);
   }
 }
+
+.yunji-chapter.yunji-reflection {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 40px;
+}
+.yunji-reflection-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 48px;
+}
+.yunji-reflection-points > section {
+  padding-top: 20px;
+}
+.yunji-reflection-number {
+  color: #93939d;
+  font-size: 12px;
+}
+.yunji-reflection-points h3 {
+  margin: 14px 0 18px;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 550;
+  line-height: 1.45;
+}
+.yunji-reflection-points p {
+  margin: 0;
+  color: #65656c;
+  font-size: 16px;
+  line-height: 1.9;
+}
+@media (max-width: 760px) {
+  .yunji-reflection-points {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .yunji-reflection-points p {
+    font-size: 15px;
+  }
+}

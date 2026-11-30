@@ -204,6 +204,12 @@ export const yunjiChapters = [
       '信息架构的清晰，\n应先于视觉表现。',
       'Clear information architecture.\nBefore visual expression.',
     ],
+    reflectionHeadings: [
+      ['层级服务需求，而非要求用户适应', 'Let hierarchy follow actual needs'],
+      ['分清全局导航与内容目录', 'Separate global navigation from content'],
+      ['先理清结构，再追求视觉简洁', 'Resolve structure before visual simplicity'],
+      ['从已有内容出发，而非空白页', 'Start with existing knowledge'],
+    ],
     paragraphs: [
       [
         '上线版本最终保留了“公司—团队空间—知识库—文档”的四层结构。但后续用户访谈发现，许多客户并不需要完整的四层组织方式，区分这些概念本身就带来了较高的学习成本。这也让我更确信早期简化结构的方向：层级应由实际使用需求决定，而不应要求所有客户适应同一套复杂模型。',
