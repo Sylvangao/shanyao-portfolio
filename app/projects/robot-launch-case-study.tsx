@@ -1,6 +1,7 @@
 'use client';
 
 import { IconUser, IconTools, IconCalendar, IconPresentation } from '@tabler/icons-react';
+import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { SiteFooter } from '../site-footer';
@@ -238,11 +239,11 @@ export function RobotLaunchCaseStudy() {
                     ],
                   ],
                 ].map(([title, detail], i) => (
-                  <li key={i}>
-                    <span>0{i + 1}</span>
+                  <TiltCard as="li" key={i}>
+                    <span className="launch-timeline-number">0{i + 1}</span>
                     <h3>{copy(title as [string, string])}</h3>
                     <p>{copy(detail as [string, string])}</p>
-                  </li>
+                  </TiltCard>
                 ))}
               </ol>
             )}

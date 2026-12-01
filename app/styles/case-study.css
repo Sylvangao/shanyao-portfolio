@@ -641,7 +641,7 @@
   gap: 20px;
   font-size: 19px;
 }
-.yunji-hierarchy li > span:first-child {
+.yunji-hierarchy-number {
   color: #a3a3ae;
   font-size: 12px;
 }
@@ -1072,7 +1072,7 @@
   background: #f5f6fa;
   border-radius: 20px;
 }
-.launch-timeline li > span {
+.launch-timeline-number {
   color: #88888f;
   font-size: 12px;
 }

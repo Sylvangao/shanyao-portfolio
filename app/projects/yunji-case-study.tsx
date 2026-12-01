@@ -1,6 +1,7 @@
 'use client';
 
 import { IconUser, IconTools, IconUsers, IconCalendar } from '@tabler/icons-react';
+import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { SiteFooter } from '../site-footer';
@@ -139,7 +140,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
 
   return (
     <div className="yunji-design-foundations">
-      <section className="yunji-token-panel" data-reveal-surface>
+      <TiltCard as="section" className="yunji-token-panel" data-reveal-surface>
         <div className="yunji-token-intro">
           <h3>
             <TextReveal>{zh ? '从规范到实现' : 'From guidelines to implementation'}</TextReveal>
@@ -180,7 +181,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
             </span>
           </p>
         </div>
-      </section>
+      </TiltCard>
       {guidelines.map(({ id, title, width, height, alt }) => (
         <figure className="yunji-guideline" key={id}>
           <figcaption>
@@ -456,13 +457,13 @@ export function YunjiCaseStudy() {
                     'Connect tasks, databases and sharing to action',
                   ],
                 ].map(([cn, en, desc, descEn], i) => (
-                  <div key={en} data-reveal-surface>
+                  <TiltCard key={en} data-reveal-surface>
                     <span className="yunji-pillar-number">0{i + 1}</span>
                     <h3>
                       <TextReveal>{zh ? cn : en}</TextReveal>
                     </h3>
                     <p>{zh ? desc : descEn}</p>
-                  </div>
+                  </TiltCard>
                 ))}
               </div>
             )}
@@ -475,15 +476,15 @@ export function YunjiCaseStudy() {
                   ? ['公司', '团队空间', '知识库', '文档']
                   : ['Company', 'Team space', 'Knowledge base', 'Document']
                 ).map((label, i) => (
-                  <li key={label} data-reveal-surface>
-                    <span>0{i + 1}</span>
+                  <TiltCard as="li" key={label} data-reveal-surface>
+                    <span className="yunji-hierarchy-number">0{i + 1}</span>
                     <TextReveal>{label}</TextReveal>
-                  </li>
+                  </TiltCard>
                 ))}
               </ol>
             )}
             {chapter.id === 'tasks' && (
-              <div className="yunji-decision" data-reveal-surface>
+              <TiltCard className="yunji-decision" data-reveal-surface>
                 <p className="yunji-eyebrow">{zh ? 'MVP 设计取舍' : 'THE MVP DECISION'}</p>
                 <h3>
                   <TextReveal granularity="line">
@@ -497,7 +498,7 @@ export function YunjiCaseStudy() {
                     ? '创建任务 → 通知负责人 → 跟踪执行'
                     : 'Create a task → Notify its owner → Track execution'}
                 </p>
-              </div>
+              </TiltCard>
             )}
             {'image' in chapter && <Figure id={chapter.image} caption={chapter.caption} zh={zh} />}
             {'secondaryImage' in chapter && (

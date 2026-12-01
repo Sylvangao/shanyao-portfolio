@@ -1,3 +1,4 @@
+import { TiltCard } from '../components/tilt-card';
 import { TextReveal } from '../text-reveal';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -6,7 +7,7 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
   return (
     <div className="yunji-mobile-evidence">
       <div className="yunji-mobile-summary">
-        <section className="yunji-evidence-card" data-reveal-surface>
+        <TiltCard as="section" className="yunji-evidence-card" data-reveal-surface>
           <p className="yunji-eyebrow">{zh ? '持续的数据建设' : 'ONGOING MEASUREMENT'}</p>
           <h3>
             <TextReveal>{zh ? '持续跟踪使用行为。' : 'Track usage over time.'}</TextReveal>
@@ -53,8 +54,8 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
               {zh ? '数据归档截图 · 图内滚动浏览 ↓' : 'Data archive · Scroll within the image ↓'}
             </span>
           </div>
-        </section>
-        <section className="yunji-evidence-card" data-reveal-surface>
+        </TiltCard>
+        <TiltCard as="section" className="yunji-evidence-card" data-reveal-surface>
           <p className="yunji-eyebrow">
             {zh ? '用户研究 · 2025.09.30' : 'USER RESEARCH · SEPT 30, 2025'}
           </p>
@@ -96,7 +97,7 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
                 : 'Research report overview · Details blurred'}
             </figcaption>
           </figure>
-        </section>
+        </TiltCard>
       </div>
       <p className="yunji-research-note">
         {zh

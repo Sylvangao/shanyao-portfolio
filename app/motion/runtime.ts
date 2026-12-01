@@ -76,10 +76,14 @@ export function observeMotionPreference(callback: (reduced: boolean) => void): (
 }
 
 export function revealElement(element: HTMLElement, duration: number, delay = 0): Animation {
+  // Keep the entrance offset independent of the card's pointer-driven transform.
+  const [start, end] = element.classList.contains('tilt-card')
+    ? [{ translate: '0 10px' }, { translate: '0 0' }]
+    : [{ transform: 'translateY(10px)' }, { transform: 'translateY(0)' }];
   const animation = element.animate(
     [
-      { opacity: 0.001, filter: 'blur(10px)', transform: 'translateY(10px)' },
-      { opacity: 1, filter: 'blur(0px)', transform: 'translateY(0)' },
+      { opacity: 0.001, filter: 'blur(10px)', ...start },
+      { opacity: 1, filter: 'blur(0px)', ...end },
     ],
     { duration, delay, easing: motion.easing, fill: 'both' },
   );

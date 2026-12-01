@@ -1,7 +1,6 @@
 'use client';
 
-import { attachProjectTilt } from '../motion/project-tilt';
-
+import { TiltCard } from '../components/tilt-card';
 import { useEffect } from 'react';
 import { useLanguage } from '../use-language';
 import { whenFontsReady } from '../motion/runtime';
@@ -95,9 +94,9 @@ export default function WorkPage() {
       <GlassSection className="value-section" id="value-title" title={zh ? '为什么是我' : 'Why me'}>
         <div className="value-cards">
           {advantages.map((item) => (
-            <article
+            <TiltCard
+              as="article"
               className="value-card"
-              ref={(node) => { if (node) return attachProjectTilt(node); }}
               key={item.en}
               data-backdrop={zh ? '为什么是我' : 'Why me'}
               style={{
@@ -105,10 +104,9 @@ export default function WorkPage() {
                 WebkitBackdropFilter: 'blur(72px) saturate(112%) brightness(1.08)',
               }}
             >
-              <span className="project-tilt-light" aria-hidden="true" />
               <h3><TextReveal>{zh ? item.zh : item.en}</TextReveal></h3>
               <p><TextReveal delay={150}>{zh ? item.zhCopy : item.enCopy}</TextReveal></p>
-            </article>
+            </TiltCard>
           ))}
         </div>
       </GlassSection>
