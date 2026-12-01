@@ -182,7 +182,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
         </div>
       </section>
       {guidelines.map(({ id, title, width, height, alt }) => (
-        <figure className="yunji-guideline" key={id} data-reveal-surface>
+        <figure className="yunji-guideline" key={id}>
           <figcaption>
             <h3 id={id}>{title}</h3>
             <span>{zh ? '图内纵向滚动' : 'Scroll inside to browse'}</span>
