@@ -438,8 +438,8 @@ export default function Stack({
     values.z.set(s.count + 1);
     if (!interactive) {
       animate(values.opacity, 0, {
-        duration: 0.16 / s.speed,
-        delay: 0.16 / s.speed,
+        duration: 0.14 / s.speed,
+        delay: 0.08 / s.speed,
         ease: 'easeInOut',
       });
     }

@@ -44,12 +44,12 @@ export const yunjiChapters = [
     ],
     paragraphs: [
       [
-        '考虑早期 MVP 的交付节奏，我以最小必要范围建立云迹的设计规范，优先统一颜色、交互状态及常用界面规则。规范服务于当下的核心场景，随产品演进逐步补充，避免在早期投入过重的体系建设。',
-        'For the early MVP, I established a lean set of design guidelines focused on shared colors, interaction states and recurring interface rules. The foundations served immediate core scenarios and expanded with the product, keeping system-building effort proportionate to delivery needs.',
+        '考虑早期 MVP 的交付节奏，我以最小必要范围建立云迹的设计规范，将颜色与字体纳入统一规则：定义品牌色、功能色和中性色，同时明确系统字体、字号、字重与行高层级。规范服务于核心场景，随产品演进逐步补充。',
+        'For the early MVP, I established a lean set of design guidelines that brought color and typography into one system: brand, functional and neutral palettes, plus system fonts, type sizes, weights and line-height hierarchy. The foundations served core scenarios and expanded with the product.',
       ],
       [
-        '我将颜色等基础样式 Token 化，与开发对齐命名和使用方式；组件层面结合腾讯 TDesign，优先复用可用能力，仅针对业务差异进行补充。在有限投入下，保持设计与实现的一致性，以及跨模块体验的完整性。',
-        'I tokenized foundational styles such as color and aligned their naming and usage with engineering. At the component level, we reused Tencent TDesign wherever suitable and added only what specific business needs required, maintaining consistency between design and implementation across modules.',
+        '我将基础样式 Token 化，与开发对齐命名和使用方式；组件层面结合腾讯 TDesign，优先复用可用能力，仅针对业务差异进行补充。颜色、字体和组件规则彼此配套，在控制建设成本的同时保持设计与实现的一致性。',
+        'I tokenized foundational styles and aligned their naming and usage with engineering. At the component level, we reused Tencent TDesign wherever suitable and added only what business needs required. Color, typography and component rules worked together to keep design and implementation consistent without overbuilding the system.',
       ],
     ],
   },

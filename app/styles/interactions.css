@@ -359,12 +359,14 @@ html[data-preview-theme='dark'] .project-tag {
   transition: opacity 0.35s ease;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .notched-project .project-tilt-surface {
+  :is(.notched-project, .dribbble-preview) > .project-tilt-surface {
     transform: perspective(900px) rotateX(var(--project-rotate-x, 0deg))
       rotateY(var(--project-rotate-y, 0deg)) scale(var(--project-hover-scale, 1));
+  }
+  .notched-project > .project-tilt-surface {
     transform-style: preserve-3d;
   }
-  .notched-project[data-tilting='true'] .project-tilt-surface {
+  :is(.notched-project, .dribbble-preview)[data-tilting='true'] > .project-tilt-surface {
     will-change: transform;
   }
   .notched-project[data-tilt-hovered='true'] .project-tilt-light {
@@ -411,7 +413,9 @@ html[data-preview-theme='dark'] .project-tag {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .notched-project .portfolio-cover,
   .value-card > h3,
-  .value-card > p {
+  .value-card > p,
+  .dribbble-preview-stack > .stack,
+  .dribbble-preview-link {
     translate: calc(var(--project-depth-x, 0) * var(--content-depth))
       calc(var(--project-depth-y, 0) * var(--content-depth));
   }
@@ -422,6 +426,15 @@ html[data-preview-theme='dark'] .project-tag {
     --content-depth: 32px;
   }
   .value-card > p {
+    --content-depth: 16px;
+  }
+  .dribbble-preview-stack > .stack {
+    --content-depth: 24px;
+    /* Tilt the deck as a unit so each card can keep its own fan and flip transform. */
+    transform: perspective(900px) rotateX(calc(var(--project-rotate-x, 0deg) * 0.4))
+      rotateY(calc(var(--project-rotate-y, 0deg) * 0.4));
+  }
+  .dribbble-preview-link {
     --content-depth: 16px;
   }
 }

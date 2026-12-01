@@ -44,6 +44,14 @@ function Arrow({ back = false }: { back?: boolean }) {
     </svg>
   );
 }
+
+const figureDimensions: Record<string, readonly [number, number]> = {
+  S01: [2800, 1456],
+  S03: [3858, 2048],
+  S10: [2400, 1351],
+  S11: [2400, 1348],
+};
+
 function Figure({
   id,
   caption,
@@ -55,10 +63,12 @@ function Figure({
   zh: boolean;
   hero?: boolean;
 }) {
+  const [width, height] = figureDimensions[id] ?? [2400, 1500];
+  const source = `${basePath}/projects/yunji/${id.toLowerCase()}.webp`;
   return (
     <figure className={`yunji-figure${hero ? ' yunji-opening-image' : ''}`} data-reveal-surface>
       <a
-        href={`${basePath}/projects/yunji/${id.toLowerCase()}.webp`}
+        href={source}
         target="_blank"
         rel="noreferrer"
         aria-label={zh ? '打开原图查看细节' : 'Open image to view details'}
@@ -90,28 +100,106 @@ function Figure({
           </div>
         )}
         <img
-          src={`${basePath}/projects/yunji/${id.toLowerCase()}.webp`}
+          src={source}
           alt={caption[zh ? 0 : 1]}
           loading={hero ? 'eager' : 'lazy'}
           decoding="async"
-          width={id === 'S01' ? 2800 : 2400}
-          height={
-            id === 'S01'
-              ? 1456
-              : id === 'S03'
-                ? 1394
-                : id === 'S10'
-                  ? 1351
-                  : id === 'S11'
-                    ? 1348
-                    : 1500
-          }
+          width={width}
+          height={height}
         />
       </a>
       <figcaption>
         <TextReveal granularity="line">{caption[zh ? 0 : 1]}</TextReveal>
       </figcaption>
     </figure>
+  );
+}
+
+function YunjiDesignFoundations({ zh }: { zh: boolean }) {
+  const guidelines = [
+    {
+      id: 'color-guidelines',
+      title: zh ? '颜色规范' : 'Color guidelines',
+      width: 1600,
+      height: 6102,
+      alt: zh
+        ? '云迹颜色规范：品牌色、功能色、中性色及颜色梯度'
+        : 'Yunji color guidelines: brand, functional and neutral palettes and color scales',
+    },
+    {
+      id: 'font-guidelines',
+      title: zh ? '字体规范' : 'Typography guidelines',
+      width: 1600,
+      height: 4174,
+      alt: zh
+        ? '云迹字体规范：系统字体、字号层级、字重与行高'
+        : 'Yunji typography guidelines: system fonts, type scale, weights and line heights',
+    },
+  ];
+
+  return (
+    <div className="yunji-design-foundations">
+      <section className="yunji-token-panel" data-reveal-surface>
+        <div className="yunji-token-intro">
+          <h3>
+            <TextReveal>{zh ? '从规范到实现' : 'From guidelines to implementation'}</TextReveal>
+          </h3>
+          <p>
+            {zh
+              ? '用颜色、字号、字重与行高建立界面层级。将基础样式整理成 Token，与开发统一命名，并在 TDesign 组件基础上按业务需要补充。'
+              : 'Color, size, weight and line height define the interface hierarchy. We named shared style tokens with engineering and extended TDesign components where the product needed them.'}
+          </p>
+        </div>
+        <div className="yunji-token-details">
+          <dl className="yunji-color-tokens">
+            {[
+              ['#1A79FF', 'brand–50', zh ? '品牌色 · 标准状态' : 'Brand · Default state'],
+              ['#F73149', 'error–50', zh ? '功能色 · 错误反馈' : 'Functional · Error feedback'],
+              ['#222222', 'grey–80', zh ? '中性色 · 正文与标题' : 'Neutral · Body and headings'],
+            ].map(([color, token, usage]) => (
+              <div key={token}>
+                <dt>
+                  <span
+                    className="yunji-token-swatch"
+                    style={{ backgroundColor: color }}
+                    aria-hidden="true"
+                  />
+                  <code>{token}</code>
+                </dt>
+                <dd>{color}</dd>
+                <dd>{usage}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="yunji-type-spec">
+            <strong>{zh ? '系统字体 · 常规 / 中等字重' : 'System fonts · Regular / Medium'}</strong>
+            <span>
+              {zh
+                ? '标题 32/44 · 正文 14/20 · 辅助 12/17'
+                : 'Heading 32/44 · Body 14/20 · Meta 12/17'}
+            </span>
+          </p>
+        </div>
+      </section>
+      {guidelines.map(({ id, title, width, height, alt }) => (
+        <figure className="yunji-guideline" key={id} data-reveal-surface>
+          <figcaption>
+            <h3 id={id}>{title}</h3>
+            <span>{zh ? '图内纵向滚动' : 'Scroll inside to browse'}</span>
+          </figcaption>
+          <div className="yunji-guidelines-scroll" tabIndex={0} role="region" aria-labelledby={id}>
+            <img
+              src={`${basePath}/projects/yunji/${id}.webp`}
+              width={width}
+              height={height}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </figure>
+      ))}
+    </div>
   );
 }
 
@@ -451,82 +539,7 @@ export function YunjiCaseStudy() {
               </ol>
             )}
             {chapter.id === 'mobile' && <YunjiMobileEvidence zh={zh} />}
-            {chapter.id === 'design-system' && (
-              <div className="yunji-design-foundations">
-                <figure data-reveal-surface>
-                  <div
-                    className="yunji-guidelines-scroll"
-                    tabIndex={0}
-                    role="region"
-                    aria-label={
-                      zh ? '颜色设计规范，可滚动浏览' : 'Color guidelines, scroll to browse'
-                    }
-                  >
-                    <img
-                      src={`${basePath}/projects/yunji/color-guidelines.webp`}
-                      width="1000"
-                      height="3814"
-                      alt={
-                        zh
-                          ? '云迹颜色规范：品牌色、功能色、中性色及颜色梯度'
-                          : 'Yunji color guidelines: brand, functional and neutral palettes and color scales'
-                      }
-                      loading="lazy"
-                    />
-                  </div>
-                  <figcaption>
-                    <TextReveal>
-                      {zh
-                        ? '颜色设计规范 · 在图内滚动浏览 ↓'
-                        : 'Color guidelines · Scroll within the image ↓'}
-                    </TextReveal>
-                  </figcaption>
-                </figure>
-                <div className="yunji-token-panel" data-reveal-surface>
-                  <p className="yunji-eyebrow">
-                    {zh ? '从设计样式到实现' : 'FROM STYLES TO IMPLEMENTATION'}
-                  </p>
-                  <h3>
-                    <TextReveal>
-                      {zh ? '统一规则，优先复用。' : 'Shared rules. Reuse first.'}
-                    </TextReveal>
-                  </h3>
-                  <dl>
-                    {[
-                      ['#1A79FF', 'brand–50', zh ? '品牌色 · 标准状态' : 'Brand · Default state'],
-                      [
-                        '#F73149',
-                        'error–50',
-                        zh ? '功能色 · 错误反馈' : 'Functional · Error feedback',
-                      ],
-                      [
-                        '#222222',
-                        'grey–80',
-                        zh ? '中性色 · 正文与标题' : 'Neutral · Body and headings',
-                      ],
-                    ].map(([color, token, usage]) => (
-                      <div key={token}>
-                        <span
-                          className="yunji-token-swatch"
-                          style={{ backgroundColor: color }}
-                          aria-hidden="true"
-                        />
-                        <dt>
-                          <code>{token}</code>
-                          <span>{usage}</span>
-                        </dt>
-                        <dd>{color}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p>
-                    {zh
-                      ? '基础样式 Token 化 → 与开发对齐 → 复用 TDesign 组件 → 按业务需要补充'
-                      : 'Tokenize foundations → Align with engineering → Reuse TDesign components → Extend for business needs'}
-                  </p>
-                </div>
-              </div>
-            )}
+            {chapter.id === 'design-system' && <YunjiDesignFoundations zh={zh} />}
             {chapter.id === 'delivery' && <ProjectMilestones zh={zh} />}
           </section>
         ))}

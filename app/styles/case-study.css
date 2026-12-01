@@ -188,26 +188,39 @@
 .yunji-design-foundations {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
   margin-top: 40px;
   margin-bottom: 30px;
 }
-.yunji-design-foundations figure {
-  position: relative;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  min-height: 400px;
+.yunji-guideline {
   min-width: 0;
   margin: 0;
 }
+.yunji-guideline figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+.yunji-guideline h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 550;
+}
+.yunji-guideline figcaption span {
+  color: #65656c;
+  font-size: 13px;
+  line-height: 1.5;
+}
 .yunji-guidelines-scroll {
-  display: block;
-  contain: size;
-  min-height: 0;
+  block-size: clamp(420px, 44vw, 520px);
   border: 1px solid #e9ecf3;
   border-radius: 24px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #b8c0d2 #f6f8fc;
   background: #fff;
@@ -216,79 +229,87 @@
   outline: 2px solid #1a79ff;
   outline-offset: 3px;
 }
-.yunji-design-foundations img {
+.yunji-guidelines-scroll img {
   display: block;
   width: 100%;
   height: auto;
 }
-.yunji-design-foundations figcaption {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 12px;
-  color: #88888f;
-  font-size: 12px;
-  line-height: 1.7;
-}
 .yunji-token-panel {
-  align-self: stretch;
-  padding: 24px;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 24px clamp(24px, 4vw, 56px);
+  padding: clamp(20px, 2.5vw, 32px);
   border-radius: 24px;
   background: #f6f8fc;
 }
-.yunji-token-panel h3 {
-  margin: 0 0 16px;
-  font-size: clamp(23px, 2.1vw, 28px);
+.yunji-token-intro h3 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.1vw, 28px);
   line-height: 1.3;
   font-weight: 550;
 }
-.yunji-token-panel dl {
+.yunji-token-intro p {
+  margin: 0;
+  color: #606067;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.yunji-color-tokens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
   margin: 0;
 }
-.yunji-token-panel dl > div {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  gap: 4px 12px;
-  padding: 12px 0;
-  border-top: 1px solid #e0e5ee;
-}
-.yunji-token-swatch {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-}
-.yunji-token-panel dt span {
-  display: block;
-  margin-top: 4px;
-  font-size: 13px;
-  color: #606067;
-}
-.yunji-token-panel code {
+.yunji-color-tokens dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
 }
-.yunji-token-panel dd {
-  margin: 0;
-  font-size: 12px;
-  color: #88888f;
+.yunji-token-swatch {
+  flex: 0 0 16px;
+  height: 16px;
+  border-radius: 5px;
 }
-.yunji-token-panel > p:last-child {
-  margin: 14px 0 0;
-  font-size: 13px;
-  line-height: 1.6;
+.yunji-color-tokens dd {
+  margin: 4px 0 0;
   color: #606067;
+  font-size: 13px;
+  line-height: 1.45;
 }
-.yunji-token-panel > .yunji-eyebrow {
-  margin-bottom: 12px;
+.yunji-type-spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e0e5ee;
+  color: #606067;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.yunji-type-spec strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .yunji-token-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 760px) {
   .yunji-design-foundations {
-    grid-template-columns: 1fr;
-    row-gap: 54px;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .yunji-design-foundations figure {
-    height: 380px;
-    min-height: 0;
+  .yunji-guidelines-scroll {
+    block-size: clamp(320px, 60svh, 460px);
+  }
+}
+@media (max-width: 420px) {
+  .yunji-color-tokens {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   }
 }
 .yunji-mobile-summary {

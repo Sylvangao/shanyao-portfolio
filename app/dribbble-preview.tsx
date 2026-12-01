@@ -2,13 +2,17 @@
 
 import Stack from './components/react-bits/stack';
 import { dribbbleShots } from './dribbble-shots';
-import { useEffect, useId, useRef, useState } from 'react';
+import { attachProjectTilt } from './motion/project-tilt';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 export function DribbblePreview({ zh }: { zh: boolean }) {
   const [open, setOpen] = useState(false);
   const [cycling, setCycling] = useState(false);
   const [below, setBelow] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const attachPreviewTilt = useCallback((node: HTMLAnchorElement | null) => {
+    if (node) return attachProjectTilt(node);
+  }, []);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const id = useId();
   const cancelClose = () => {
@@ -88,40 +92,42 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
       {open && (
         <a
           className="dribbble-preview"
+          ref={attachPreviewTilt}
           id={id}
           href="https://dribbble.com/nealgao"
           target="_blank"
           rel="noreferrer"
           aria-label={zh ? '查看 Dribbble 作品主页' : 'View Dribbble portfolio'}
         >
-          <span className="dribbble-preview-stack" aria-hidden="true">
-            <Stack
-              layout="fan"
-              visible={3}
-              spread={0.5}
-              depth={0.5}
-              radius={16}
-              frame={3}
-              tilt={0}
-              interactive={false}
-              autoplay={cycling}
-              autoplayDelay={1000}
-              pauseOnHover={false}
-              cards={dribbbleShots.map((shot) => (
-                <img
-                  key={shot.id}
-                  src={shot.src.startsWith('/') ? `${basePath}${shot.src}` : shot.src}
-                  alt={shot.title}
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                  draggable={false}
-                />
-              ))}
-            />
-          </span>
-          <span className="dribbble-preview-link">
-            {zh ? '在 Dribbble 探索更多作品' : 'Explore more work on Dribbble'}
-          </span>
+          <div className="dribbble-preview-surface project-tilt-surface">
+            <div className="dribbble-preview-stack" aria-hidden="true">
+              <Stack
+                layout="fan"
+                visible={3}
+                spread={0.5}
+                depth={0.5}
+                radius={16}
+                frame={3}
+                interactive={false}
+                autoplay={cycling}
+                autoplayDelay={1000}
+                pauseOnHover={false}
+                cards={dribbbleShots.map((shot) => (
+                  <img
+                    key={shot.id}
+                    src={shot.src.startsWith('/') ? `${basePath}${shot.src}` : shot.src}
+                    alt={shot.title}
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                    draggable={false}
+                  />
+                ))}
+              />
+            </div>
+            <span className="dribbble-preview-link">
+              {zh ? '在 Dribbble 探索更多作品' : 'Explore more work on Dribbble'}
+            </span>
+          </div>
         </a>
       )}
     </div>
