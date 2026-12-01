@@ -704,6 +704,7 @@ export default function Stack({
             }}
             className="stack-card"
             data-top={isTop ? '' : undefined}
+            data-departing={!interactive && flyingRef.current.has(index) ? '' : undefined}
             aria-hidden={isTop ? undefined : true}
             style={{
               x: values.x,

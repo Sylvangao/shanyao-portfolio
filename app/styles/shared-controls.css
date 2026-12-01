@@ -438,10 +438,13 @@
   height: auto;
   aspect-ratio: 4 / 3;
 }
+.dribbble-preview-stack[data-ready='false'] > .stack {
+  visibility: hidden;
+}
 .dribbble-preview-stack .stack-card-content {
   background: #e6e7e9;
 }
-.dribbble-preview-stack .stack-card:not([data-top]) .stack-card-content img {
+.dribbble-preview-stack .stack-card:not([data-top], [data-departing]) .stack-card-content img {
   opacity: 0;
 }
 .dribbble-preview-stack .stack-card-content img {
@@ -486,5 +489,8 @@
 @media (prefers-reduced-motion: reduce) {
   .dribbble-preview {
     animation: none;
+  }
+  .dribbble-preview-stack .stack-card-content img {
+    transition: none;
   }
 }

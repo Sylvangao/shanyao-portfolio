@@ -6,6 +6,37 @@ import { attachProjectTilt } from './motion/project-tilt';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 const profileUrl = 'https://dribbble.com/nealgao';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+function DribbbleDeck() {
+  const [loadedShots, setLoadedShots] = useState<ReadonlySet<number>>(() => new Set());
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const nextIndex = (currentIndex + 1) % dribbbleShots.length;
+  const ready = loadedShots.has(0);
+
+  return (
+    <div className="dribbble-preview-stack" aria-hidden="true" data-ready={ready}>
+      <Stack
+        layout="fan"
+        visible={3}
+        frame={3}
+        interactive={false}
+        autoplay={ready && loadedShots.has(nextIndex)}
+        autoplayDelay={1000}
+        onChange={setCurrentIndex}
+        cards={dribbbleShots.map((shot, index) => (
+          <img
+            key={shot.id}
+            src={`${basePath}${shot.src}`}
+            alt={shot.title}
+            draggable={false}
+            onLoad={() => setLoadedShots((loaded) => new Set(loaded).add(index))}
+          />
+        ))}
+      />
+    </div>
+  );
+}
 
 export function DribbblePreview({ zh }: { zh: boolean }) {
   const [open, setOpen] = useState(false);
@@ -57,7 +88,6 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
       document.removeEventListener('pointerdown', onOutsidePointer);
     };
   }, [open, dismiss]);
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   return (
     <div
       className="dribbble-action"
@@ -85,6 +115,12 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
         }
       }}
     >
+      <link
+        rel="preload"
+        as="image"
+        href={`${basePath}${dribbbleShots[0].src}`}
+        fetchPriority="low"
+      />
       <a
         className="social-trigger"
         ref={trigger}
@@ -109,29 +145,7 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
           aria-label={zh ? '查看 Dribbble 作品主页' : 'View Dribbble portfolio'}
         >
           <div className="dribbble-preview-surface project-tilt-surface">
-            <div className="dribbble-preview-stack" aria-hidden="true">
-              <Stack
-                layout="fan"
-                visible={3}
-                spread={0.5}
-                depth={0.5}
-                radius={16}
-                frame={3}
-                interactive={false}
-                autoplay
-                autoplayDelay={1000}
-                pauseOnHover={false}
-                cards={dribbbleShots.map((shot) => (
-                  <img
-                    key={shot.id}
-                    src={`${basePath}${shot.src}`}
-                    alt={shot.title}
-                    loading="eager"
-                    draggable={false}
-                  />
-                ))}
-              />
-            </div>
+            <DribbbleDeck />
             <span className="dribbble-preview-link">
               {zh ? '在 Dribbble 探索更多作品' : 'Explore more work on Dribbble'}
             </span>
