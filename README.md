@@ -34,6 +34,8 @@ For preparing output without publishing, use `npm run build && npm run prepare:p
 - `shared-controls.css`: navigation, common frost, reveals and disclosure states.
 - `theme-preview.css`: optional `?theme=dark` local design study.
 - `interactions.css`: current project shapes, hero actions and media entrances.
+- Use `OverlayScrollArea` for scrollable case-study previews. It shares the
+  thumb color, inset, and visibility rules across projects.
 - `app/motion/runtime.ts`: shared font readiness, one-shot viewport observer,
   reduced-motion subscription, reveal timing and keyframes.
 - `TextReveal` and `RevealImage` use those services. Surface/media attributes keep

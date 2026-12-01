@@ -20,7 +20,7 @@
   position: absolute;
   inset: 0 0 auto;
   border-radius: 999px;
-  background: #b8c0d2;
+  background: rgb(184 192 210 / 50%);
   opacity: var(--scroll-thumb-opacity, 0);
   pointer-events: var(--scroll-thumb-events, none);
   cursor: grab;
