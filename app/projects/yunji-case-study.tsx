@@ -120,6 +120,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
   const guidelines = [
     {
       id: 'color-guidelines',
+      file: 'color-guidelines.webp',
       title: zh ? '颜色规范' : 'Color guidelines',
       width: 1600,
       height: 6102,
@@ -129,9 +130,10 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
     },
     {
       id: 'font-guidelines',
+      file: 'font-guidelines-content.webp',
       title: zh ? '字体规范' : 'Typography guidelines',
-      width: 1600,
-      height: 4174,
+      width: 2000,
+      height: 6800,
       alt: zh
         ? '云迹字体规范：系统字体、字号层级、字重与行高'
         : 'Yunji typography guidelines: system fonts, type scale, weights and line heights',
@@ -182,7 +184,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
           </p>
         </div>
       </TiltCard>
-      {guidelines.map(({ id, title, width, height, alt }) => (
+      {guidelines.map(({ id, file, title, width, height, alt }) => (
         <figure className="yunji-guideline" key={id}>
           <figcaption>
             <h3 id={id}>{title}</h3>
@@ -190,7 +192,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
           </figcaption>
           <div className="yunji-guidelines-scroll" tabIndex={0} role="region" aria-labelledby={id}>
             <img
-              src={`${basePath}/projects/yunji/${id}.webp`}
+              src={`${basePath}/projects/yunji/${file}`}
               width={width}
               height={height}
               alt={alt}
