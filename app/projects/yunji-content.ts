@@ -7,8 +7,8 @@ export const yunjiChapters = [
     title: ['从分散的资料，到共同维护的内容。', 'From scattered files to shared knowledge.'],
     paragraphs: [
       [
-        '企业内容分散在微信文件、在线协作文档和本地资料中。内容持续积累，却缺少统一的组织、维护与使用方式。乐享 1.0 已有基础文档能力，团队希望探索新的知识管理与协作体验，云迹因此以内部孵化项目启动。',
-        'Enterprise content lived across chat attachments, collaborative documents and local files. As content accumulated, there was no consistent way to organize and maintain it. With basic document capabilities already in Lexiang 1.0, the team incubated Yunji to explore a new knowledge and collaboration experience.',
+        '乐享原有能力以企业社区为基础，知识库嵌在「K 吧」中。随着功能持续积累，知识管理入口与其他社区能力交织；资料又分散在微信文件、在线协作文档和本地文件中。云迹以内部孵化项目启动，探索如何统一组织知识，并让沉淀的内容进入企业日常协作与业务。',
+        'Lexiang’s existing capabilities centered on an enterprise community, with knowledge management embedded in K Bar. As features accumulated, knowledge entry points became intertwined with other community functions, while information remained scattered across chat attachments, online documents and local files. Yunji began as an internal incubation project to organize knowledge and connect it with everyday collaboration and business work.',
       ],
       [
         '早期具体客户场景和正式研究输入有限。我与产品团队结合现有工具的问题及竞品分析，先建立可供内部使用的核心产品，再通过真实使用持续检验方向。',
@@ -20,13 +20,13 @@ export const yunjiChapters = [
     id: 'system',
     label: ['产品框架', 'Product framework'],
     title: [
-      '不止于写文档，\n更要围绕内容工作。',
-      'Beyond writing documents.\nWorking around content.',
+      '从知识沉淀，\n到围绕内容推进工作。',
+      'From captured knowledge\nto work built around content.',
     ],
     paragraphs: [
       [
-        '计划整理、讨论、任务分配和进度跟踪相互关联。我的设计范围从编辑页面扩展到文档、任务与智能表格，让内容对象与操作方式保持一致。',
-        'Planning, discussion, task assignment and progress tracking are connected activities. My scope grew beyond the editor to documents, tasks and databases, with consistent objects and interaction patterns across the product.',
+        '产品框架围绕知识的组织管理、编辑协作与利用分享展开。知识库和目录建立内容归属，文档承载共同编辑与讨论，任务与智能表格把内容连接到负责人、状态和进度。我的设计重点是串起这些工作环节，让团队能够围绕同一份内容持续协作。',
+        'The framework followed three connected activities: organizing knowledge, editing and collaborating, and putting knowledge to use. Knowledge bases and directories established context; documents supported shared editing and discussion; tasks and databases connected content to owners, status and progress. I focused on linking these activities so teams could keep working around the same content.',
       ],
     ],
     image: 'S03',
@@ -77,18 +77,18 @@ export const yunjiChapters = [
     ],
     paragraphs: [
       [
-        '我将工作界面分成内容层、功能扩展层和导航辅助层。正文保持主体位置；评论、任务和大纲按需展开；空间切换、搜索及目录则作为全局辅助。',
-        'I organized the workspace into content, contextual extensions and navigation. The document remains central; comments, tasks and outlines expand when needed; space switching, search and the content tree support global navigation.',
+        '我将界面拆解为背景层、侧栏区、正文区与悬浮层：背景承载基础框架，正文承担核心阅读与编辑，侧栏容纳目录及任务、评论等辅助信息，临时操作在正文之上浮现。各层职责明确，让内容始终处于视觉与操作的中心。',
+        'I separated the interface into a background layer, sidebars, the document area and overlays. The background established the frame, the document carried core reading and editing, sidebars held navigation and contextual information such as tasks and comments, and temporary controls appeared above the content. Clear responsibilities kept the document central to both attention and interaction.',
       ],
       [
-        '左右侧栏由用户主动展开或收起。阅读时减少面板占用，处理任务与评论时并列查看，让同一框架兼容专注阅读与复杂工作。',
-        'Users can open or close the side panels themselves. Reading can stay focused, while tasks and comments can be viewed alongside the document. The same framework supports both concentrated reading and information-rich work.',
+        '层次划分进一步服务于可操作、可调整的工作区。左右侧栏由用户主动展开或收起，阅读时减少干扰，处理任务与评论时并列查看；再通过统一的状态、文字层级与视觉规则，保持不同信息密度下的认知连续性。',
+        'These layers supported an actionable, adjustable workspace. Users could collapse sidebars for focused reading or open tasks and comments alongside the document. Consistent states, typographic hierarchy and visual rules maintained continuity as information density changed.',
       ],
     ],
     image: 'S05',
     caption: [
-      '内容、功能扩展与导航辅助，建立稳定的界面层次。',
-      'A consistent hierarchy for content, contextual tools and navigation.',
+      '以正文为中心，区分基础框架、辅助信息与临时操作。',
+      'A document-centered hierarchy separates the frame, supporting information and temporary controls.',
     ],
     secondaryImage: 'S06',
     secondaryCaption: [
@@ -145,8 +145,8 @@ export const yunjiChapters = [
     title: ['同一组信息，\n不同的工作视角。', 'One set of information.\nDifferent ways to work.'],
     paragraphs: [
       [
-        '负责人、日期和状态等结构化记录，可以在表格、看板与日历视图间切换。表格适合整理属性，看板关注状态分布，日历聚焦时间安排。',
-        'Structured records such as owners, dates and status can be viewed as a table, board or calendar. Tables support attribute management, boards emphasize status, and calendars focus on scheduling.',
+        '同一组负责人、日期和状态等结构化记录，需要支持不同的工作关注点。我将表格、看板与日历组织为同一数据的不同视图：表格整理属性，看板跟进状态，日历安排时间，切换视角时保持记录一致。',
+        'The same records of owners, dates and status needed to support different priorities. I organized tables, boards and calendars as views of one dataset: tables for attributes, boards for progress and calendars for scheduling, keeping records consistent across perspectives.',
       ],
       [
         '每条记录又可以展开为带属性与正文的页面，默认在侧栏打开，整页入口在悬浮操作时出现。重点是协调视图、记录与详情之间的关系，让结构化信息与详细内容保持连接。',

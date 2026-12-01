@@ -370,3 +370,105 @@
     opacity: 1;
   }
 }
+
+.dribbble-action {
+  position: relative;
+  z-index: 7;
+}
+.dribbble-preview {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 16px);
+  width: min(380px, calc(100vw - 40px));
+  padding: 20px;
+  border: 1px solid #ffffffb3;
+  border-radius: 26px;
+  background: #fffffff2;
+  box-shadow: 0 18px 64px #25203824;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: #222;
+  display: block;
+  cursor: pointer;
+  animation: dribbble-preview-in 180ms ease-in-out both;
+}
+.dribbble-preview::after {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  right: 0;
+  height: 20px;
+}
+.dribbble-action[data-placement='below'] .dribbble-preview {
+  bottom: auto;
+  top: calc(100% + 16px);
+}
+.dribbble-action[data-placement='below'] .dribbble-preview::after {
+  bottom: auto;
+  top: -18px;
+}
+.dribbble-preview-stack {
+  display: block;
+  position: relative;
+  aspect-ratio: 4/3;
+  margin: 24px 22px 38px;
+  perspective: 900px;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.dribbble-preview-stack .stack {
+  pointer-events: none;
+}
+.dribbble-preview-stack .stack-card-content {
+  background: #e6e7e9;
+}
+.dribbble-preview-stack .stack-card:not([data-top]) .stack-card-content img {
+  opacity: 0;
+}
+.dribbble-preview-stack .stack-card-content img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 180ms ease-in-out;
+}
+.dribbble-preview-link {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666;
+}
+.dribbble-preview:hover .dribbble-preview-link,
+.dribbble-preview:focus-visible .dribbble-preview-link,
+.dribbble-preview:active .dribbble-preview-link {
+  color: #ea4c89;
+}
+.dribbble-preview:focus-visible {
+  outline: 2px solid #ea4c89;
+  outline-offset: 4px;
+}
+.work-hero:has(.dribbble-action[data-open='true']) {
+  overflow: visible;
+  z-index: 10;
+}
+@keyframes dribbble-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dribbble-preview {
+    animation: none;
+  }
+}

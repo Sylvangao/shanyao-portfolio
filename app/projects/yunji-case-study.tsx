@@ -97,9 +97,9 @@ function Figure({
           width={id === 'S01' ? 2800 : 2400}
           height={
             id === 'S01'
-              ? 1400
+              ? 1456
               : id === 'S03'
-                ? 1222
+                ? 1394
                 : id === 'S10'
                   ? 1351
                   : id === 'S11'
@@ -350,22 +350,22 @@ export function YunjiCaseStudy() {
               <div className="yunji-pillars">
                 {[
                   [
-                    '文档',
-                    'Documents',
-                    '承载说明、讨论与知识',
-                    'Capture ideas, discussion and knowledge',
+                    '组织管理',
+                    'Organize',
+                    '用知识库与目录建立内容归属',
+                    'Give knowledge a home and a clear structure',
                   ],
                   [
-                    '任务',
-                    'Tasks',
-                    '连接来源、责任与执行',
-                    'Connect context, ownership and action',
+                    '编辑协作',
+                    'Collaborate',
+                    '围绕同一份文档编辑、讨论与维护',
+                    'Edit, discuss and maintain shared documents',
                   ],
                   [
-                    '智能表格',
-                    'Databases',
-                    '组织记录，切换工作视角',
-                    'Structure records, switch perspectives',
+                    '利用分享',
+                    'Put knowledge to work',
+                    '以任务、表格和分享衔接业务行动',
+                    'Connect tasks, databases and sharing to action',
                   ],
                 ].map(([cn, en, desc, descEn], i) => (
                   <div key={en} data-reveal-surface>

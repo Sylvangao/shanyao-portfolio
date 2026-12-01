@@ -1,5 +1,6 @@
 'use client';
 
+import { DribbblePreview } from './dribbble-preview';
 import { attachProjectTilt } from './motion/project-tilt';
 import { TextReveal } from './text-reveal';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
@@ -67,18 +68,7 @@ export function ContactPopover({
       ref={root}
       data-reveal-scope
     >
-      {variant === 'hero' && (
-        <a
-          data-reveal-media
-          className="social-trigger"
-          href="https://dribbble.com/nealgao"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="View Shanyao on Dribbble"
-        >
-          <img src={`${basePath}/icons/dribbble.svg`} alt="" aria-hidden="true" />
-        </a>
-      )}
+      {variant === 'hero' && <DribbblePreview zh={zh} />}
       <div
         className="contact-action"
         data-open={open ? 'true' : 'false'}
