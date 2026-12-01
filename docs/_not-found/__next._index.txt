@@ -1,7 +1,0 @@
-1:"$Sreact.fragment"
-2:I[7121,[],""]
-3:I[4581,[],""]
-:HL["/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/465a1cb8dab49e0d.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/e521916ce3cdbd9d.css","style"]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/465a1cb8dab49e0d.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/e521916ce3cdbd9d.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"suppressHydrationWarning":true,"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"RZib13WmXUPw-KyAxhlW5"}
