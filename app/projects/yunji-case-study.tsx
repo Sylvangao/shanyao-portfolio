@@ -1,6 +1,7 @@
 'use client';
 
 import { IconUser, IconTools, IconUsers, IconCalendar } from '@tabler/icons-react';
+import { OverlayScrollArea } from '../components/overlay-scroll-area';
 import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
@@ -190,7 +191,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
             <h3 id={id}>{title}</h3>
             <span>{zh ? '图内纵向滚动' : 'Scroll inside to browse'}</span>
           </figcaption>
-          <div className="yunji-guidelines-scroll" tabIndex={0} role="region" aria-labelledby={id}>
+          <OverlayScrollArea className="yunji-guidelines-scroll" aria-labelledby={id}>
             <img
               src={`${basePath}/projects/yunji/${file}`}
               width={width}
@@ -199,7 +200,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
               loading="lazy"
               decoding="async"
             />
-          </div>
+          </OverlayScrollArea>
         </figure>
       ))}
     </div>

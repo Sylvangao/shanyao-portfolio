@@ -219,10 +219,6 @@
   block-size: clamp(420px, 44vw, 520px);
   border: 1px solid #e9ecf3;
   border-radius: 24px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #b8c0d2 #f6f8fc;
   background: #fff;
 }
 .yunji-guidelines-scroll:focus-visible {
@@ -353,9 +349,6 @@
 }
 .yunji-data-scroll {
   height: 190px;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #b8c0d2 #fff;
 }
 .yunji-data-scroll:focus-visible {
   outline: 2px solid #1a79ff;

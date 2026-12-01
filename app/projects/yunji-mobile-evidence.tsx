@@ -1,3 +1,4 @@
+import { OverlayScrollArea } from '../components/overlay-scroll-area';
 import { TiltCard } from '../components/tilt-card';
 import { TextReveal } from '../text-reveal';
 
@@ -30,10 +31,8 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
             ))}
           </dl>
           <div className="yunji-evidence-preview">
-            <div
+            <OverlayScrollArea
               className="yunji-data-scroll"
-              tabIndex={0}
-              role="region"
               aria-label={
                 zh ? '移动端数据归档，可滚动浏览' : 'Mobile data archive, scroll to browse'
               }
@@ -49,7 +48,7 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
                 }
                 loading="lazy"
               />
-            </div>
+            </OverlayScrollArea>
             <span>
               {zh ? '数据归档截图 · 图内滚动浏览 ↓' : 'Data archive · Scroll within the image ↓'}
             </span>

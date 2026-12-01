@@ -1,4 +1,52 @@
 /* Project cutouts, independent shadows, hero actions and entrance states. */
+.overlay-scroll-area {
+  position: relative;
+}
+.overlay-scroll-viewport {
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.overlay-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+.overlay-scroll-track {
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-end: 4px;
+  width: 6px;
+  pointer-events: none;
+}
+.overlay-scroll-thumb {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: 999px;
+  background: #b8c0d2;
+  opacity: var(--scroll-thumb-opacity, 0);
+  pointer-events: var(--scroll-thumb-events, none);
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 160ms ease;
+}
+.overlay-scroll-viewport:focus-visible + .overlay-scroll-track,
+.overlay-scroll-track:is([data-scrolling], [data-dragging]) {
+  --scroll-thumb-opacity: 1;
+  --scroll-thumb-events: auto;
+}
+.overlay-scroll-track[data-dragging] .overlay-scroll-thumb {
+  cursor: grabbing;
+}
+@media (hover: hover) and (pointer: fine) {
+  .overlay-scroll-area:hover > .overlay-scroll-track {
+    --scroll-thumb-opacity: 1;
+    --scroll-thumb-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay-scroll-thumb {
+    transition: none;
+  }
+}
+
 .notched-project {
   position: relative;
   isolation: isolate;
