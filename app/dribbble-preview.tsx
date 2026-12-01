@@ -142,12 +142,11 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
           href={profileUrl}
           target="_blank"
           rel="noreferrer"
-          aria-label={zh ? '查看 Dribbble 作品主页' : 'View Dribbble portfolio'}
         >
           <div className="dribbble-preview-surface project-tilt-surface">
             <DribbbleDeck />
             <span className="dribbble-preview-link">
-              {zh ? '在 Dribbble 探索更多作品' : 'Explore more work on Dribbble'}
+              {zh ? '查看我的 Dribbble 主页' : 'View my Dribbble profile'}
             </span>
           </div>
         </a>
