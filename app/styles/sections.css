@@ -599,12 +599,6 @@ main[lang='zh-CN'] .value-card p {
   transform: translateY(8px) scale(0.97);
   transform-origin: right bottom;
 }
-.footer-contact-root .contact-action:hover .footer-contact-popover {
-  transform: translateY(0) scale(1);
-}
-.footer-contact-root .contact-action:focus-within .footer-contact-popover {
-  transform: translateY(0) scale(1);
-}
 .footer-contact-root .contact-action[data-open='true'] .footer-contact-popover {
   transform: translateY(0) scale(1);
 }
@@ -874,12 +868,6 @@ main[lang='zh-CN'] .value-card p {
     transform: translate(-50%, calc(-50% + 8px)) scale(0.97);
     transform-origin: center;
   }
-  .footer-contact-root .contact-action:hover .footer-contact-popover {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  .footer-contact-root .contact-action:focus-within .footer-contact-popover {
-    transform: translate(-50%, -50%) scale(1);
-  }
   .footer-contact-root .contact-action[data-open='true'] .footer-contact-popover {
     transform: translate(-50%, -50%) scale(1);
   }
@@ -928,14 +916,10 @@ main[lang='zh-CN'] .value-card p {
 }
 
 /* Lift the contact overlay above the decorative footer reveal curve. */
-.site-footer:has(
-  .footer-contact-root .contact-action:is(:hover, :focus-within, [data-open='true'])
-) {
+.site-footer:has(.footer-contact-root .contact-action[data-open='true']) {
   overflow: visible;
   z-index: 10;
 }
-.footer-cta:has(
-  .footer-contact-root .contact-action:is(:hover, :focus-within, [data-open='true'])
-) {
+.footer-cta:has(.footer-contact-root .contact-action[data-open='true']) {
   z-index: 3;
 }

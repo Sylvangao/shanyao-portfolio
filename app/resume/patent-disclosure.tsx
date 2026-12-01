@@ -56,7 +56,7 @@ export function PatentDisclosure({
         {
           height: `${expanded ? Math.max(2, from) : from}px`,
           marginTop: from > 0 ? '16px' : '0px',
-          opacity: expanded ? 1 : 1,
+          opacity: 1,
           borderRadius: expanded && from < 3 ? '1px' : '14px',
         },
         {

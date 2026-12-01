@@ -818,8 +818,6 @@ main[lang='zh-CN'] .resume-body h3 {
   height: 32px;
   flex: 0 0 48px;
   object-fit: contain;
-}
-.resume-brand-mark .resume-org-logo {
   filter: brightness(0) invert(1);
 }
 .resume-brand-zhihu .resume-org-logo {

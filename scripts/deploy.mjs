@@ -10,6 +10,9 @@ function run(command, args, capture = false) {
     throw new Error(`${command} ${args.join(' ')} failed. ${capture ? result.stderr : ''}`);
   return result.stdout?.trim() ?? '';
 }
+if (run('git', ['branch', '--show-current'], true) !== 'main') {
+  throw new Error('Check out main before deploying GitHub Pages.');
+}
 // Keep source changes reviewable: deploy only an already committed source tree.
 const dirty = run('git', ['status', '--porcelain', '--untracked-files=normal'], true);
 if (dirty.split('\n').some((line) => line && !line.slice(3).startsWith('docs/'))) {

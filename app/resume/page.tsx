@@ -251,7 +251,7 @@ export default function ResumePage() {
                   >
                     <img
                       className="resume-org-logo"
-                      src={`${base}/logos/${e.logo}.${['tencent', 'zhihu', 'meizu', 'baidu', 'blue-eagle'].includes(e.logo) ? 'svg' : 'png'}`}
+                      src={`${base}/logos/${e.logo}.svg`}
                       alt={e.company[n]}
                     />
                   </span>

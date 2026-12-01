@@ -63,33 +63,30 @@ export function useWorkMotion() {
         frame = 0;
         return;
       }
-      const measured = new Map(
-        Array.from(layout, ([element, rect]) => [
-          element,
-          { top: rect.top - targetScroll, height: rect.height },
-        ]),
-      );
       smoothScroll += (targetScroll - smoothScroll) * 0.11;
       const lag = targetScroll - smoothScroll;
       const heroShift = Math.max(-78, Math.min(78, lag * 0.38));
       const ambienceShift = Math.max(-24, Math.min(24, lag * 0.1));
       hero?.style.setProperty('--hero-shift', `${heroShift}px`);
       hero?.style.setProperty('--ambience-shift', `${ambienceShift}px`);
-      const viewportCenter = window.innerHeight / 2;
+      const viewportHeight = window.innerHeight;
+      const singleColumn = window.innerWidth <= 1024;
+      const viewportCenter = viewportHeight / 2;
       const strengths = [0.022, 0.034, 0.026];
       cards.forEach((card, index) => {
-        const rect = measured.get(card)!;
-        const distance = rect.top + rect.height / 2 - viewportCenter;
+        const rect = layout.get(card)!;
+        const distance = rect.top - targetScroll + rect.height / 2 - viewportCenter;
         const shift = Math.max(-24, Math.min(24, -distance * strengths[index % strengths.length]));
         card.style.setProperty('--card-shift', `${shift}px`);
       });
       overlapSections.forEach(({ section, title, cards: sectionCards }) => {
         if (!title) return;
-        const rect = measured.get(section)!;
+        const sectionTop = layout.get(section)!.top - targetScroll;
         const progress = Math.max(
           0,
-          Math.min(1, (window.innerHeight * 0.72 + 240 - rect.top) / (window.innerHeight * 0.62)),
+          Math.min(1, (viewportHeight * 0.72 + 240 - sectionTop) / (viewportHeight * 0.62)),
         );
+        const columns = section.classList.contains('portfolio-section') ? 2 : 3;
         const eased = progress * progress * (3 - 2 * progress);
         // Delay both headings by ~10% of viewport height; cards retain their timing.
         const titleReveal = Math.max(0, Math.min(1, (progress - 0.72) / 0.28));
@@ -98,29 +95,19 @@ export function useWorkMotion() {
         title.style.setProperty('--overlap-title-shift', `${(1 - titleRevealEased) * 100}px`);
         sectionCards.forEach((card, index) => {
           // Stacked cards must reveal as each card enters the viewport.
-          const cardRect = measured.get(card)!;
+          const cardRect = layout.get(card)!;
           const cardProgress =
-            window.innerWidth <= 1024
-              ? Math.max(
+            !singleColumn && index < columns
+              ? progress
+              : Math.max(
                   0,
                   Math.min(
                     1,
-                    (window.innerHeight * 0.94 - cardRect.top) /
-                      Math.min(window.innerHeight * 0.65, cardRect.height),
+                    (viewportHeight * 0.94 - (cardRect.top - targetScroll)) /
+                      Math.min(viewportHeight * 0.65, cardRect.height),
                   ),
-                )
-              : index < (section.classList.contains('portfolio-section') ? 2 : 3)
-                ? progress
-                : Math.max(
-                    0,
-                    Math.min(
-                      1,
-                      (window.innerHeight * 0.94 - cardRect.top) /
-                        Math.min(window.innerHeight * 0.65, cardRect.height),
-                    ),
-                  );
-          const columns = section.classList.contains('portfolio-section') ? 2 : 3;
-          const staggerIndex = window.innerWidth <= 1024 ? 0 : index % columns;
+                );
+          const staggerIndex = singleColumn ? 0 : index % columns;
           const motionStart = 0.08 + staggerIndex * 0.09;
           const motion = Math.max(0, Math.min(1, (cardProgress - motionStart) / 0.32));
           const motionEased = motion * motion * (3 - 2 * motion);

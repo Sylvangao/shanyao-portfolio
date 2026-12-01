@@ -5,55 +5,58 @@ import { dribbbleShots } from './dribbble-shots';
 import { attachProjectTilt } from './motion/project-tilt';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
+const profileUrl = 'https://dribbble.com/nealgao';
+
 export function DribbblePreview({ zh }: { zh: boolean }) {
   const [open, setOpen] = useState(false);
-  const [cycling, setCycling] = useState(false);
   const [below, setBelow] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLAnchorElement>(null);
+  const panel = useRef<HTMLAnchorElement>(null);
   const attachPreviewTilt = useCallback((node: HTMLAnchorElement | null) => {
-    if (node) return attachProjectTilt(node);
+    panel.current = node;
+    if (!node) return;
+    const detach = attachProjectTilt(node);
+    return () => {
+      detach();
+      panel.current = null;
+    };
   }, []);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const id = useId();
-  const cancelClose = () => {
-    if (timer.current) clearTimeout(timer.current);
-  };
+  const cancelClose = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+  }, []);
+  const dismiss = useCallback(() => {
+    cancelClose();
+    setOpen(false);
+  }, [cancelClose]);
   const show = () => {
     cancelClose();
     setOpen(true);
-    setCycling(true);
   };
-  const close = () => {
-    cancelClose();
-    setCycling(false);
-    timer.current = setTimeout(() => setOpen(false), 140);
-  };
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
+  useEffect(() => cancelClose, [cancelClose]);
   useEffect(() => {
     if (!open) return;
     const place = () => {
-      const trigger = root.current?.querySelector('a');
-      const panel = root.current?.querySelector<HTMLElement>('.dribbble-preview');
-      if (trigger && panel) setBelow(trigger.getBoundingClientRect().top < panel.offsetHeight + 16);
+      if (trigger.current && panel.current) {
+        setBelow(trigger.current.getBoundingClientRect().top < panel.current.offsetHeight + 16);
+      }
     };
-    const dismiss = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    const onOutsidePointer = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) dismiss();
     };
     place();
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, { passive: true });
-    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('pointerdown', onOutsidePointer);
     return () => {
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place);
-      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('pointerdown', onOutsidePointer);
     };
-  }, [open]);
+  }, [open, dismiss]);
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   return (
     <div
@@ -64,23 +67,29 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
       onPointerEnter={(event) => {
         if (event.pointerType !== 'touch') show();
       }}
-      onPointerLeave={close}
+      onPointerLeave={() => {
+        cancelClose();
+        timer.current = setTimeout(() => {
+          if (!root.current?.contains(document.activeElement)) dismiss();
+        }, 140);
+      }}
       onFocusCapture={show}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false);
+        if (!event.currentTarget.contains(event.relatedTarget)) dismiss();
       }}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          cancelClose();
-          setOpen(false);
+        if (event.key === 'Escape' && open) {
+          trigger.current?.focus();
+          dismiss();
           event.stopPropagation();
         }
       }}
     >
       <a
         className="social-trigger"
+        ref={trigger}
         data-reveal-media
-        href="https://dribbble.com/nealgao"
+        href={profileUrl}
         target="_blank"
         rel="noreferrer"
         aria-label={zh ? '在 Dribbble 查看山药的作品' : 'View Shanyao on Dribbble'}
@@ -94,7 +103,7 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
           className="dribbble-preview"
           ref={attachPreviewTilt}
           id={id}
-          href="https://dribbble.com/nealgao"
+          href={profileUrl}
           target="_blank"
           rel="noreferrer"
           aria-label={zh ? '查看 Dribbble 作品主页' : 'View Dribbble portfolio'}
@@ -109,16 +118,15 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
                 radius={16}
                 frame={3}
                 interactive={false}
-                autoplay={cycling}
+                autoplay
                 autoplayDelay={1000}
                 pauseOnHover={false}
                 cards={dribbbleShots.map((shot) => (
                   <img
                     key={shot.id}
-                    src={shot.src.startsWith('/') ? `${basePath}${shot.src}` : shot.src}
+                    src={`${basePath}${shot.src}`}
                     alt={shot.title}
                     loading="eager"
-                    referrerPolicy="no-referrer"
                     draggable={false}
                   />
                 ))}

@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
+
+const siteUrl = new URL('https://sylvangao.github.io/shanyao-portfolio/');
+const shareImage = new URL('og.png', siteUrl);
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://shanyao-portfolio.pages.dev'),
+  metadataBase: siteUrl,
   title: 'Shanyao — Designer',
   description:
     'Thoughtful design for useful things. Portfolio of Shanyao, an independent designer.',
@@ -13,13 +17,13 @@ export const metadata: Metadata = {
     title: 'Shanyao — Designer',
     description: 'Thoughtful design for useful things.',
     type: 'website',
-    images: ['/og.png'],
+    images: [shareImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shanyao — Designer',
     description: 'Thoughtful design for useful things.',
-    images: ['/og.png'],
+    images: [shareImage],
   },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

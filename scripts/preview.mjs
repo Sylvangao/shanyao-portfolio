@@ -14,20 +14,28 @@ const types = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.txt': 'text/plain',
   '.ttf': 'font/ttf',
   '.woff2': 'font/woff2',
 };
 if (!existsSync(`${root}/work/index.html`)) throw new Error('Run npm run build first.');
 createServer((request, response) => {
   let pathname;
+  let search;
   try {
-    pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const url = new URL(request.url, 'http://localhost');
+    pathname = decodeURIComponent(url.pathname);
+    search = url.search;
   } catch {
     response.writeHead(400).end();
     return;
   }
   if (pathname === '/') {
-    response.writeHead(302, { Location: `${prefix}/work/` }).end();
+    response.writeHead(302, { Location: `${prefix}/work/${search}` }).end();
+    return;
+  }
+  if (pathname === prefix) {
+    response.writeHead(308, { Location: `${prefix}/${search}` }).end();
     return;
   }
   if (!pathname.startsWith(`${prefix}/`)) {
@@ -35,7 +43,7 @@ createServer((request, response) => {
     return;
   }
   let file = resolve(root, `.${pathname.slice(prefix.length)}`);
-  if (!file.startsWith(`${root}${sep}`)) {
+  if (file !== root && !file.startsWith(`${root}${sep}`)) {
     response.writeHead(403).end();
     return;
   }

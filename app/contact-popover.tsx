@@ -14,47 +14,67 @@ export function ContactPopover({
   variant?: 'hero' | 'footer' | 'resume';
   revealReady?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<'closed' | 'preview' | 'pinned'>('closed');
   const [popoverSeen, setPopoverSeen] = useState(false);
   const [placement, setPlacement] = useState<'above' | 'below'>('above');
-  const root = useRef<HTMLDivElement>(null);
+  const action = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const open = mode !== 'closed';
   const zh = lang === 'zh';
   const popoverId = useId();
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const bindPanel = useCallback((node: HTMLDivElement | null) => {
+    panel.current = node;
+    if (!node) return;
+    const detach = attachProjectTilt(node);
+    return () => {
+      detach();
+      panel.current = null;
+    };
+  }, []);
   const placePopover = useCallback(() => {
-    const trigger = root.current?.querySelector<HTMLElement>('.contact-trigger');
-    const popover = root.current?.querySelector<HTMLElement>('.contact-popover');
-    if (!trigger || !popover) return;
-    const triggerRect = trigger.getBoundingClientRect();
-    const requiredSpace = popover.offsetHeight + 20;
-    setPlacement(triggerRect.top < requiredSpace ? 'below' : 'above');
+    if (!trigger.current || !panel.current) return;
+    const top = trigger.current.getBoundingClientRect().top;
+    setPlacement(top < panel.current.offsetHeight + 20 ? 'below' : 'above');
   }, []);
 
-  useEffect(() => {
-    const close = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', escape);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', escape);
-    };
+  const cancelClose = useCallback(() => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = undefined;
   }, []);
+  const dismiss = useCallback(() => {
+    cancelClose();
+    setMode('closed');
+  }, [cancelClose]);
+  const preview = () => {
+    cancelClose();
+    setPopoverSeen(true);
+    setMode((current) => (current === 'closed' ? 'preview' : current));
+  };
+  useEffect(() => cancelClose, [cancelClose]);
 
   useEffect(() => {
     if (!open) return;
+    const close = (event: PointerEvent) => {
+      if (!action.current?.contains(event.target as Node)) dismiss();
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') dismiss();
+    };
     placePopover();
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', escape);
     window.addEventListener('scroll', placePopover, { passive: true });
     window.addEventListener('resize', placePopover);
     return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', escape);
       window.removeEventListener('scroll', placePopover);
       window.removeEventListener('resize', placePopover);
     };
-  }, [open, placePopover]);
+  }, [open, dismiss, placePopover]);
 
   return (
     <div
@@ -65,39 +85,41 @@ export function ContactPopover({
             ? 'resume-wechat'
             : 'hero-actions'
       }
-      ref={root}
       data-reveal-scope
     >
       {variant === 'hero' && <DribbblePreview zh={zh} />}
       <div
         className="contact-action"
-        data-open={open ? 'true' : 'false'}
+        ref={action}
+        data-open={open}
         data-placement={placement}
-        onPointerEnter={() => {
-          placePopover();
-          setPopoverSeen(true);
+        onPointerEnter={(event) => {
+          if (event.pointerType === 'mouse') preview();
         }}
-        onFocusCapture={() => {
-          placePopover();
-          setPopoverSeen(true);
+        onPointerLeave={(event) => {
+          if (event.pointerType !== 'mouse' || mode !== 'preview') return;
+          cancelClose();
+          // Allow the pointer to cross the gap from the button to the panel.
+          closeTimer.current = setTimeout(() => {
+            setMode((current) => (current === 'preview' ? 'closed' : current));
+          }, 160);
+        }}
+        onFocusCapture={preview}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) dismiss();
         }}
       >
         <button
           className={`contact-trigger${variant === 'footer' ? ' footer-contact-trigger' : ''}`}
+          ref={trigger}
           data-reveal-surface={variant !== 'footer' ? '' : undefined}
           type="button"
-          aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={popoverId}
-          onPointerDown={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            placePopover();
-            setOpen(true);
-          }}
-          onClick={(event) => {
-            event.preventDefault();
-            setOpen(true);
+          onClick={() => {
+            cancelClose();
+            setPopoverSeen(true);
+            setMode((current) => (current === 'pinned' ? 'closed' : 'pinned'));
           }}
           onPointerMove={(event) => {
             if (variant !== 'footer' || event.pointerType === 'touch') return;
@@ -161,11 +183,10 @@ export function ContactPopover({
         </button>
         <div
           className={`contact-popover${variant === 'footer' ? ' footer-contact-popover' : ''}`}
-          ref={(node) => {
-            if (node) return attachProjectTilt(node);
-          }}
+          ref={bindPanel}
           id={popoverId}
-          role="dialog"
+          role="region"
+          aria-hidden={!open}
           aria-label={zh ? '微信联系方式' : 'WeChat contact'}
         >
           <img
@@ -175,12 +196,12 @@ export function ContactPopover({
           />
           <div className="contact-popover-copy">
             <strong>
-              <TextReveal active={open || popoverSeen}>
+              <TextReveal active={popoverSeen}>
                 {zh ? '微信 · nealgao' : 'WeChat · nealgao'}
               </TextReveal>
             </strong>
             <span>
-              <TextReveal delay={100} active={open || popoverSeen}>
+              <TextReveal delay={100} active={popoverSeen}>
                 {zh ? '加我微信，聊聊你的项目。' : 'Add me and tell me about your project.'}
               </TextReveal>
             </span>
