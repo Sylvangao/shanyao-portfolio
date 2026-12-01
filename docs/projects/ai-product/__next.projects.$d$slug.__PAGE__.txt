@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
-2:I[8112,["209","static/chunks/209-24c7e568a8812329.js","470","static/chunks/470-13bdf2e3a68e2bcd.js","419","static/chunks/app/projects/%5Bslug%5D/page-c1d544eb3ccf073b.js"],"ProjectDetailClient"]
+2:I[8112,["209","static/chunks/209-24c7e568a8812329.js","470","static/chunks/470-7062a3053b9b0b21.js","419","static/chunks/app/projects/%5Bslug%5D/page-1789f64533779813.js"],"ProjectDetailClient"]
 3:I[484,[],"OutletBoundary"]
 4:"$Sreact.suspense"
 :HL["/shanyao-portfolio/_next/static/css/89d5926c617f895e.css","style"]
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"project":{"slug":"ai-product","en":"AI product","zh":"AI 产品","labels":["AI","Product","SaaS"],"tone":"cyan"}}],[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/89d5926c617f895e.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"ZPDUjnGpXNV_YoBtcN3nF"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"project":{"slug":"ai-product","en":"AI product","zh":"AI 产品","labels":["AI","Product","SaaS"],"tone":"cyan"}}],[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/89d5926c617f895e.css","precedence":"next"}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"RZib13WmXUPw-KyAxhlW5"}
 5:null
