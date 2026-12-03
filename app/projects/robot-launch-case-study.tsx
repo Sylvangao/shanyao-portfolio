@@ -1,13 +1,17 @@
 'use client';
 
 import { IconUser, IconTools, IconCalendar, IconPresentation } from '@tabler/icons-react';
-import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { SiteFooter } from '../site-footer';
 import { TextReveal } from '../text-reveal';
 import { ProjectBack, ProjectMeta } from './project-chrome';
-import { launchChapters } from './robot-launch-content';
+import {
+  launchChapters,
+  launchDecisions,
+  launchSlides,
+  type LaunchSlide,
+} from './robot-launch-content';
 
 function LaunchFactIcon({ index }: { index: number }) {
   const Icon = [IconUser, IconTools, IconCalendar, IconPresentation][index];
@@ -20,12 +24,33 @@ const navigation = {
   triggerId: 'launch-index',
   links: [
     { id: 'launch-context', zh: '项目背景', en: 'Context' },
-    { id: 'launch-direction', zh: '视觉思路', en: 'Visual direction' },
-    { id: 'launch-expression', zh: '具体表达', en: 'Visual approaches' },
-    { id: 'launch-production', zh: '页面制作', en: 'Production' },
-    { id: 'launch-delivery', zh: '正式交付', en: 'Delivery' },
+    { id: 'launch-expression', zh: '关键设计判断', en: 'Design decisions' },
+    { id: 'launch-delivery', zh: '制作与现场交付', en: 'Production & delivery' },
   ],
 };
+
+function LaunchSlideFigure({ number, zh }: { number: LaunchSlide; zh: boolean }) {
+  const source = `${basePath}/projects/robot-launch/slides/slide-${String(number).padStart(3, '0')}.jpg`;
+  const caption = launchSlides[number][zh ? 0 : 1];
+  return (
+    <figure className="launch-slide">
+      <a
+        href={source}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={
+          zh ? `查看成稿第 ${number} 页：${caption}` : `Open Keynote slide ${number}: ${caption}`
+        }
+      >
+        <img src={source} alt="" loading="lazy" decoding="async" width="1600" height="680" />
+      </a>
+      <figcaption>
+        <span>{zh ? `成稿 ${number}` : `Slide ${number}`}</span>
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
 
 export function RobotLaunchCaseStudy() {
   const lang = useLanguage();
@@ -52,17 +77,15 @@ export function RobotLaunchCaseStudy() {
         </h1>
         <p className="launch-subtitle">
           <TextReveal>
-            {zh
-              ? '让技术能力，成为可以想象的日常。'
-              : 'Making technology tangible in everyday life.'}
+            {zh ? 'WALL-B 发布会视觉设计' : 'WALL-B launch presentation design'}
           </TextReveal>
         </p>
         <div className="yunji-intro">
           <p>
             <TextReveal granularity="line">
               {zh
-                ? '甲方仅提供文案，我独立完成自变量机器人「一个家庭成员的诞生」发布会的全部演示画面、主视觉与 Keynote 动效。在约一周内，调用多种 AI 工具将技术文案转译为生活场景、可读图解和概念视觉，并完成发布会现场调试。'
-                : 'Starting with client-supplied copy only, I independently created all presentation imagery, the key visual and Keynote animation for X Square Robot’s “The Birth of a Family Member” launch. In approximately one week, I used multiple AI tools to translate technical copy into everyday settings, readable diagrams and conceptual visuals, then tuned the presentation on site.'}
+                ? '从客户提供的演讲文案出发，我独立完成发布会主视觉、演示页面与 Keynote 动效。整场演示从机器人进入家庭的难题讲起，用生活场景和图解解释 WALL-B 的能力，再讲清入户前的隐私和授权。'
+                : 'Starting from the client’s script, I independently designed the key visual, slides and Keynote motion. The presentation used everyday scenes to show why homes are challenging, diagrams to explain WALL-B’s capabilities, and paired slides to explain privacy and consent.'}
             </TextReveal>
           </p>
         </div>
@@ -70,13 +93,13 @@ export function RobotLaunchCaseStudy() {
           {[
             [
               ['我的角色', 'My role'],
-              ['独立 AI 视觉与动效设计', 'Independent AI visual & motion designer'],
+              ['独立视觉与动效设计', 'Independent visual & motion designer'],
             ],
             [
               ['设计范围', 'Scope'],
               [
-                'AI 视觉 / 演示页面 / Keynote / 现场调试',
-                'AI visuals / Slides / Keynote / On-site tuning',
+                '主视觉 / 演示页面 / Keynote / 现场调试',
+                'Key visual / Slides / Keynote / On-site tuning',
               ],
             ],
             [
@@ -115,11 +138,98 @@ export function RobotLaunchCaseStudy() {
             : '“The Birth of a Family Member” · Launch event'}
         </figcaption>
       </figure>
-      <section className="yunji-width launch-video" aria-labelledby="launch-video-title">
+      <section
+        id="launch-direction"
+        className="yunji-width launch-selected"
+        aria-labelledby="launch-selected-title"
+      >
+        <h2 id="launch-selected-title">
+          {zh ? '从开场主视觉到技术图解' : 'From opening visual to technical diagram'}
+        </h2>
+        <div className="launch-slide-grid" data-columns="2">
+          <LaunchSlideFigure number={1} zh={zh} />
+          <LaunchSlideFigure number={54} zh={zh} />
+        </div>
+      </section>
+      <nav
+        id="launch-index"
+        className="yunji-index yunji-width"
+        aria-label={zh ? '案例章节' : 'Case study navigation'}
+      >
+        {navigation.links.map((link, i) => (
+          <a href={`#${link.id}`} key={link.id}>
+            <span>0{i + 1}</span>
+            {zh ? link.zh : link.en}
+          </a>
+        ))}
+      </nav>
+      <article className="yunji-story yunji-width">
+        {launchChapters.map((chapter, index) => (
+          <section className="yunji-chapter" id={chapter.id} key={chapter.id}>
+            <div className="yunji-chapter-heading">
+              {chapter.id === 'launch-delivery' && (
+                <span id="launch-production" aria-hidden="true" />
+              )}
+              <p className="yunji-eyebrow">{`${String(index + 1).padStart(2, '0')} / ${copy(chapter.label)}`}</p>
+              <h2>
+                <TextReveal granularity="line">{copy(chapter.title)}</TextReveal>
+              </h2>
+            </div>
+            <div className="yunji-copy">
+              {chapter.paragraphs.map((paragraph, i) => (
+                <p key={i}>
+                  <TextReveal granularity="line">{copy(paragraph)}</TextReveal>
+                </p>
+              ))}
+            </div>
+            {chapter.id === 'launch-expression' && (
+              <div className="launch-expression-themes">
+                {launchDecisions.map((decision, i) => (
+                  <section className="launch-decision" key={decision.title[1]}>
+                    <header>
+                      <span className="yunji-reflection-number" aria-hidden="true">
+                        0{i + 1}
+                      </span>
+                      <div>
+                        <h3>{copy(decision.title)}</h3>
+                        <p>{copy(decision.text)}</p>
+                      </div>
+                    </header>
+                    <div className="launch-slide-grid" data-columns={decision.columns}>
+                      {decision.slides.map((number) => (
+                        <LaunchSlideFigure key={number} number={number} zh={zh} />
+                      ))}
+                    </div>
+                    <ul
+                      className="launch-clip-links"
+                      aria-label={zh ? '对应现场片段' : 'Related launch clips'}
+                    >
+                      {decision.clips.map((clip) => (
+                        <li key={clip.seconds}>
+                          <a
+                            href={`https://www.bilibili.com/video/BV1RhoYBtEKJ/?t=${clip.seconds}`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {copy(clip.label)} · {clip.time} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+      </article>
+      <section
+        id="launch-video"
+        className="yunji-width launch-video"
+        aria-labelledby="launch-video-title"
+      >
         <div className="launch-video-heading">
-          <h2 id="launch-video-title">
-            {zh ? '在现场，看设计如何展开。' : 'See the design in motion.'}
-          </h2>
+          <h2 id="launch-video-title">{zh ? '观看完整发布会' : 'Watch the full launch'}</h2>
           <a href="https://www.bilibili.com/video/BV1RhoYBtEKJ/" target="_blank" rel="noreferrer">
             {zh ? '在 B 站观看 ↗' : 'Watch on Bilibili ↗'}
           </a>
@@ -139,136 +249,6 @@ export function RobotLaunchCaseStudy() {
             : 'Full launch recording · Explore the slides, animation and live presentation.'}
         </p>
       </section>
-      <nav
-        id="launch-index"
-        className="yunji-index yunji-width"
-        aria-label={zh ? '案例章节' : 'Case study navigation'}
-      >
-        {navigation.links.map((link, i) => (
-          <a href={`#${link.id}`} key={link.id}>
-            <span>0{i + 1}</span>
-            {zh ? link.zh : link.en}
-          </a>
-        ))}
-      </nav>
-      <article className="yunji-story yunji-width">
-        {launchChapters.map((chapter, index) => (
-          <section className="yunji-chapter" id={chapter.id} key={chapter.id}>
-            <div className="yunji-chapter-heading">
-              <p className="yunji-eyebrow">{`${String(index + 1).padStart(2, '0')} / ${copy(chapter.label)}`}</p>
-              <h2>
-                <TextReveal granularity="line">{copy(chapter.title)}</TextReveal>
-              </h2>
-            </div>
-            <div className="yunji-copy">
-              {chapter.paragraphs.map((paragraph, i) => (
-                <p key={i}>
-                  <TextReveal granularity="line">{copy(paragraph)}</TextReveal>
-                </p>
-              ))}
-            </div>
-            {(['launch-direction', 'launch-expression', 'launch-production'] as string[]).includes(
-              chapter.id,
-            ) && (
-              <figure className="yunji-figure launch-placeholder-figure">
-                <a
-                  href={`${basePath}/projects/robot-launch/${chapter.id === 'launch-direction' ? 'visual-direction' : chapter.id === 'launch-expression' ? 'visual-approaches' : 'deck-production'}.webp`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={zh ? '查看配图示意' : 'View illustrative layout'}
-                >
-                  <img
-                    src={`${basePath}/projects/robot-launch/${chapter.id === 'launch-direction' ? 'visual-direction' : chapter.id === 'launch-expression' ? 'visual-approaches' : 'deck-production'}.webp`}
-                    width="1536"
-                    height="1024"
-                    loading="lazy"
-                    alt={
-                      zh
-                        ? `${copy(chapter.label)}：AI 生成的构图与排版示意，非原始成稿`
-                        : `${copy(chapter.label)}: AI-generated composition and layout illustration, not original project artwork`
-                    }
-                  />
-                </a>
-                <figcaption>
-                  {zh
-                    ? '配图示意，后续替换为实际 Keynote 成稿。'
-                    : 'Illustrative layout; to be replaced with actual Keynote artwork.'}
-                </figcaption>
-              </figure>
-            )}
-            {'themes' in chapter && (
-              <div className="launch-expression-themes">
-                {chapter.themes.map((theme, i) => (
-                  <section key={theme.title[1]}>
-                    <span className="yunji-reflection-number">{String.fromCharCode(65 + i)}</span>
-                    <div>
-                      <h3>
-                        <TextReveal>{copy(theme.title)}</TextReveal>
-                      </h3>
-                      <p>
-                        <TextReveal granularity="line">{copy(theme.text)}</TextReveal>
-                      </p>
-                      <a
-                        href={`https://www.bilibili.com/video/BV1RhoYBtEKJ/?t=${theme.seconds}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {zh ? '对应现场片段' : 'View in the launch recording'} · {theme.time} ↗
-                      </a>
-                    </div>
-                  </section>
-                ))}
-              </div>
-            )}
-            {chapter.id === 'launch-context' && (
-              <ol className="launch-timeline">
-                {[
-                  [
-                    ['西安 · 前期准备', 'Xi’an · Preparation'],
-                    ['参考调研与制作可行性判断', 'References and production feasibility'],
-                  ],
-                  [
-                    ['北京 · 集中制作', 'Beijing · Production'],
-                    ['内容沟通、页面与动效制作', 'Content alignment, slide design and animation'],
-                  ],
-                  [
-                    ['现场 · 试播交付', 'On site · Delivery'],
-                    [
-                      '结合现场环境调试画面与播放节奏',
-                      'On-site visual tuning and presentation pacing',
-                    ],
-                  ],
-                ].map(([title, detail], i) => (
-                  <TiltCard as="li" key={i}>
-                    <span className="launch-timeline-number">0{i + 1}</span>
-                    <h3>{copy(title as [string, string])}</h3>
-                    <p>{copy(detail as [string, string])}</p>
-                  </TiltCard>
-                ))}
-              </ol>
-            )}
-            {chapter.id === 'launch-delivery' && (
-              <div className="launch-delivery">
-                <div>
-                  <strong>150—160</strong>
-                  <span>{zh ? '页设计总量' : 'slides designed'}</span>
-                </div>
-                <div>
-                  <strong>110+</strong>
-                  <span>{zh ? '页最终使用' : 'slides in the final presentation'}</span>
-                </div>
-                <a
-                  href="https://www.bilibili.com/video/BV1RhoYBtEKJ/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {zh ? '观看官方完整发布会 ↗' : 'Watch the official launch ↗'}
-                </a>
-              </div>
-            )}
-          </section>
-        ))}
-      </article>
       <div className="yunji-return yunji-width">
         <a href={`../../work/?lang=${lang}`} data-reveal-surface>
           <TextReveal>{zh ? '返回全部作品' : 'Back to all projects'}</TextReveal>

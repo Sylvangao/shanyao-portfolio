@@ -1,116 +1,137 @@
+export type LaunchCopy = readonly [string, string];
+
+export const launchSlides = {
+  1: [
+    '发布会开场主视觉，为「一个家庭成员的诞生」定调。',
+    'The opening key visual sets the tone for “The Birth of a Family Member.”',
+  ],
+  8: [
+    '工厂和餐桌并置：同一个动作反复发生，和许多不同动作各出现一次。',
+    'Factory and dining table, side by side: one repeated action versus many different actions.',
+  ],
+  10: [
+    '把不同家庭场景拼在一起，用骰子把「随机性」变成可见的线索。',
+    'A montage of home settings uses dice to make unpredictability visible.',
+  ],
+  11: [
+    '让机器人直接出现在客厅，把难题落到观众熟悉的空间。',
+    'Placing the robot in a living room brings the problem into a space the audience knows.',
+  ],
+  20: [
+    '把手、材质、朝向、形状：每个属性配一个独立物件。',
+    'Handle, material, orientation and shape: each attribute gets its own object.',
+  ],
+  54: [
+    '多模态输入和输出分列两侧，中间只保留模型这一视觉焦点。',
+    'Multimodal inputs and outputs flank a single focal point: the model.',
+  ],
+  100: [
+    '捂眼猴先把「隐私」变成一个能一眼认出的意象。',
+    'A see-no-evil monkey gives privacy a recognizable visual cue.',
+  ],
+  102: [
+    '接着用打码画面解释发布会介绍的设备端处理方式。',
+    'A masked image then illustrates the on-device processing described at the launch.',
+  ],
+  103: [
+    '绿色按钮用「按下」这个熟悉的动作引出透明授权。',
+    'A green button introduces consent through the familiar act of pressing it.',
+  ],
+  104: [
+    '下一页写清台上讲到的规则：主动同意后才开机。',
+    'The next slide states the rule presented on stage: the device starts only after opt-in.',
+  ],
+} as const satisfies Record<number, LaunchCopy>;
+
+export type LaunchSlide = keyof typeof launchSlides;
+
+export const launchDecisions = [
+  {
+    title: ['为什么家庭比工厂难？', 'Why is a home harder than a factory?'],
+    text: [
+      '我没有先讲模型，而是让观众从一张餐桌看出差别：工厂里的动作可以反复复现，家里每天遇到的却是不同的人、物件和情境。三页依次建立对照、引出随机性，再把 WALL-B 放进客厅。这样讲到技术前，观众已经知道它要解决什么。',
+      'Instead of starting with the model, I started with a dining table. A factory can repeat the same action, but a home presents new people, objects and situations. Three slides establish the contrast, show unpredictability and place WALL-B in a living room. By the time the model appears, the audience knows what it is meant to solve.',
+    ],
+    slides: [8, 10, 11],
+    columns: 3,
+    clips: [{ time: '03:20', seconds: 200, label: ['家庭场景对照', 'Factory and home'] }],
+  },
+  {
+    title: ['让观众一眼看懂大屏图解。', 'Make the diagrams readable at a glance.'],
+    text: [
+      '在「部件级理解」页，我把四个属性排成并列物件，观众不必先读完一段定义。讲到多模态模型时，我换成左、中、右的结构：先认出输入与输出，再顺着连线看到两边都连到同一个模型。两页用不同的阅读顺序，分别回答「它看到了什么」和「这些信息如何关联」。',
+      'On the part-level understanding slide, I gave each attribute an object so the audience would not have to read a definition first. For the multimodal model, I used a left–center–right layout. Viewers can identify inputs and outputs, then follow the connections to one model. Each layout answers a different question: what the robot perceives and how that information relates.',
+    ],
+    slides: [20, 54],
+    columns: 2,
+    clips: [
+      { time: '07:32', seconds: 452, label: ['部件级理解', 'Part-level understanding'] },
+      { time: '19:24', seconds: 1164, label: ['多模态图解', 'Multimodal diagram'] },
+    ],
+  },
+  {
+    title: [
+      '机器人入户前，要先讲清什么？',
+      'What needs to be clear before a robot enters the home?',
+    ],
+    text: [
+      '隐私和授权各用一组成对的页面来讲：第一眼先看到捂眼猴或绿色按钮，知道接下来讲什么；下一页落到设备端打码和主动同意，说明发布会上介绍的具体规则。我把概念和规则分开，让演讲者可以先停一拍，再解释做法。',
+      'Privacy and consent each get a pair of slides. A see-no-evil monkey or a green button signals what comes next, then a follow-up slide explains on-device masking or explicit consent as presented at the launch. Separating the idea from the rule gives the speaker a beat before explaining how it works.',
+    ],
+    slides: [100, 102, 103, 104],
+    columns: 2,
+    clips: [
+      { time: '35:11', seconds: 2111, label: ['隐私', 'Privacy'] },
+      { time: '35:52', seconds: 2152, label: ['透明授权', 'Consent'] },
+    ],
+  },
+] as const;
+
 export const launchChapters = [
   {
     id: 'launch-context',
     label: ['项目背景', 'Context'],
-    title: ['让技术发布，\n连接家庭生活。', 'Connecting technology\nwith life at home.'],
+    title: ['同一场发布，\n要讲清能力与信任。', 'One launch,\ntwo questions to answer.'],
     paragraphs: [
       [
-        '“一个家庭成员的诞生”同时承载模型能力发布与机器人入驻家庭计划的介绍。演示需要解释技术进展，也需要让潜在体验家庭想象机器人与日常生活的关系。',
-        '“The Birth of a Family Member” introduced model capabilities alongside a plan to bring robots into homes. The presentation needed to explain technical progress while helping prospective families imagine a robot in everyday life.',
+        '这场发布会同时介绍 WALL-B 的模型能力和首批家庭体验计划。对潜在体验家庭来说，两个问题同样重要：机器人在家里能做什么？让它进家门之前，又有哪些规则需要了解？',
+        'The launch introduced WALL-B’s model capabilities and the first home trial. For prospective families, two questions mattered equally: what could the robot do at home, and what should they know before inviting it in?',
       ],
       [
-        '甲方仅提供文案。我从文案出发，独立确定视觉方向，调用多种 AI 工具生成全部演示画面，并完成主视觉、页面排版与 Keynote 动效，将文字内容推进为可在发布会现场播放的整套演示。',
-        'The client supplied copy only. I independently developed the visual direction, generated all presentation imagery using multiple AI tools, and completed the key visual, slide layouts and Keynote animation, taking the written content through to a presentation ready for the live event.',
-      ],
-    ],
-  },
-  {
-    id: 'launch-direction',
-    label: ['视觉方向', 'Visual direction'],
-    title: [
-      '让技术，\n进入可以想象的日常。',
-      'Making technology part of\nimaginable everyday life.',
-    ],
-    paragraphs: [
-      [
-        '“家庭成员”是这套视觉的出发点。我希望观众既能理解机器人的技术能力，也能想象它与日常生活的关系。因此，产品与能力页面强调形象准确和信息清晰，生活场景与熟悉物件则承接使用想象。',
-        'The idea of a family member shaped the visual direction. I wanted the presentation to explain the robot’s capabilities and invite people to imagine its place in daily life. Product and capability slides emphasized accurate imagery and clear information; everyday settings and familiar objects supported that imagination.',
-      ],
-      [
-        '这套表达中的亲和力，来自具体的生活经验：一个家庭场景、一件熟悉物品，或一组能够顺着阅读的图像关系。我通过构图、图解与文字层级，把这些入口和技术信息组织在同一套演示中。',
-        'Approachability came from concrete everyday references: a home setting, a familiar object or a diagram with a readable sequence. Composition, diagrams and typographic hierarchy brought those entry points and technical information into one presentation.',
+        '客户提供演讲文案。我独立负责主视觉、演示页面和 Keynote 动效，并在北京与策划对齐内容，到现场和演讲者一起试播。',
+        'The client supplied the script. I independently designed the key visual, slides and Keynote motion, aligned the material with the event planner in Beijing, and rehearsed it with the speaker at the venue.',
       ],
     ],
   },
   {
     id: 'launch-expression',
-    label: ['三种具体表达', 'Three visual approaches'],
-    title: ['让抽象技术，\n有具体的理解入口。', 'Concrete entry points\ninto abstract technology.'],
-    paragraphs: [
-      [
-        '从实际页面中，可以看到三种视觉组织方式：用场景对照呈现技术面对的问题，用图像关系展开复杂能力，用熟悉物件表达抽象概念。以下结合现场片段，说明各类内容如何形成明确的视觉重点。',
-        'The finished slides show three visual approaches: contrasting settings to frame a technical problem, visual relationships to organize complex capabilities, and familiar objects to represent abstract concepts. The following examples connect each approach to the actual launch recording.',
-      ],
-    ],
-    themes: [
-      {
-        title: ['从熟悉生活，理解技术问题', 'Frame technical problems through everyday life'],
-        text: [
-          '生产环境与生活环境采用对照呈现：一边是规整、可重复的条件，另一边是家庭中的变化与不确定性。通过场景并置，把讲述中的差异落实到可见的画面，为后续技术说明建立具体语境。',
-          'The comparison between production and living environments juxtaposed repeatable conditions with the variability of a home. Concrete settings organized the contrast and established context for the technical explanation.',
-        ],
-        time: '03:20—03:55',
-        seconds: 200,
-      },
-      {
-        title: [
-          '把复杂能力，整理成可读的图像关系',
-          'Organize complex capabilities into readable visual relationships',
-        ],
-        text: [
-          '部件级理解页以把手、材质、朝向与形状等属性建立阅读层级；多模态物件关系图以空间组织呈现联系；本体感知页则将机器人、网格与属性文字组合。我的工作是组织主体、关系和信息层级，让每页围绕明确重点展开。',
-          'Part-level understanding used attributes such as handles, materials, orientation and shape to establish hierarchy. The multimodal object diagram organized relationships spatially, while the body-perception slide combined the robot, a grid and attribute text. I organized subjects, relationships and information hierarchy around a clear focus on each slide.',
-        ],
-        time: '07:32—07:50 / 19:24—20:11',
-        seconds: 452,
-      },
-      {
-        title: [
-          '让抽象概念，有具体的视觉入口',
-          'Give abstract concepts a familiar visual entry point',
-        ],
-        text: [
-          '隐私、透明授权与不共享第三方，分别以捂眼猴、绿色按钮与锁具作为视觉意象。三页将不同概念落到熟悉物件上，通过简洁构图与标题建立对应关系，服务演示中的概念传达。',
-          'Privacy, transparent authorization and no third-party sharing used a see-no-evil monkey, a green button and a lock as visual motifs. Familiar objects, restrained compositions and clear titles established a visual correspondence for each concept in the presentation.',
-        ],
-        time: '35:11 / 35:52 / 36:03',
-        seconds: 2111,
-      },
-    ],
-  },
-  {
-    id: 'launch-production',
-    label: ['从方向到整套页面', 'From direction to a complete deck'],
+    label: ['关键设计判断', 'Design decisions'],
     title: [
-      '从视觉方向，\n到整套页面的一致性。',
-      'From visual direction\nto a coherent presentation.',
+      '先让观众看懂问题，\n再讲能力和规则。',
+      'Show the problem first,\nthen the capabilities and rules.',
     ],
     paragraphs: [
       [
-        '从文案到画面，整套视觉由我独立制作。我结合不同内容的表达需要，调用 ChatGPT、Gemini 和 Midjourney 等工具生成与合成图像，再完成构图、文字层级与页面动效。工作贯穿视觉方向、AI 生成、结果筛选与人工调整，最终形成约 150—160 页设计。',
-        'I independently produced the full visual presentation from the supplied copy. Using tools including ChatGPT, Gemini and Midjourney, I generated and composited imagery for each communication need, then developed the compositions, typographic hierarchy and slide animation. The work spanned visual direction, AI generation, selection and manual refinement across approximately 150–160 slides.',
-      ],
-      [
-        '多工具生成带来的挑战，是机器人形象与整套画面的一致性。我反复调整提示词与外形约束，核对生成结果中的产品特征，再人工修正不协调的图像与页面；同时逐页统一构图、文字层级和动画衔接，让不同内容延续同一视觉方向。',
-        'Working across multiple AI tools required close attention to the robot’s identity and the consistency of the full presentation. I repeatedly refined prompts and appearance constraints, checked product features in the generated results and manually corrected inconsistent imagery and layouts. Slide-by-slide refinement aligned compositions, typography and animation transitions with the visual direction.',
+        '这三组成稿按演讲的理解顺序排列：先解释为什么家庭环境难，再讲模型怎么看、怎么组织信息，最后回答观众对隐私和授权的疑问。',
+        'These three groups of Keynote slides follow the talk’s sequence: why homes are hard, what the model perceives and how information is organized, then what privacy and consent mean for families.',
       ],
     ],
   },
   {
     id: 'launch-delivery',
-    label: ['正式交付', 'Delivery'],
+    label: ['制作与现场交付', 'Production & delivery'],
     title: [
-      '完成制作，\n也完成现场的最后调整。',
-      'From production\nto the final on-site adjustments.',
+      '从一页画面，\n做到整场能顺着讲。',
+      'From individual slides\nto a talk that flows live.',
     ],
     paragraphs: [
       [
-        '整体制作周期约一周，包含前期准备与北京集中制作。到达发布会现场后，我结合实际场景环境与屏幕呈现调试画面，并与演讲者共同试播，依据讲述节奏拆分或合并页面、调整动效衔接，完成正式演示前的现场适配。',
-        'The approximately one-week schedule covered preparation and focused production in Beijing. At the venue, I tuned the visuals for the actual setting and screen presentation, rehearsed with the speaker, and split or merged slides and adjusted animation transitions to fit the delivery before the live event.',
+        '我用 ChatGPT、Gemini 和 Midjourney 等工具做图像生成与合成。工具生成的画面不能直接拼到一起：我逐页核对 WALL-B 的外形特征，再人工统一构图、文字层级和动效。',
+        'I used tools including ChatGPT, Gemini and Midjourney to generate and composite imagery. The output needed editing before it could work as a deck: I checked WALL-B’s appearance slide by slide and manually aligned composition, typography and motion.',
       ],
       [
-        '经过内容删减与现场调整，最终 110 多页用于正式发布会。交付覆盖主视觉、演示页面、素材合成与 Keynote 动效，从单页制作延伸到整场演示的连续播放。',
-        'After content editing and on-site refinement, more than 110 slides were used in the official launch. Delivery covered the key visual, slide design, composited imagery and Keynote animation, extending from individual slides to a continuous live presentation.',
+        '现场试播检验的是画面能不能跟上讲述。我和演讲者对照实际大屏，根据讲述节奏拆分或合并页面、调整动效衔接。约一周完成制作和现场调试，最终有 110 多页用于正式发布。',
+        'Rehearsal tested whether the slides could keep pace with the speaker. On the actual stage screen, we split or merged slides and adjusted transitions to fit the delivery. Production and on-site tuning took about one week, and more than 110 slides were used at the launch.',
       ],
     ],
   },
