@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { IconUser, IconTools, IconUsers, IconCalendar } from '@tabler/icons-react';
 import { OverlayScrollArea } from '../components/overlay-scroll-area';
 import { TiltCard } from '../components/tilt-card';
@@ -21,7 +22,7 @@ const caseNavigation = {
   triggerId: 'yunji-index',
   links: [
     { id: 'context', zh: '项目背景', en: 'Context' },
-    { id: 'workspace', zh: '设计展开', en: 'Design' },
+    { id: 'navigation', zh: '关键决策与设计', en: 'Decision & design' },
     { id: 'delivery', zh: '落地与反思', en: 'Delivery' },
   ],
 };
@@ -49,9 +50,10 @@ function Arrow({ back = false }: { back?: boolean }) {
 const figureAssets: Record<string, readonly [width: number, height: number, filename?: string]> = {
   S01: [5600, 2912, 's01-v2.png'],
   S03: [3858, 2048, 's03-v2.png'],
-  S05: [5600, 3202, 's05.png'],
-  S06: [5600, 2044, 's06.png'],
-  S07: [4008, 2262, 's07.png'],
+  TEAM_KNOWLEDGE: [4210, 2294, 'team-knowledge-hub.png'],
+  S05: [5600, 3202, 'workspace-layers.png'],
+  S06: [5600, 2044, 'workspace-focused.png'],
+  S07: [4038, 2262, 'editor-toolbar.png'],
 };
 
 const internalUseExamples = [
@@ -99,11 +101,84 @@ const internalUseExamples = [
 
 function InternalUseGallery({ zh }: { zh: boolean }) {
   const language = zh ? 0 : 1;
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip || paused) return;
+
+    const mobile = window.matchMedia('(max-width: 760px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let timer: number | undefined;
+    const advance = () => {
+      const cards = Array.from(strip.children);
+      const first = cards[0];
+      if (!first || strip.scrollWidth <= strip.clientWidth + 2) return;
+
+      const max = strip.scrollWidth - strip.clientWidth;
+      if (strip.scrollLeft >= max - 4) {
+        strip.scrollTo({ left: 0, behavior: 'instant' });
+        return;
+      }
+      const firstLeft = first.getBoundingClientRect().left;
+      const next = cards
+        .map((card) => card.getBoundingClientRect().left - firstLeft)
+        .find((left) => left > strip.scrollLeft + 4);
+      strip.scrollTo({ left: Math.min(next ?? max, max), behavior: 'smooth' });
+    };
+    const sync = () => {
+      window.clearInterval(timer);
+      if (visible && mobile.matches && !reducedMotion.matches && !document.hidden) {
+        timer = window.setInterval(advance, 4200);
+      }
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(strip);
+    mobile.addEventListener('change', sync);
+    reducedMotion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+      mobile.removeEventListener('change', sync);
+      reducedMotion.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [paused]);
 
   return (
     <div className="yunji-internal-use">
-      <h3>{zh ? '团队如何使用云迹' : 'How the team used Yunji'}</h3>
-      <div className="yunji-internal-use-grid">
+      <div className="yunji-internal-use-head">
+        <div>
+          <h3>{zh ? 'MVP 推广与内部使用' : 'MVP rollout and internal use'}</h3>
+          <p>
+            {zh
+              ? 'MVP 很快在项目、产品、设计、研发和测试团队用起来。真实工作里暴露的问题，成为下一轮迭代的输入。'
+              : 'Project, product, design, engineering and QA teams quickly put the MVP to work. The issues they encountered informed the next round of improvements.'}
+          </p>
+        </div>
+        <button
+          className="yunji-internal-use-toggle"
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? (zh ? '继续轮播' : 'Play slideshow') : zh ? '暂停轮播' : 'Pause slideshow'}
+        </button>
+      </div>
+      <div
+        className="yunji-internal-use-grid"
+        ref={stripRef}
+        onPointerDown={() => setPaused(true)}
+        onFocusCapture={() => setPaused(true)}
+      >
         {internalUseExamples.map(({ asset, title, caption }) => {
           const source = `${basePath}/projects/yunji/internal-use/${asset}.png`;
           return (
@@ -557,8 +632,8 @@ export function YunjiCaseStudy() {
                 aria-label={zh ? '保留的四层组织结构' : 'The retained four-level hierarchy'}
               >
                 {(zh
-                  ? ['公司', '团队空间', '知识库', '文档']
-                  : ['Company', 'Team space', 'Knowledge base', 'Document']
+                  ? ['公司', '团队知识库', '单个知识库', '文档']
+                  : ['Company', 'Team Knowledge Hub', 'Individual knowledge base', 'Document']
                 ).map((label, i) => (
                   <TiltCard as="li" key={label} data-reveal-surface>
                     <span className="yunji-hierarchy-number">0{i + 1}</span>

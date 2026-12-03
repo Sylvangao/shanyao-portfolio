@@ -55,17 +55,22 @@ export const yunjiChapters = [
   },
   {
     id: 'navigation',
-    label: ['信息架构', 'Information architecture'],
-    title: ['结构要清楚，\n也要容易被用起来。', 'Clear structure.\nPractical to set up.'],
+    label: ['关键决策 · 信息架构', 'Key decision · Information architecture'],
+    title: ['为什么保留了\n「团队知识库」这一层？', 'Why keep a team-level\nknowledge hub?'],
     paragraphs: [
       [
-        '我曾推动减少公司、团队空间、知识库、文档之间的层级。但大型企业的分支团队需要独立空间，相近的知识库名称也需要组织上下文，最终保留四层结构。',
-        'I explored reducing the hierarchy between company, team space, knowledge base and document. Large organizations needed independent team spaces and organizational context to distinguish similarly named knowledge bases, so the four levels remained.',
+        '我最初希望让成员从公司直接进入知识库，少走一层。和产品团队多轮讨论后，我们最终保留了「团队空间」这一组织层：大型企业的分支团队需要独立的内容归属，同名知识库也需要靠团队来区分。界面中的入口叫「团队知识库」，用于集中查看该团队下的各个知识库。',
+        'I initially proposed letting members open a knowledge base directly from the company level. After several rounds of discussion with product, we kept the team space in the organizational model. Departments in large companies needed a place to own their content, and team context helped distinguish similarly named knowledge bases. The interface labels the entry point Team Knowledge Hub and uses it to list the team’s individual knowledge bases.',
       ],
       [
-        '我也探索过借鉴 Discord 的空间导航，将空间切换与内容浏览分开。方案早期未采用：依赖图标识别，会给团队带来初始配置负担。这让我更早地把配置成本纳入导航设计，而不只关注界面是否清晰。',
-        'I also explored Discord-inspired navigation that separated space switching from content browsing. The early concept was not adopted: icon-based recognition created setup work for teams. It highlighted that navigation clarity depends on configuration effort as well as visual structure.',
+        '这解决了内容归属，但也留下了四层结构。对于没有复杂组织架构的团队，用户仍要先理解团队和知识库的区别，才能找到文档。我也试过把团队切换和内容浏览拆开，但早期方案依赖图标识别，会增加团队的初始配置成本，因此没有采用。',
+        'This gave content clear ownership, but it also left four levels. In simpler organizations, people still had to learn the difference between a team and a knowledge base before reaching a document. I also explored separating team switching from content browsing. The early concept relied on recognizable icons, adding setup work for teams, so we did not adopt it.',
       ],
+    ],
+    image: 'TEAM_KNOWLEDGE',
+    caption: [
+      '从左侧打开「团队知识库」，可以查看同一团队下的多个知识库，再进入各自的目录与文档。',
+      'The Team Knowledge Hub opens from the left rail and lists the team’s knowledge bases, each with its own folders and documents.',
     ],
   },
   {
@@ -87,13 +92,13 @@ export const yunjiChapters = [
     ],
     image: 'S05',
     caption: [
-      '正文是阅读、编辑与协作的核心。团队空间、知识库和目录帮助用户定位内容，评论、任务列表与 AI 问答等扩展面板可按需打开。',
-      'The document is the main surface for reading, editing, and collaboration. Team spaces, knowledge bases, and directories help users find content. Panels for comments, task lists, and AI Q&A open as needed.',
+      '分层示意：左侧导航与目录用于定位，正文承载阅读与编辑，文档大纲和辅助面板随需要浮现。',
+      'The layered view separates navigation on the left, reading and editing in the document, and contextual panels such as the outline.',
     ],
     secondaryImage: 'S06',
     secondaryCaption: [
-      '处理复杂信息时，可展开知识库目录与扩展面板，在正文旁查看评论、任务列表或 AI 问答。文档大纲可在鼠标悬停时临时显示，也可固定在右侧栏。专注阅读时，可收起侧栏，为正文留出更多空间。',
-      'When working with complex information, users can open the knowledge base directory and view comments, task lists, or AI Q&A alongside the document. The document outline can appear on hover or be pinned to the right sidebar. For focused reading, users can collapse the sidebars to give the document more space.',
+      '同一份文档有两种密度：展开侧栏和大纲时，方便定位和处理协作信息；收起后，把空间留给正文。',
+      'The same document at two densities: expand the side panels and outline when finding or coordinating work, then collapse them to focus on the document.',
     ],
   },
   {
@@ -122,8 +127,8 @@ export const yunjiChapters = [
     title: ['从内部使用开始，\n走向持续演进。', 'Built for internal use.\nDesigned to evolve.'],
     paragraphs: [
       [
-        '约半年完成早期核心能力建设，并投入团队内部使用。我的工作持续覆盖设计细化、开发对接与验收，打磨任务、表格视图、评论、页面宽度与侧栏等细节。2024 年 6 月，项目完成核心场景覆盖与企业内场景验证。',
-        'The team built the early core capabilities in roughly six months and put them into internal use. I continued through detailed design, engineering collaboration and acceptance reviews, refining tasks, database views, comments, page width and side panels. By June 2024, the project covered its core scenarios and had completed internal enterprise validation.',
+        '约半年完成核心能力建设后，MVP 迅速在内部推广。团队用它处理真实工作，我一边跟进使用中遇到的问题，一边和开发打磨编辑、评论与侧栏等细节。2024 年 6 月，项目完成核心场景覆盖与企业内场景验证。',
+        'After roughly six months of development, the MVP rolled out quickly inside the company. Teams used it for real work while I worked with engineering to refine editing, comments and sidebars based on issues that came up. By June 2024, we had covered the core scenarios and validated them in internal use.',
       ],
       [
         'MVP 版本在事业部内部达成产品目标后，云迹升级为事业部重点项目。2025 年 1 月，腾讯乐享以云迹为核心升级至 2.0 MVP。我持续负责 PC 编辑器及全部 Block、任务系统、消息系统与智能表格等核心模块，同时负责移动端产品设计与用户体验，并搭建完整的移动端数据看板。',
@@ -164,8 +169,8 @@ export const yunjiChapters = [
     ],
     paragraphs: [
       [
-        '上线版本最终保留了“公司—团队空间—知识库—文档”的四层结构。但后续用户访谈发现，许多客户并不需要完整的四层组织方式，区分这些概念本身就带来了较高的学习成本。这也让我更确信早期简化结构的方向：层级应由实际使用需求决定，而不应要求所有客户适应同一套复杂模型。',
-        'The released product retained four levels: company, team space, knowledge base and document. Later user interviews revealed that many customers did not need the full hierarchy, and distinguishing these concepts created a substantial learning burden. This reinforced my earlier direction: hierarchy should follow actual needs, rather than require every customer to adopt the same complex model.',
+        '后续访谈发现，许多客户并不需要「团队知识库」所对应的额外组织层，光是区分团队与单个知识库就需要学习。如果重做，我会让组织结构简单的客户直接进入知识库，只为需要独立归属的团队保留这一层。',
+        'Later interviews showed that many customers did not need the extra organizational layer represented by the Team Knowledge Hub. Simply distinguishing a team from an individual knowledge base took effort. In a redesign, I would give simpler organizations direct access to their knowledge bases and keep the extra layer for teams that need distinct ownership.',
       ],
       [
         '即使需要保留四层结构，我仍倾向于将全局主导航与知识库目录清晰分开。上线版本将两者合并到同一侧栏，使产品功能入口与知识库内的内容层级混在一起，增加了用户理解知识库与其他功能关系的难度。减少面板数量，并不等于降低认知复杂度。',
