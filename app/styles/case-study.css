@@ -933,6 +933,31 @@
 .header-case-links a[aria-current='location'] {
   font-weight: 600;
 }
+.header-case-language {
+  flex: none;
+  padding: 4px 7px;
+  color: #595961;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .header-case-navigation {
+    gap: 8px;
+  }
+  .header-case-links {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .header-case-links a {
+    flex: none;
+  }
+}
 .header-case-number {
   font-size: 10px;
   color: #a1a1a8;

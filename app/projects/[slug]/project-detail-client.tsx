@@ -28,9 +28,7 @@ export function ProjectDetailClient({ project }: { project: Project }) {
       </section>
       <p className="project-detail-placeholder">
         <TextReveal>
-          {zh
-            ? '完整案例内容将在你提供项目素材后加入。'
-            : 'Full case study content will be added when the project material is ready.'}
+          {zh ? '完整案例正在整理。' : 'The full case study is in preparation.'}
         </TextReveal>
       </p>
     </main>

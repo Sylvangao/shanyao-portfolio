@@ -19,11 +19,11 @@ const experience = [
     ],
     points: [
       [
-        'Built foundational AI assistant capabilities and pricing experiences.',
+        'Designed the core AI assistant experience, from access points and task flows to pricing.',
         '搭建 AI 助手核心使用体验，贯通能力入口、任务流程与产品定价。',
       ],
       [
-        'Developed knowledge-base workflows later incorporated into Lexiang 2.0.',
+        'Established core knowledge-base interactions and collaboration workflows later incorporated into Lexiang 2.0.',
         '建立知识库核心交互与协作流程，相关能力后续整合至乐享 2.0。',
       ],
       [
@@ -39,12 +39,12 @@ const experience = [
     role: ['Senior Product Design Manager · L1–2', '高级产品设计经理 · L1–2'],
     team: ['Education & Membership / User Experience Center', '教育会员事业部 / 用户体验中心'],
     copy: [
-      'Built and led a product design team of 10–13 designers, establishing workflows and design standards. Led end-to-end design across paid membership, education, content consumption and creator tools.',
+      'Built and led a product design team of 10–13 designers, establishing workflows and design standards. Led end-to-end design across paid membership, education, content consumption and creator tools, improving consistency and design quality across those businesses.',
       '从零组建并管理 10–13 人产品设计团队，建立协作流程与设计标准。统筹会员、教育、内容消费及创作者工具的全链路体验，推动跨业务场景的一致性与设计质量。',
     ],
     points: [
       [
-        'Led major cross-team initiatives including Zhihu 7.0 and the emotional design program for Zhihu 8.0.',
+        'Led the Zhihu 7.0 redesign and emotional design for Zhihu 8.0, coordinating teams to bring the design strategy into key interactions.',
         '推动知乎 7.0 改版与知乎 8.0 情感化设计，协调跨团队资源，将体验策略落实到关键场景。',
       ],
       [
@@ -73,7 +73,7 @@ const experience = [
     ],
     points: [
       [
-        'LifeKit connected more than ten smart hardware products; Dayu reached 300,000 monthly active users.',
+        'LifeKit connected more than ten smart hardware products; Dayu sustained 300,000 monthly active users.',
         'LifeKit 接入十余款智能硬件；大鱼稳定达到 30 万月活。',
       ],
     ],
@@ -85,7 +85,7 @@ const experience = [
     role: ['UI Designer', 'UI 设计师'],
     team: ['Baidu Mobile Guardian', '百度手机卫士产品组'],
     copy: [
-      'Designed core mobile security experiences including the home screen, one-tap optimization, acceleration and cleanup, and contributed to the product’s brand redesign.',
+      'Designed core mobile security experiences including the home screen, one-tap optimization, acceleration and cleanup, and contributed to the product’s brand redesign to improve usability and visual consistency.',
       '负责百度手机卫士首页、一键优化、手机加速及垃圾清理等高频场景的体验设计，并参与产品品牌升级，强化核心功能的易用性与视觉一致性。',
     ],
     points: [['Recognized as an outstanding individual in 2014.', '获 2014 年公司年度优秀个人。']],
@@ -97,7 +97,7 @@ const experience = [
     role: ['UI Designer', 'UI 设计师'],
     team: ['Mobile product design', '移动产品设计'],
     copy: [
-      'Designed interfaces for a range of mobile products.',
+      'Designed interfaces for several mobile products, translating requirements into clear page structures and visual designs.',
       '参与多款移动产品的界面设计，将产品需求转化为清晰的页面结构与视觉方案。',
     ],
     points: [],
@@ -219,21 +219,21 @@ export default function ResumePage() {
               <TextReveal>
                 {zh
                   ? '我是一名拥有 13 年互联网产品设计经验的独立产品设计师，曾在腾讯、知乎、魅族与百度参与核心产品建设。横跨消费产品与企业服务，我擅长梳理复杂业务，将用户需求与商业目标转化为清晰、可落地的产品体验。'
-                  : 'I’m a product designer with 13 years of experience across Tencent, Zhihu, Meizu and Baidu. Working across consumer products and enterprise services, I turn complex business logic into clear, effective experiences.'}
+                  : 'I’m an independent product designer with 13 years of experience building core products at Tencent, Zhihu, Meizu and Baidu. Across consumer products and enterprise services, I turn complex business needs and user goals into clear, practical experiences.'}
               </TextReveal>
             </p>
             <p>
               <TextReveal>
                 {zh
                   ? '我的设计实践覆盖用户研究、交互与视觉设计、品牌建设及设计系统。凭借 5 年团队管理经验，我不仅推动产品从零到一，也通过团队建设、流程与标准沉淀，让设计质量与协作效率持续提升。'
-                  : 'My practice spans user research, interaction and visual design, and brand identity. With five years of team management experience, I build products and design teams from the ground up, using research and data to inform decisions.'}
+                  : 'My practice spans user research, interaction and visual design, branding and design systems. With five years of team management experience, I bring products from concept to launch and improve design quality and collaboration through team building, processes and standards.'}
               </TextReveal>
             </p>
             <p>
               <TextReveal>
                 {zh
                   ? '我以系统性思考拆解问题，以用户研究与数据支持判断，并与产品、研发和业务团队紧密协作。从产品方向到关键细节，我关注设计如何降低使用门槛、建立一致体验，并为业务创造长期价值。'
-                  : 'I enjoy breaking down problems and making systems understandable. I work closely with product and engineering, connecting business goals with the details that make an experience useful and coherent.'}
+                  : 'I use systems thinking to break down problems and research and data to guide decisions. I work closely with product, engineering and business teams, from product direction to interaction details, to make products easier to use, more consistent and more valuable over time.'}
               </TextReveal>
             </p>
             <ContactPopover lang={lang} variant="resume" />

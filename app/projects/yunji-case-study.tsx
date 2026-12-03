@@ -319,7 +319,7 @@ export function YunjiCaseStudy() {
         <ProjectBack href={back} className="yunji-back" zh={zh} />
         <ProjectMeta
           company={zh ? '腾讯' : 'TENCENT'}
-          period="2023—2025"
+          period="2023—2026"
           className="yunji-eyebrow"
         />
         <h1>

@@ -55,7 +55,7 @@ export function SiteFooter({ lang }: { lang: 'zh' | 'en' }) {
               </h2>
               <p className="footer-tagline">
                 <TextReveal active={revealReady} granularity="line" delay={100}>
-                  {zh ? '打造出色的产品与体验。' : 'to make great things.'}
+                  {zh ? '打造出色的产品与体验。' : 'to build excellent products and experiences.'}
                 </TextReveal>
               </p>
             </div>
@@ -82,7 +82,7 @@ export function SiteFooter({ lang }: { lang: 'zh' | 'en' }) {
         <div>
           <small>
             <TextReveal active={revealReady} granularity="line">
-              COPYRIGHT
+              {zh ? '版权' : 'COPYRIGHT'}
             </TextReveal>
           </small>
           <span>
@@ -94,12 +94,12 @@ export function SiteFooter({ lang }: { lang: 'zh' | 'en' }) {
         <div>
           <small>
             <TextReveal active={revealReady} granularity="line" delay={100}>
-              LEGAL
+              {zh ? '权利声明' : 'LEGAL'}
             </TextReveal>
           </small>
           <span>
             <TextReveal active={revealReady} granularity="line" delay={200}>
-              All rights reserved.
+              {zh ? '保留所有权利。' : 'All rights reserved.'}
             </TextReveal>
           </span>
         </div>

@@ -14,6 +14,7 @@
     "format": "prettier --write app scripts tests next.config.ts eslint.config.mjs package.json tsconfig.json README.md",
     "format:check": "prettier --check app scripts tests next.config.ts eslint.config.mjs package.json tsconfig.json README.md",
     "check": "npm run lint && npm run typecheck && npm test && npm run format:check",
+    "check:bilingual": "node scripts/verify-bilingual.mjs",
     "prepare:pages": "node scripts/prepare-pages.mjs",
     "deploy": "node scripts/deploy.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs"

@@ -23,6 +23,12 @@ command. A failed check/build does not replace the currently published files.
 
 For preparing output without publishing, use `npm run build && npm run prepare:pages`.
 
+## Bilingual release checks
+
+- Edit English and Chinese copy together, including titles, chapter labels, captions, links, and dates. Keep one shared structure and the same source artwork in both languages.
+- After a build, run `npm run check:bilingual`. It opens every public route in both languages at desktop and mobile widths, compares section and media order, and checks that the language control keeps the current case and section. Set `CHROME_BIN` if Chrome or Chromium is not installed at its standard location.
+- The deployment script runs that browser check before publishing. A final editorial pass still needs to compare the meaning of both versions; matching page structure cannot prove translation accuracy.
+
 ## Code ownership
 
 - `app/globals.css` is the ordered stylesheet entry. The files under `app/styles/`

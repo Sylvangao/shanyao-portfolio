@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { whenFontsReady } from './motion/runtime';
 import { attachProjectTilt } from './motion/project-tilt';
+import type { Project } from './project-data';
 
 // Cut the complete glass surface (and its transparent artwork), rather than
 // covering it with an opaque label panel. Measure labels so 2–3 tags fit.
@@ -11,14 +12,7 @@ export function ProjectCard({
   lang,
   basePath,
 }: {
-  project: {
-    slug: string;
-    en: string;
-    zh: string;
-    cover?: string;
-    coverLayout?: 'bleed';
-    labels: string[];
-  };
+  project: Project;
   lang: 'en' | 'zh';
   basePath: string;
 }) {
@@ -115,9 +109,9 @@ export function ProjectCard({
             <span
               className="project-tag"
               style={{ transitionDelay: `${index * 35}ms` }}
-              key={`${label}-${index}`}
+              key={label[0]}
             >
-              {label}
+              {label[lang === 'zh' ? 1 : 0]}
             </span>
           ))}
         </div>

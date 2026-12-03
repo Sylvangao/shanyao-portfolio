@@ -54,12 +54,7 @@ export function FocusHeadline({
   };
 
   return (
-    <Link
-      className="focus-stage"
-      href={href}
-      onPointerMove={moveMask}
-      aria-label={`${label} — Home`}
-    >
+    <Link className="focus-stage" href={href} onPointerMove={moveMask} aria-label={label}>
       <h1 className="focus-title focus-base" aria-label={label}>
         {renderLines()}
       </h1>

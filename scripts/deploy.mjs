@@ -22,6 +22,7 @@ if (dirty.split('\n').some((line) => line && !line.slice(3).startsWith('docs/'))
 }
 run('npm', ['run', 'check']);
 run('npm', ['run', 'build']);
+run('npm', ['run', 'check:bilingual']);
 run('npm', ['run', 'prepare:pages']);
 run('git', ['add', '--', 'docs']);
 if (run('git', ['diff', '--cached', '--name-only', '--', 'docs'], true)) {

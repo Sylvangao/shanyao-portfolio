@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 export type Language = 'zh' | 'en';
 const serverLanguage = (): Language => 'en';
 const browserLanguage = (): Language =>
@@ -12,5 +12,31 @@ function subscribe(callback: () => void) {
 // The server snapshot keeps static-export hydration stable; all pages resolve
 // the query consistently, without a separate language-setting effect.
 export function useLanguage(): Language {
-  return useSyncExternalStore(subscribe, browserLanguage, serverLanguage);
+  const language = useSyncExternalStore(subscribe, browserLanguage, serverLanguage);
+  useEffect(() => {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+  }, [language]);
+  return language;
+}
+
+function subscribeLocation(callback: () => void) {
+  const unsubscribe = subscribe(callback);
+  window.addEventListener('hashchange', callback);
+  return () => {
+    unsubscribe();
+    window.removeEventListener('hashchange', callback);
+  };
+}
+
+export function useLanguageHref(target: Language, fallbackPath: string) {
+  return useSyncExternalStore(
+    subscribeLocation,
+    () => {
+      const { pathname, search, hash } = window.location;
+      const query = new URLSearchParams(search);
+      query.set('lang', target);
+      return `${pathname}?${query}${hash}`;
+    },
+    () => `${fallbackPath}?lang=${target}`,
+  );
 }

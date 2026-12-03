@@ -67,6 +67,11 @@
 .contactLink:hover {
   color: var(--blue);
 }
+.languageSwitch {
+  flex-shrink: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
 .contactLink {
   font-size: 14px;
   display: flex;
@@ -645,8 +650,11 @@
     gap: 18px;
   }
   .header nav {
-    gap: 20px;
+    gap: 12px;
     font-size: 13px;
+  }
+  .wordmark span {
+    display: none;
   }
   .contactLink {
     display: none;

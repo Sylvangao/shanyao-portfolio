@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { TextReveal } from './text-reveal';
 import { observeScroll } from './motion/runtime';
+import { useLanguageHref } from './use-language';
 
 export type CaseNavigation = {
   triggerId: string;
@@ -46,6 +47,12 @@ export function SiteHeader({
   }, [caseNavigation]);
   const suffix = lang === 'zh' ? '?lang=zh' : '?lang=en';
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const zh = lang === 'zh';
+  const languageHref = useLanguageHref(
+    zh ? 'en' : 'zh',
+    `${basePath}${languagePath ?? `/${active}/`}`,
+  );
+  const languageLabel = zh ? 'Switch to English' : '切换到中文';
   return (
     <header
       ref={headerRef}
@@ -57,7 +64,7 @@ export function SiteHeader({
         aria-hidden={caseMode || undefined}
         className="wordmark"
         href={`${basePath}/work/${suffix}`}
-        aria-label="Shanyao work"
+        aria-label={zh ? '山药的作品' : 'Shanyao’s work'}
       >
         <b>
           <TextReveal>Shanyao</TextReveal>
@@ -67,7 +74,7 @@ export function SiteHeader({
         inert={caseMode}
         aria-hidden={caseMode || undefined}
         className={`page-tabs active-${active}`}
-        aria-label="Primary navigation"
+        aria-label={zh ? '主导航' : 'Primary navigation'}
       >
         <span className="tab-glider" aria-hidden="true" />
         <a
@@ -76,7 +83,7 @@ export function SiteHeader({
           aria-current={active === 'work' ? 'page' : undefined}
           href={`${basePath}/work/${suffix}`}
         >
-          <TextReveal delay={50}>Work</TextReveal>
+          <TextReveal delay={50}>{zh ? '作品' : 'Work'}</TextReveal>
         </a>
         <a
           className={active === 'resume' ? 'active' : ''}
@@ -84,15 +91,15 @@ export function SiteHeader({
           aria-current={active === 'resume' ? 'page' : undefined}
           href={`${basePath}/resume/${suffix}`}
         >
-          <TextReveal delay={100}>Resume</TextReveal>
+          <TextReveal delay={100}>{zh ? '简历' : 'Resume'}</TextReveal>
         </a>
       </nav>
       <a
         className="language-switch"
         inert={caseMode}
         aria-hidden={caseMode || undefined}
-        href={`${basePath}${languagePath ?? `/${active === 'work' ? 'work' : 'resume'}/`}?lang=${lang === 'zh' ? 'en' : 'zh'}`}
-        aria-label={lang === 'zh' ? 'Switch to English' : '切换到中文'}
+        href={languageHref}
+        aria-label={languageLabel}
       >
         <span className={lang === 'en' ? 'selected' : ''}>
           <TextReveal delay={150}>EN</TextReveal>
@@ -133,6 +140,15 @@ export function SiteHeader({
               </a>
             ))}
           </div>
+          <a
+            className="header-case-language"
+            href={
+              languageHref.includes('#') || !chapter ? languageHref : `${languageHref}#${chapter}`
+            }
+            aria-label={languageLabel}
+          >
+            <span lang={zh ? 'en' : 'zh-CN'}>{zh ? 'EN' : '中文'}</span>
+          </a>
         </nav>
       )}
     </header>
