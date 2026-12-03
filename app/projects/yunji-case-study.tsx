@@ -22,7 +22,6 @@ const caseNavigation = {
   links: [
     { id: 'context', zh: '项目背景', en: 'Context' },
     { id: 'workspace', zh: '设计展开', en: 'Design' },
-    { id: 'tasks', zh: '关键取舍', en: 'Trade-offs' },
     { id: 'delivery', zh: '落地与反思', en: 'Delivery' },
   ],
 };
@@ -53,8 +52,6 @@ const figureAssets: Record<string, readonly [width: number, height: number, file
   S05: [5600, 3202, 's05.png'],
   S06: [5600, 2044, 's06.png'],
   S07: [4008, 2262, 's07.png'],
-  S10: [2400, 1351],
-  S11: [2400, 1348],
 };
 
 function Figure({
@@ -488,23 +485,6 @@ export function YunjiCaseStudy() {
                   </TiltCard>
                 ))}
               </ol>
-            )}
-            {chapter.id === 'tasks' && (
-              <TiltCard className="yunji-decision" data-reveal-surface>
-                <p className="yunji-eyebrow">{zh ? 'MVP 设计取舍' : 'THE MVP DECISION'}</p>
-                <h3>
-                  <TextReveal granularity="line">
-                    {zh
-                      ? '先建立完整流程，再增加复杂规则。'
-                      : 'A complete basic flow before advanced rules.'}
-                  </TextReveal>
-                </h3>
-                <p>
-                  {zh
-                    ? '创建任务 → 通知负责人 → 跟踪执行'
-                    : 'Create a task → Notify its owner → Track execution'}
-                </p>
-              </TiltCard>
             )}
             {'image' in chapter && <Figure id={chapter.image} caption={chapter.caption} zh={zh} />}
             {'secondaryImage' in chapter && (

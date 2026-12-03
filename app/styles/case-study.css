@@ -638,26 +638,6 @@
   color: #a3a3ae;
   font-size: 12px;
 }
-.yunji-decision {
-  grid-column: 1 / -1;
-  padding: 42px 48px;
-  border-radius: 28px;
-  background: linear-gradient(120deg, #f0eef8, #edf5fb);
-  margin-top: 42px;
-}
-.yunji-decision h3 {
-  font-size: clamp(23px, 2.6vw, 35px);
-  line-height: 1.4;
-  font-weight: 500;
-  margin: 0 0 20px;
-  letter-spacing: var(--display-title-tracking);
-}
-.yunji-decision > p:last-child {
-  color: #777386;
-  font-size: 15px;
-  margin: 0;
-  line-height: 1.7;
-}
 .yunji-timeline {
   grid-column: 1 / -1;
   display: grid;
@@ -824,11 +804,6 @@
   .yunji-hierarchy li {
     padding: 20px;
     font-size: 16px;
-  }
-  .yunji-decision {
-    padding: 28px;
-    margin-top: 0;
-    border-radius: 20px;
   }
   .yunji-timeline {
     grid-template-columns: 1fr;

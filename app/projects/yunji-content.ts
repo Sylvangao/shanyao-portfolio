@@ -117,49 +117,6 @@ export const yunjiChapters = [
     ],
   },
   {
-    id: 'tasks',
-    label: ['任务闭环', 'Task workflow'],
-    title: [
-      '从文档中的行动项，\n到企业内任务闭环。',
-      'From action items in documents\nto a connected task workflow.',
-    ],
-    paragraphs: [
-      [
-        '会议讨论与协作文档中的行动项，需要落到明确的负责人和执行进度上。我围绕任务创建、下发、处理与跟踪设计流程，让讨论结果转化为可执行、可追踪的任务，形成企业内的协作闭环。',
-        'Action items from meetings and collaborative documents need clear owners and visible progress. I designed task creation, assignment, execution and tracking to turn discussion into actionable work and close the loop within the enterprise.',
-      ],
-      [
-        '任务跟踪打通企业微信，将任务通知与企业日常沟通衔接起来。任务保留来源文档、负责人、时间和状态，用户可在文档旁的侧栏查看详情与处理进展，让内容上下文与任务执行保持关联。',
-        'Task tracking integrated with WeCom, connecting task notifications with everyday workplace communication. Tasks retained their source document, owner, dates and status, while a side panel kept task details and progress alongside the document, linking execution to its original context.',
-      ],
-    ],
-    image: 'S11',
-    caption: [
-      '从任务下发到执行跟踪，打通企业微信，形成企业内任务闭环。',
-      'Task assignment and execution tracking, connected through WeCom to close the loop within the enterprise.',
-    ],
-  },
-  {
-    id: 'database',
-    label: ['智能表格', 'Databases'],
-    title: ['同一组信息，\n不同的工作视角。', 'One set of information.\nDifferent ways to work.'],
-    paragraphs: [
-      [
-        '同一组负责人、日期和状态等结构化记录，需要支持不同的工作关注点。我将表格、看板与日历组织为同一数据的不同视图：表格整理属性，看板跟进状态，日历安排时间，切换视角时保持记录一致。',
-        'The same records of owners, dates and status needed to support different priorities. I organized tables, boards and calendars as views of one dataset: tables for attributes, boards for progress and calendars for scheduling, keeping records consistent across perspectives.',
-      ],
-      [
-        '每条记录又可以展开为带属性与正文的页面，默认在侧栏打开，整页入口在悬浮操作时出现。重点是协调视图、记录与详情之间的关系，让结构化信息与详细内容保持连接。',
-        'Each record can expand into a page with properties and body content. It opens in a side panel by default, with a full-page option available on hover. The design connects views, records and details rather than treating them as separate table styles.',
-      ],
-    ],
-    image: 'S10',
-    caption: [
-      '同一数据的多视图组织，以及记录与页面的连接。',
-      'Multiple views of the same data, with records connected to detailed pages.',
-    ],
-  },
-  {
     id: 'delivery',
     label: ['落地与演进', 'Delivery & evolution'],
     title: ['从内部使用开始，\n走向持续演进。', 'Built for internal use.\nDesigned to evolve.'],
