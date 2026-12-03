@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { IconUser, IconTools, IconUsers, IconCalendar } from '@tabler/icons-react';
 import { OverlayScrollArea } from '../components/overlay-scroll-area';
 import { TiltCard } from '../components/tilt-card';
@@ -55,134 +54,15 @@ const figureAssets: Record<string, readonly [width: number, height: number, file
   S07: [4038, 2262, 'editor-toolbar.png'],
 };
 
-const internalUseExamples = [
-  {
-    title: ['项目管理', 'Project management'],
-    caption: [
-      '把阶段规划、评审会议和体验问题记录放在同一个项目入口。',
-      'Roadmaps, reviews and experience issues share one project hub.',
-    ],
-  },
-  {
-    title: ['产品文档', 'Product documentation'],
-    caption: [
-      '按需求、产品规划和对外资料组织文档，便于团队按用途查找。',
-      'Requirements, product plans and external documentation are grouped by purpose.',
-    ],
-  },
-  {
-    title: ['设计交付', 'Design handoff'],
-    caption: [
-      '集中整理设计分享与各轮设计还原记录，方便开发对照实现。',
-      'Design walkthroughs and implementation reviews are kept together for engineering reference.',
-    ],
-  },
-  {
-    title: ['技术文档', 'Engineering documentation'],
-    caption: [
-      '按前端、后端和技术公区归档，方便研发维护各自的资料和共享文档。',
-      'Front-end, back-end and shared engineering resources each have a place in the knowledge base.',
-    ],
-  },
-  {
-    title: ['测试与问题复现', 'Testing and issue reproduction'],
-    caption: [
-      '用单独页面保留问题出现时的内容和表格结构，便于一起核对现场。',
-      'A dedicated page preserves the content and table structure so the team can inspect the same issue in context.',
-    ],
-  },
-] as const;
-
-function InternalUseGallery({ zh }: { zh: boolean }) {
-  const language = zh ? 0 : 1;
-  const stripRef = useRef<HTMLOListElement>(null);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const strip = stripRef.current;
-    if (!strip || paused) return;
-
-    const mobile = window.matchMedia('(max-width: 760px)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false;
-    let timer: number | undefined;
-    const advance = () => {
-      const cards = Array.from(strip.children);
-      const first = cards[0];
-      if (!first || strip.scrollWidth <= strip.clientWidth + 2) return;
-
-      const max = strip.scrollWidth - strip.clientWidth;
-      if (strip.scrollLeft >= max - 4) {
-        strip.scrollTo({ left: 0, behavior: 'instant' });
-        return;
-      }
-      const firstLeft = first.getBoundingClientRect().left;
-      const next = cards
-        .map((card) => card.getBoundingClientRect().left - firstLeft)
-        .find((left) => left > strip.scrollLeft + 4);
-      strip.scrollTo({ left: Math.min(next ?? max, max), behavior: 'smooth' });
-    };
-    const sync = () => {
-      window.clearInterval(timer);
-      if (visible && mobile.matches && !reducedMotion.matches && !document.hidden) {
-        timer = window.setInterval(advance, 4200);
-      }
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(strip);
-    mobile.addEventListener('change', sync);
-    reducedMotion.addEventListener('change', sync);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      observer.disconnect();
-      window.clearInterval(timer);
-      mobile.removeEventListener('change', sync);
-      reducedMotion.removeEventListener('change', sync);
-      document.removeEventListener('visibilitychange', sync);
-    };
-  }, [paused]);
-
+function InternalUseSummary({ zh }: { zh: boolean }) {
   return (
     <div className="yunji-internal-use">
-      <div className="yunji-internal-use-head">
-        <div>
-          <h3>{zh ? 'MVP 推广与内部使用' : 'MVP rollout and internal use'}</h3>
-          <p>
-            {zh
-              ? 'MVP 很快在项目、产品、设计、研发和测试团队用起来。真实工作里暴露的问题，成为下一轮迭代的输入。'
-              : 'Project, product, design, engineering and QA teams quickly put the MVP to work. The issues they encountered informed the next round of improvements.'}
-          </p>
-        </div>
-        <button
-          className="yunji-internal-use-toggle"
-          type="button"
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? (zh ? '继续轮播' : 'Play slideshow') : zh ? '暂停轮播' : 'Pause slideshow'}
-        </button>
-      </div>
-      <ol
-        className="yunji-internal-use-grid"
-        ref={stripRef}
-        aria-label={zh ? '内部使用场景' : 'Internal use cases'}
-        onPointerDown={() => setPaused(true)}
-      >
-        {internalUseExamples.map(({ title, caption }, index) => (
-          <li key={title[1]}>
-            <span className="yunji-hierarchy-number" aria-hidden="true">
-              0{index + 1}
-            </span>
-            <h4>{title[language]}</h4>
-            <p>{caption[language]}</p>
-          </li>
-        ))}
-      </ol>
+      <h3>{zh ? 'MVP 推广与内部使用' : 'MVP rollout and internal use'}</h3>
+      <p>
+        {zh
+          ? 'MVP 很快在项目、产品、设计、研发和测试团队用起来。真实工作里暴露的问题，成为下一轮迭代的输入。'
+          : 'Project, product, design, engineering and QA teams quickly put the MVP to work. The issues they encountered informed the next round of improvements.'}
+      </p>
     </div>
   );
 }
@@ -631,7 +511,7 @@ export function YunjiCaseStudy() {
             {'secondaryImage' in chapter && (
               <Figure id={chapter.secondaryImage} caption={chapter.secondaryCaption} zh={zh} />
             )}
-            {chapter.id === 'delivery' && <InternalUseGallery zh={zh} />}
+            {chapter.id === 'delivery' && <InternalUseSummary zh={zh} />}
             {chapter.id === 'delivery' && (
               <ol className="yunji-timeline">
                 {[
