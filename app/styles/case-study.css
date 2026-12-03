@@ -146,6 +146,10 @@
   line-height: 1.65;
   margin: 0;
 }
+.yunji-fact-phase {
+  display: block;
+  margin-top: 4px;
+}
 .yunji-figure {
   margin: 52px 0 0;
   grid-column: 1 / -1;
@@ -206,36 +210,28 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(12px, 1.5vw, 20px);
-}
-.yunji-internal-use figure {
-  min-width: 0;
+  list-style: none;
   margin: 0;
+  padding: 0;
 }
-.yunji-internal-use figure > a {
-  display: block;
-  overflow: hidden;
-  border: 1px solid #e7e7ec;
-  border-radius: 14px;
-  background: #f6f6f8;
+.yunji-internal-use-grid li {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 20px;
+  background: #f6f6f9;
+  padding: clamp(13px, 1.6vw, 22px);
+  overflow-wrap: anywhere;
 }
-.yunji-internal-use img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center top;
-}
-.yunji-internal-use figcaption {
-  padding: 10px 2px 0;
-}
-.yunji-internal-use strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-}
-.yunji-internal-use figcaption p {
+.yunji-internal-use-grid h4 {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.4;
   margin: 4px 0 0;
+}
+.yunji-internal-use-grid p {
+  margin: 0;
   color: #63636d;
   font-size: 13px;
   line-height: 1.55;
@@ -249,7 +245,7 @@
     scroll-snap-type: x mandatory;
     padding: 3px 3px 10px;
   }
-  .yunji-internal-use figure {
+  .yunji-internal-use-grid li {
     scroll-snap-align: start;
   }
   .yunji-internal-use-toggle {
@@ -717,14 +713,15 @@
 }
 .yunji-hierarchy {
   grid-column: 1 / -1;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
   gap: 16px;
   padding: 0;
   margin: 45px 0 0;
 }
 .yunji-hierarchy li {
-  flex: 1;
+  min-width: 0;
   background: #f6f6f9;
   border-radius: 20px;
   padding: 24px;
@@ -732,15 +729,19 @@
   flex-direction: column;
   gap: 20px;
   font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.yunji-hierarchy li[data-key-layer] {
+  background: #eef2fc;
 }
 .yunji-hierarchy-number {
-  color: #a3a3ae;
+  color: #6b6b79;
   font-size: 12px;
 }
 .yunji-timeline {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px;
   list-style: none;
   padding: 0;
@@ -750,7 +751,7 @@
   border-top: 1px solid #17171717;
   padding-top: 24px;
 }
-.yunji-timeline time {
+.yunji-timeline-date {
   color: #8a80ac;
   font-size: 22px;
 }
@@ -895,8 +896,7 @@
     margin-top: 16px;
   }
   .yunji-hierarchy {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-top: 0;
   }

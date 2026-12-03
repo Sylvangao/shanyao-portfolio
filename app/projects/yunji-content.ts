@@ -67,11 +67,6 @@ export const yunjiChapters = [
         'This gave content clear ownership, but it also left four levels. In simpler organizations, people still had to learn the difference between a team and a knowledge base before reaching a document. I also explored separating team switching from content browsing. The early concept relied on recognizable icons, adding setup work for teams, so we did not adopt it.',
       ],
     ],
-    image: 'TEAM_KNOWLEDGE',
-    caption: [
-      '从左侧打开「团队知识库」，可以查看同一团队下的多个知识库，再进入各自的目录与文档。',
-      'The Team Knowledge Hub opens from the left rail and lists the team’s knowledge bases, each with its own folders and documents.',
-    ],
   },
   {
     id: 'workspace',
@@ -131,8 +126,8 @@ export const yunjiChapters = [
         'After roughly six months of development, the MVP rolled out quickly inside the company. Teams used it for real work while I worked with engineering to refine editing, comments and sidebars based on issues that came up. By June 2024, we had covered the core scenarios and validated them in internal use.',
       ],
       [
-        'MVP 版本在事业部内部达成产品目标后，云迹升级为事业部重点项目。2025 年 1 月，腾讯乐享以云迹为核心升级至 2.0 MVP。我持续负责 PC 编辑器及全部 Block、任务系统、消息系统与智能表格等核心模块，同时负责移动端产品设计与用户体验，并搭建完整的移动端数据看板。',
-        'After the MVP met its product goals within the business unit, Yunji became a priority initiative. In January 2025, Tencent Lexiang evolved into the 2.0 MVP with Yunji at its core. I continued to design the PC editor and all its blocks, tasks, messaging and databases, while owning mobile product design and user experience and building a comprehensive mobile data dashboard.',
+        'MVP 版本在事业部内部达成产品目标后，云迹升级为事业部重点项目。2025 年 1 月，腾讯乐享以云迹为核心升级至 2.0 MVP。我持续负责 PC 编辑器及全部 Block、任务系统、消息系统与智能表格等核心模块，同时负责移动端产品设计与用户体验，完善移动端数据看板。2.0 与移动端的迭代持续至 2026 年 9 月。',
+        'After the MVP met its product goals within the business unit, Yunji became a priority initiative. In January 2025, Tencent Lexiang evolved into the 2.0 MVP with Yunji at its core. I continued to design the PC editor and all its blocks, tasks, messaging and databases, while owning mobile product design and user experience and improving the mobile analytics dashboard. Work on 2.0 and mobile continued through September 2026.',
       ],
     ],
   },

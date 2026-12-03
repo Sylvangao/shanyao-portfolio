@@ -50,7 +50,6 @@ function Arrow({ back = false }: { back?: boolean }) {
 const figureAssets: Record<string, readonly [width: number, height: number, filename?: string]> = {
   S01: [5600, 2912, 's01-v2.png'],
   S03: [3858, 2048, 's03-v2.png'],
-  TEAM_KNOWLEDGE: [4210, 2294, 'team-knowledge-hub.png'],
   S05: [5600, 3202, 'workspace-layers.png'],
   S06: [5600, 2044, 'workspace-focused.png'],
   S07: [4038, 2262, 'editor-toolbar.png'],
@@ -58,7 +57,6 @@ const figureAssets: Record<string, readonly [width: number, height: number, file
 
 const internalUseExamples = [
   {
-    asset: 'project-management',
     title: ['项目管理', 'Project management'],
     caption: [
       '把阶段规划、评审会议和体验问题记录放在同一个项目入口。',
@@ -66,7 +64,6 @@ const internalUseExamples = [
     ],
   },
   {
-    asset: 'product-docs',
     title: ['产品文档', 'Product documentation'],
     caption: [
       '按需求、产品规划和对外资料组织文档，便于团队按用途查找。',
@@ -74,7 +71,6 @@ const internalUseExamples = [
     ],
   },
   {
-    asset: 'design-docs',
     title: ['设计交付', 'Design handoff'],
     caption: [
       '集中整理设计分享与各轮设计还原记录，方便开发对照实现。',
@@ -82,7 +78,6 @@ const internalUseExamples = [
     ],
   },
   {
-    asset: 'engineering-docs',
     title: ['技术文档', 'Engineering documentation'],
     caption: [
       '按前端、后端和技术公区归档，方便研发维护各自的资料和共享文档。',
@@ -90,7 +85,6 @@ const internalUseExamples = [
     ],
   },
   {
-    asset: 'bug-reproduction',
     title: ['测试与问题复现', 'Testing and issue reproduction'],
     caption: [
       '用单独页面保留问题出现时的内容和表格结构，便于一起核对现场。',
@@ -101,7 +95,7 @@ const internalUseExamples = [
 
 function InternalUseGallery({ zh }: { zh: boolean }) {
   const language = zh ? 0 : 1;
-  const stripRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLOListElement>(null);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -173,39 +167,22 @@ function InternalUseGallery({ zh }: { zh: boolean }) {
           {paused ? (zh ? '继续轮播' : 'Play slideshow') : zh ? '暂停轮播' : 'Pause slideshow'}
         </button>
       </div>
-      <div
+      <ol
         className="yunji-internal-use-grid"
         ref={stripRef}
+        aria-label={zh ? '内部使用场景' : 'Internal use cases'}
         onPointerDown={() => setPaused(true)}
-        onFocusCapture={() => setPaused(true)}
       >
-        {internalUseExamples.map(({ asset, title, caption }) => {
-          const source = `${basePath}/projects/yunji/internal-use/${asset}.png`;
-          return (
-            <figure key={asset}>
-              <a
-                href={source}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={zh ? `查看原图：${title[language]}` : `Open image: ${title[language]}`}
-              >
-                <img
-                  src={source}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  width="1600"
-                  height="2600"
-                />
-              </a>
-              <figcaption>
-                <strong>{title[language]}</strong>
-                <p>{caption[language]}</p>
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
+        {internalUseExamples.map(({ title, caption }, index) => (
+          <li key={title[1]}>
+            <span className="yunji-hierarchy-number" aria-hidden="true">
+              0{index + 1}
+            </span>
+            <h4>{title[language]}</h4>
+            <p>{caption[language]}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -515,10 +492,11 @@ export function YunjiCaseStudy() {
               ['2 产品 · 14 研发 · 1 设计', '2 PMs · 14 engineers · 1 designer'],
             ],
             [
-              ['核心建设', 'Core build'],
-              ['2023.11—2024.06', 'Nov 2023—Jun 2024'],
+              ['项目阶段', 'Project phases'],
+              ['MVP · 2023.11—2024.06', 'MVP · Nov 2023–Jun 2024'],
+              ['乐享 2.0 · 持续迭代至 2026.09', 'Lexiang 2.0 · Through Sep 2026'],
             ],
-          ].map(([label, value], index) => (
+          ].map(([label, value, nextPhase], index) => (
             <div key={label[1]}>
               <dt data-reveal-surface>
                 <FactIcon index={index} />
@@ -526,6 +504,11 @@ export function YunjiCaseStudy() {
               </dt>
               <dd>
                 <TextReveal delay={400}>{copy(value)}</TextReveal>
+                {nextPhase && (
+                  <span className="yunji-fact-phase">
+                    <TextReveal delay={440}>{copy(nextPhase)}</TextReveal>
+                  </span>
+                )}
               </dd>
             </div>
           ))}
@@ -635,10 +618,12 @@ export function YunjiCaseStudy() {
                   ? ['公司', '团队知识库', '单个知识库', '文档']
                   : ['Company', 'Team Knowledge Hub', 'Individual knowledge base', 'Document']
                 ).map((label, i) => (
-                  <TiltCard as="li" key={label} data-reveal-surface>
-                    <span className="yunji-hierarchy-number">0{i + 1}</span>
-                    <TextReveal>{label}</TextReveal>
-                  </TiltCard>
+                  <li key={label} data-key-layer={i === 1 ? '' : undefined}>
+                    <span className="yunji-hierarchy-number" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    <span>{label}</span>
+                  </li>
                 ))}
               </ol>
             )}
@@ -651,29 +636,24 @@ export function YunjiCaseStudy() {
               <ol className="yunji-timeline">
                 {[
                   [
-                    '2023.11',
-                    '内部孵化立项',
-                    'Incubation begins',
-                    '独立负责早期核心产品设计',
-                    'Sole designer for the early core product',
+                    '2023.11—2024.06',
+                    'Nov 2023–Jun 2024',
+                    'MVP：建设与内部验证',
+                    'MVP: Build and internal validation',
+                    '从内部孵化立项开始，我独立完成早期核心产品设计，随团队使用持续迭代，并在 2024 年 6 月完成核心场景验证。',
+                    'I led the early product design from incubation, iterated as teams adopted it, and validated the core use cases by June 2024.',
                   ],
                   [
-                    '2024.06',
-                    '核心场景验证',
-                    'Core scenarios validated',
-                    '完成核心覆盖与企业内场景验证',
-                    'Core coverage and internal enterprise validation',
+                    'MVP 验证后至 2026.09',
+                    'After MVP validation through Sep 2026',
+                    '乐享 2.0：升级与移动端完善',
+                    'Lexiang 2.0: Upgrade and mobile improvements',
+                    '云迹在验证后继续迭代，2025 年 1 月成为乐享 2.0 MVP 的核心。我持续负责 PC 核心模块与移动端体验，完善移动端数据看板，迭代延续至 2026 年 9 月。',
+                    'Yunji kept evolving after validation and became the core of the Lexiang 2.0 MVP in January 2025. I continued refining the core desktop modules and mobile experience, including the mobile analytics dashboard, through September 2026.',
                   ],
-                  [
-                    '2025.01',
-                    '融合乐享 2.0',
-                    'Into Lexiang 2.0',
-                    '以云迹为核心升级 2.0，持续负责 PC 核心模块及移动端体验',
-                    'Yunji becomes the core of 2.0; ongoing PC and mobile design',
-                  ],
-                ].map(([date, cn, en, desc, descEn]) => (
+                ].map(([date, dateEn, cn, en, desc, descEn]) => (
                   <li key={date} data-reveal-surface>
-                    <time>{date}</time>
+                    <span className="yunji-timeline-date">{zh ? date : dateEn}</span>
                     <h3>
                       <TextReveal>{zh ? cn : en}</TextReveal>
                     </h3>
