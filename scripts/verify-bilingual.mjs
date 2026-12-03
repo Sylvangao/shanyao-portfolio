@@ -108,62 +108,176 @@ try {
   async function evaluate(expression) {
     return (await call('Runtime.evaluate', { expression, returnByValue: true })).result?.value;
   }
-  async function checkLaunchCover(language, width) {
-    const state = () =>
-      evaluate(`(() => {
+  const coverState = () =>
+    evaluate(`(() => {
       const stack = document.querySelector('.launch-cover-stack');
-      const image = stack?.querySelector('[data-layer="0"] img');
-      return { page: stack?.dataset.slide, src: image?.getAttribute('src'), loaded: image?.naturalWidth,
+      if (!stack) return null;
+      const logo = stack.parentElement.querySelector('.launch-cover-logo');
+      const composition = stack.parentElement;
+      const image = stack.querySelector('.stack-card[data-top] img');
+      const backs = [...stack.querySelectorAll('.stack-card:not([data-top], [data-departing]) .stack-card-content')];
+      const card = stack.closest('a');
+      const rect = card.getBoundingClientRect();
+      return {
+        page: stack.dataset.slide, rotating: stack.dataset.rotating, debug: {...stack.dataset}, target: document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)?.className, nativeHover: card.matches(':hover'), next: [...stack.querySelectorAll('img')].map(img=>[img.getAttribute('src'),img.complete,img.naturalWidth]),
+        src: image?.getAttribute('src'), loaded: image?.naturalWidth, height: image?.clientHeight, width: image?.clientWidth,
         crop: image && getComputedStyle(image).objectFit,
-        label: document.querySelector('.launch-cover-controls button:last-child')?.getAttribute('aria-label'),
-        link: stack?.closest('a')?.href };
+        logo: logo && {
+          loaded: logo.naturalWidth === 327 && logo.naturalHeight === 70,
+          inset: [logo.offsetLeft / composition.clientWidth, logo.offsetTop / composition.clientHeight],
+          height: logo.offsetHeight / composition.clientHeight,
+          clearance: stack.offsetTop - stack.offsetHeight*.46 - logo.offsetTop - logo.offsetHeight,
+          sharedComposition: composition.classList.contains('launch-cover-composition'),
+        },
+        backs: backs.map(el => getComputedStyle(el).backgroundColor),
+        rearOpacity: backs.map(el => el.querySelector('img') ? Number(getComputedStyle(el.querySelector('img')).opacity) : 0),
+        controls: card.querySelectorAll('button').length, link: card.href,
+        pointer: [rect.x + rect.width / 2, rect.y + rect.height / 2],
+      };
     })()`);
-    const press = (order) =>
-      evaluate(`document.querySelectorAll('.launch-cover-controls button')[${order}]?.click()`);
-    await evaluate(
-      `document.querySelector('.launch-card-frame')?.scrollIntoView({ block: 'center' })`,
+  async function waitForCover(predicate, label) {
+    let state;
+    for (let i = 0; i < 55; i++) {
+      state = await coverState();
+      if (state && predicate(state)) return state;
+      await sleep(80);
+    }
+    assert.fail(`${label}: ${JSON.stringify(state)}`);
+  }
+  function assertCover(state, language, page) {
+    assert.equal(state.page, page);
+    assert.equal(state.loaded, 2048);
+    assert(state.height > 45, 'The slide has a visible rendered height');
+    assert(
+      Math.abs(state.width - (state.height * 2048) / 871) <= 2,
+      'Image container fits the source aspect ratio without letterboxing',
     );
-    const playLabel = language === 'zh' ? '播放轮播' : 'Play slideshow';
-    const pauseLabel = language === 'zh' ? '暂停轮播' : 'Pause slideshow';
-    const waitLabel = async (label) => {
-      let observed;
-      for (let i = 0; i < 40; i++) {
-        observed = (await state()).label;
-        if (observed === label) return observed;
-        await sleep(75);
-      }
-      return observed;
-    };
-    assert.equal(await waitLabel(playLabel), playLabel, 'Reduced motion should default to paused');
-    for (let i = 1; i <= 12; i++) {
-      const page = String(i).padStart(3, '0');
-      let current;
-      for (let attempt = 0; attempt < 35; attempt++) {
-        current = await state();
-        if (current.page === page && current.loaded === 2048) break;
-        await sleep(80);
-      }
-      assert.equal(current.page, page);
-      assert.equal(current.loaded, 2048);
-      assert(current.src.endsWith(`/cover-slides/${page}.jpeg`));
-      assert.equal(current.crop, 'contain');
-      const link = new URL(current.link);
-      assert(link.pathname.endsWith('/projects/robot-launch/'));
-      assert.equal(link.searchParams.get('lang'), language);
-      if (i < 12) await press(1);
+    assert(state.src.endsWith(`/cover-slides/${page}.jpeg`));
+    assert.equal(state.crop, 'contain');
+    assert(state.logo?.loaded, 'Launch logo loads as the original SVG');
+    assert(state.logo.sharedComposition, 'Logo and slide deck zoom as one cover');
+    assert(
+      Math.abs(state.logo.inset[0] - 0.153) < 0.005 &&
+        Math.abs(state.logo.inset[1] - 0.161) < 0.005,
+      'Logo in matching upper-left position',
+    );
+    assert(Math.abs(state.logo.height - 0.045) < 0.006, 'Logo matches Yunji visual height');
+    assert(state.logo.clearance > 12, 'Logo does not overlap the slide stack');
+    assert.equal(state.controls, 0, 'No manual carousel controls');
+    const link = new URL(state.link);
+    assert(link.pathname.endsWith('/projects/robot-launch/'));
+    assert.equal(link.searchParams.get('lang'), language);
+    assert(state.backs.length >= 2);
+    assert(state.backs.every((value) => value === 'rgb(230, 231, 233)'));
+  }
+  async function checkLaunchCover(language) {
+    await evaluate(
+      `document.querySelector('.launch-cover-stack')?.closest('a')?.scrollIntoView({ block: 'center' })`,
+    );
+    const state = await waitForCover(
+      (cover) => cover.loaded === 2048 && cover.logo?.loaded,
+      'First slide loaded',
+    );
+    assertCover(state, language, state.page);
+    assert(
+      state.rearOpacity.every((opacity) => opacity === 0),
+      'Rear card art is hidden',
+    );
+  }
+  const assertCadence = (times, label, first = [800, 1450], rest = first) => {
+    const gaps = times.slice(1).map((t, i) => Math.round(t - times[i]));
+    assert(
+      gaps.every((gap, i) => {
+        const [min, max] = i === 0 ? first : rest;
+        return gap >= min && gap <= max;
+      }),
+      label + ': ' + gaps.join(', ') + ' ms',
+    );
+    console.log(label + ': ' + gaps.join(', ') + ' ms');
+  };
+  async function measureDribbble() {
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
+    await call('Page.navigate', { url: new URL('work/?lang=zh', root).href });
+    const locate = `(() => {
+      const el = document.querySelector('.dribbble-action .social-trigger');
+      if (!el) return null;
+      const {x,y,width,height} = el.getBoundingClientRect();
+      return [x+width/2,y+height/2];
+    })()`;
+    let point;
+    for (let i = 0; !point && i < 50; i++) {
+      point = await evaluate(locate);
+      if (!point) await sleep(100);
     }
-    await press(2);
-    assert.equal(await waitLabel(pauseLabel), pauseLabel);
-    let current = await state();
-    for (let attempt = 0; attempt < 65 && current.page !== '001'; attempt++) {
-      await sleep(100);
-      current = await state();
+    assert(point, 'Dribbble trigger present');
+    await sleep(500);
+    const [x, y] = (await evaluate(locate)) ?? point;
+    const times = [performance.now()];
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    let last;
+    for (let i = 0; times.length < 4 && i < 140; i++) {
+      const current = await evaluate(
+        "document.querySelector('.dribbble-preview-stack[data-ready=true] .stack-card[data-top] img')?.getAttribute('src')",
+      );
+      if (current && current !== last) {
+        if (last) times.push(performance.now());
+        else assert(current.endsWith('/6207151.webp'), 'Dribbble starts with the first shot');
+        last = current;
+      }
+      await sleep(40);
     }
-    assert.equal(current.page, '001', 'Autoplay should loop from 012 to 001');
-    await press(2);
-    assert.equal(await waitLabel(playLabel), playLabel);
+    assert.equal(times.length, 4, 'Dribbble flipped three times on hover');
+    assertCadence(times, 'Dribbble: hover-to-first flip, then each interval');
+  }
+  async function checkContinuousPlayback(lang = 'en', flips = 13) {
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
+    await call('Page.navigate', { url: new URL(`work/?lang=${lang}#portfolio-title`, root).href });
+    await waitForCover(() => true, 'Homepage ready');
+    await evaluate(
+      `document.querySelector('.launch-cover-stack')?.closest('a')?.scrollIntoView({block:'center',behavior:'instant'})`,
+    );
+    const initial = await waitForCover(
+      (cover) => cover.rotating === 'true' && cover.loaded === 2048 && cover.logo?.loaded,
+      'Playback starts without hover',
+    );
+    assert(!initial.nativeHover, 'Pointer starts outside the cover');
+    assertCover(initial, lang, initial.page);
+    const times = [];
+    let page = initial.page;
+    for (let i = 1; i <= flips; i++) {
+      const expected = String((Number(page) % 12) + 1).padStart(3, '0');
+      const slide = await waitForCover(
+        (cover) => cover.page !== page,
+        'Deck advances automatically',
+      );
+      times.push(performance.now());
+      assertCover(slide, lang, expected);
+      page = slide.page;
+      if (i === 2 || i === 4) {
+        // Deliberately enter/leave mid-cycle so a reset timer would be obvious.
+        await sleep(495);
+        const point =
+          i === 2
+            ? await evaluate(`(() => {
+              const r = document.querySelector('.launch-cover-stack .stack').getBoundingClientRect();
+              return [r.x + r.width/2, r.y + r.height/2];
+            })()`)
+            : [4, 4];
+        const [x, y] = point;
+        await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+        const crossed = await coverState();
+        assert.equal(crossed.nativeHover, i === 2, 'Pointer crosses the project card');
+        assert.equal(crossed.page, page, 'Pointer movement does not change the current slide');
+        assert.equal(crossed.rotating, 'true', 'Playback is not interrupted');
+      }
+    }
+    assertCadence(
+      times,
+      `Launch ${lang}: constant pace before, during, and after hover`,
+      [785, 1280],
+    );
     console.log(
-      `Launch card: all 12 slides loaded in order, autoplay wraps at ${width}px (${language})`,
+      `Launch ${lang}: ${flips} sequential flips, correct proportions, gray backs, no controls.`,
     );
   }
 
@@ -257,7 +371,7 @@ try {
           assert(state.chapterLinks.includes('#launch-delivery'), label);
         }
         if (path === 'work/' && language === (width === 1440 ? 'en' : 'zh')) {
-          await checkLaunchCover(language, width);
+          await checkLaunchCover(language);
         }
         snapshots.push(state);
       }
@@ -294,7 +408,7 @@ try {
     };
   })()`);
   let reference;
-  for (const selector of ['.portfolio-cover-bleed', '.launch-cover-stack']) {
+  for (const selector of ['.portfolio-cover-bleed', '.launch-cover-composition']) {
     await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
     for (let attempt = 0; attempt < 45 && !(await zoomState(selector)); attempt++) await sleep(100);
     await evaluate(
@@ -314,6 +428,13 @@ try {
     reference = signature;
   }
   console.log('Home project cards: matched the Yunji cover zoom and outer-card spring.');
+  await measureDribbble();
+  await checkContinuousPlayback();
+  await call('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+  });
+  await checkContinuousPlayback('zh', 5);
+  console.log('Launch preview still changes slides in reduced-motion mode.');
 } finally {
   ws?.close();
   chrome.kill();

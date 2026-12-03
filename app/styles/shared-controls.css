@@ -437,10 +437,13 @@
 .dribbble-preview-stack[data-ready='false'] > .stack {
   visibility: hidden;
 }
-.dribbble-preview-stack .stack-card-content {
+:is(.dribbble-preview-stack, .launch-cover-stack) .stack-card-content {
   background: #e6e7e9;
 }
-.dribbble-preview-stack .stack-card:not([data-top], [data-departing]) .stack-card-content img {
+:is(.dribbble-preview-stack, .launch-cover-stack)
+  .stack-card:not([data-top], [data-departing])
+  .stack-card-content
+  img {
   opacity: 0;
 }
 .dribbble-preview-stack .stack-card-content img {
@@ -448,6 +451,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+:is(.dribbble-preview-stack, .launch-cover-stack) .stack-card-content img {
   transition: opacity 180ms ease-in-out;
 }
 .dribbble-preview-link {
@@ -486,7 +491,7 @@
   .dribbble-preview-surface {
     animation: none;
   }
-  .dribbble-preview-stack .stack-card-content img {
+  :is(.dribbble-preview-stack, .launch-cover-stack) .stack-card-content img {
     transition: none;
   }
 }

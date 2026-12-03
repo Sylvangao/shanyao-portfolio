@@ -3,6 +3,7 @@
 import Stack from './components/react-bits/stack';
 import { dribbbleShots } from './dribbble-shots';
 import { attachProjectTilt } from './motion/project-tilt';
+import { PREVIEW_STACK_INTERVAL_MS } from './preview-stack-timing';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 const profileUrl = 'https://dribbble.com/nealgao';
@@ -22,7 +23,7 @@ function DribbbleDeck() {
         frame={3}
         interactive={false}
         autoplay={ready && loadedShots.has(nextIndex)}
-        autoplayDelay={1000}
+        autoplayDelay={PREVIEW_STACK_INTERVAL_MS}
         onChange={setCurrentIndex}
         cards={dribbbleShots.map((shot, index) => (
           <img

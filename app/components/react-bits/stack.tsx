@@ -654,14 +654,15 @@ export default function Stack({
     if (top !== undefined) onChangeRef.current?.(top);
   }, [top]);
 
+  const hoverPaused = pauseOnHover && hovered;
   useEffect(() => {
-    if (!autoplay || count < 2 || dragging || (pauseOnHover && hovered)) return undefined;
+    if (!autoplay || count < 2 || dragging || hoverPaused) return undefined;
     const timer = setTimeout(
       () => actionsRef.current!.sendToBack(null),
       Math.max(300, autoplayDelay),
     );
     return () => clearTimeout(timer);
-  }, [autoplay, autoplayDelay, pauseOnHover, hovered, dragging, order, count]);
+  }, [autoplay, autoplayDelay, hoverPaused, dragging, order, count]);
 
   useEffect(() => {
     aliveRef.current = true;

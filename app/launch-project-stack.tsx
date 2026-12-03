@@ -1,12 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  IconChevronLeft,
-  IconChevronRight,
-  IconPlayerPause,
-  IconPlayerPlay,
-} from '@tabler/icons-react';
+import Stack from './components/react-bits/stack';
+import { PREVIEW_STACK_INTERVAL_MS } from './preview-stack-timing';
 import { ProjectCard } from './project-card';
 import type { Project } from './project-data';
 
@@ -35,7 +31,6 @@ const slides = [
 ] as const;
 const total = slides.length;
 const slideId = (index: number) => String(index + 1).padStart(3, '0');
-const wrap = (index: number) => (index + total) % total;
 
 export function LaunchProjectStack({
   project,
@@ -46,45 +41,32 @@ export function LaunchProjectStack({
   lang: 'zh' | 'en';
   basePath: string;
 }) {
-  const zh = lang === 'zh';
   const stack = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [play, setPlay] = useState<boolean | null>(null);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const [inView, setInView] = useState(false);
+  const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set());
   const [pageVisible, setPageVisible] = useState(false);
-  const playing = play ?? !reduceMotion;
+  const [inView, setInView] = useState(false);
+  const next = (index + 1) % total;
+  const upcoming = (index + 2) % total;
 
   useEffect(() => {
     const target = stack.current;
     if (!target) return;
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => setReduceMotion(media.matches);
-    const syncVisibility = () => setPageVisible(!document.hidden);
-    syncMotion();
-    syncVisibility();
-    media.addEventListener('change', syncMotion);
-    document.addEventListener('visibilitychange', syncVisibility);
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.35,
-    });
+    const sync = () => setPageVisible(!document.hidden);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
     observer.observe(target);
     return () => {
+      document.removeEventListener('visibilitychange', sync);
       observer.disconnect();
-      media.removeEventListener('change', syncMotion);
-      document.removeEventListener('visibilitychange', syncVisibility);
     };
   }, []);
-  useEffect(() => {
-    if (!(playing && inView && pageVisible)) return;
-    const timer = window.setInterval(() => setIndex((old) => wrap(old + 1)), 3600);
-    return () => window.clearInterval(timer);
-  }, [playing, inView, pageVisible]);
 
-  function step(delta: number) {
-    setPlay(false);
-    setIndex((old) => wrap(old + delta));
-  }
+  const recordLoad = (i: number) => {
+    setLoaded((current) => (current.has(i) ? current : new Set(current).add(i)));
+  };
+  const rotating = pageVisible && inView && loaded.has(index) && loaded.has(next);
 
   return (
     <ProjectCard
@@ -92,62 +74,55 @@ export function LaunchProjectStack({
       lang={lang}
       basePath={basePath}
       preview={
-        <div className="launch-cover-stack" ref={stack} data-slide={slideId(index)}>
-          {slides.map((copy, i) => {
-            const distance = wrap(i - index);
-            const layer = distance === total - 1 ? -1 : distance;
-            // Keep the current slide, two below it and the one flipping away.
-            if (layer > 2) return null;
-            return (
-              <div
-                className="launch-cover-sheet"
-                data-layer={layer}
-                key={i}
-                aria-hidden={distance !== 0}
-              >
-                <img
-                  src={`${basePath}/projects/robot-launch/cover-slides/${slideId(i)}.jpeg`}
-                  width="2048"
-                  height="871"
-                  alt={distance === 0 ? copy[zh ? 0 : 1] : ''}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            );
-          })}
-        </div>
-      }
-      controls={
-        <div
-          className="launch-cover-controls"
-          role="group"
-          aria-label={zh ? '发布会演示预览' : 'Launch slideshow'}
-        >
-          <button
-            type="button"
-            aria-label={zh ? '上一张' : 'Previous slide'}
-            onClick={() => step(-1)}
+        <div className="launch-cover-composition">
+          <img
+            className="launch-cover-logo"
+            src={`${basePath}/projects/robot-launch/cover-logo.svg`}
+            width="327"
+            height="70"
+            alt=""
+            decoding="async"
+            draggable={false}
+          />
+          <div
+            className="launch-cover-stack"
+            ref={stack}
+            data-slide={slideId(index)}
+            data-rotating={rotating}
+            data-ready={loaded.has(index) && loaded.has(next)}
+            data-in-view={inView}
+            data-page-visible={pageVisible}
           >
-            <IconChevronLeft size={15} aria-hidden="true" />
-          </button>
-          <span aria-live={playing ? 'off' : 'polite'}>{`${index + 1} / ${total}`}</span>
-          <button type="button" aria-label={zh ? '下一张' : 'Next slide'} onClick={() => step(1)}>
-            <IconChevronRight size={15} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            aria-label={
-              playing ? (zh ? '暂停轮播' : 'Pause slideshow') : zh ? '播放轮播' : 'Play slideshow'
-            }
-            onClick={() => setPlay(!playing)}
-          >
-            {playing ? (
-              <IconPlayerPause size={14} aria-hidden="true" />
-            ) : (
-              <IconPlayerPlay size={14} aria-hidden="true" />
-            )}
-          </button>
+            <Stack
+              layout="fan"
+              visible={3}
+              frame={0}
+              interactive={false}
+              autoplay={rotating}
+              autoplayDelay={PREVIEW_STACK_INTERVAL_MS}
+              onChange={setIndex}
+              cards={slides.map((copy, i) =>
+                i === index || i === next || i === upcoming || loaded.has(i) ? (
+                  <img
+                    key={i}
+                    src={`${basePath}/projects/robot-launch/cover-slides/${slideId(i)}.jpeg`}
+                    width="2048"
+                    height="871"
+                    alt={copy[lang === 'zh' ? 0 : 1]}
+                    decoding="async"
+                    loading={
+                      i === index || (inView && (i === next || i === upcoming)) ? 'eager' : 'lazy'
+                    }
+                    draggable={false}
+                    onLoad={() => recordLoad(i)}
+                    ref={(image) => {
+                      if (image?.complete && image.naturalWidth) recordLoad(i);
+                    }}
+                  />
+                ) : null,
+              )}
+            />
+          </div>
         </div>
       }
     />

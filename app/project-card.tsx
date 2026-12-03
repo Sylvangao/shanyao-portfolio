@@ -12,13 +12,11 @@ export function ProjectCard({
   lang,
   basePath,
   preview,
-  controls,
 }: {
   project: Project;
   lang: 'en' | 'zh';
   basePath: string;
   preview?: ReactNode;
-  controls?: ReactNode;
 }) {
   const shadowId = `project-shadow-${useId().replace(/:/g, '')}`;
   const root = useRef<HTMLAnchorElement>(null);
@@ -62,10 +60,10 @@ export function ProjectCard({
       detachTilt();
     };
   }, []);
-  const card = (
+  return (
     <a
       ref={root}
-      className={`project-card notched-project${controls ? ' launch-card-link' : ' portfolio-card'}`}
+      className="project-card portfolio-card notched-project"
       href={`${basePath}/projects/${project.slug}/?lang=${lang}`}
       aria-label={lang === 'zh' ? `查看${project.zh}` : `View ${project.en}`}
     >
@@ -122,13 +120,5 @@ export function ProjectCard({
         </div>
       </div>
     </a>
-  );
-  return controls ? (
-    <div className="portfolio-card launch-card-frame">
-      {card}
-      {controls}
-    </div>
-  ) : (
-    card
   );
 }
