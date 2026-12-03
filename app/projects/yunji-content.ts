@@ -130,11 +130,6 @@ export const yunjiChapters = [
         'After the MVP met its product goals within the business unit, Yunji became a priority initiative. In January 2025, Tencent Lexiang evolved into the 2.0 MVP with Yunji at its core. I continued to design the PC editor and all its blocks, tasks, messaging and databases, while owning mobile product design and user experience and building a comprehensive mobile data dashboard.',
       ],
     ],
-    image: 'S04',
-    caption: [
-      '团队真实使用中的产品、技术和设计内容。',
-      'Product, engineering and design content in actual internal use.',
-    ],
   },
   {
     id: 'mobile',

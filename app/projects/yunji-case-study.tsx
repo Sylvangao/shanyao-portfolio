@@ -54,6 +54,87 @@ const figureAssets: Record<string, readonly [width: number, height: number, file
   S07: [4008, 2262, 's07.png'],
 };
 
+const internalUseExamples = [
+  {
+    asset: 'project-management',
+    title: ['项目管理', 'Project management'],
+    caption: [
+      '把阶段规划、评审会议和体验问题记录放在同一个项目入口。',
+      'Roadmaps, reviews and experience issues share one project hub.',
+    ],
+  },
+  {
+    asset: 'product-docs',
+    title: ['产品文档', 'Product documentation'],
+    caption: [
+      '按需求、产品规划和对外资料组织文档，便于团队按用途查找。',
+      'Requirements, product plans and external documentation are grouped by purpose.',
+    ],
+  },
+  {
+    asset: 'design-docs',
+    title: ['设计交付', 'Design handoff'],
+    caption: [
+      '集中整理设计分享与各轮设计还原记录，方便开发对照实现。',
+      'Design walkthroughs and implementation reviews are kept together for engineering reference.',
+    ],
+  },
+  {
+    asset: 'engineering-docs',
+    title: ['技术文档', 'Engineering documentation'],
+    caption: [
+      '按前端、后端和技术公区归档，方便研发维护各自的资料和共享文档。',
+      'Front-end, back-end and shared engineering resources each have a place in the knowledge base.',
+    ],
+  },
+  {
+    asset: 'bug-reproduction',
+    title: ['测试与问题复现', 'Testing and issue reproduction'],
+    caption: [
+      '用单独页面保留问题出现时的内容和表格结构，便于一起核对现场。',
+      'A dedicated page preserves the content and table structure so the team can inspect the same issue in context.',
+    ],
+  },
+] as const;
+
+function InternalUseGallery({ zh }: { zh: boolean }) {
+  const language = zh ? 0 : 1;
+
+  return (
+    <div className="yunji-internal-use">
+      <h3>{zh ? '团队如何使用云迹' : 'How the team used Yunji'}</h3>
+      <div className="yunji-internal-use-grid">
+        {internalUseExamples.map(({ asset, title, caption }) => {
+          const source = `${basePath}/projects/yunji/internal-use/${asset}.png`;
+          return (
+            <figure key={asset}>
+              <a
+                href={source}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={zh ? `查看原图：${title[language]}` : `Open image: ${title[language]}`}
+              >
+                <img
+                  src={source}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="1600"
+                  height="2600"
+                />
+              </a>
+              <figcaption>
+                <strong>{title[language]}</strong>
+                <p>{caption[language]}</p>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function Figure({
   id,
   caption,
@@ -490,6 +571,7 @@ export function YunjiCaseStudy() {
             {'secondaryImage' in chapter && (
               <Figure id={chapter.secondaryImage} caption={chapter.secondaryCaption} zh={zh} />
             )}
+            {chapter.id === 'delivery' && <InternalUseGallery zh={zh} />}
             {chapter.id === 'delivery' && (
               <ol className="yunji-timeline">
                 {[
