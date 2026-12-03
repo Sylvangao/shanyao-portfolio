@@ -87,13 +87,13 @@ export const yunjiChapters = [
     ],
     image: 'S05',
     caption: [
-      '正文是阅读、编辑与协作的核心。大纲、评论和任务属于功能扩展层，默认收起，按需展开。团队空间、知识库和目录组成导航辅助层，帮助用户定位内容。',
-      'The document is the main surface for reading, editing, and collaboration. The outline, comments, and tasks stay collapsed by default and open when needed. Team spaces, knowledge bases, and directories help users find content.',
+      '正文是阅读、编辑与协作的核心。团队空间、知识库和目录帮助用户定位内容，评论、任务列表与 AI 问答等扩展面板可按需打开。',
+      'The document is the main surface for reading, editing, and collaboration. Team spaces, knowledge bases, and directories help users find content. Panels for comments, task lists, and AI Q&A open as needed.',
     ],
     secondaryImage: 'S06',
     secondaryCaption: [
-      '左侧是复杂信息处理状态，目录、大纲和任务面板与正文并列，便于核对上下文和进度。右侧收起这些面板，把更多空间留给正文，方便专注阅读。',
-      'On the left, the directory, outline, and task panel sit alongside the document so users can check context and progress. On the right, the panels collapse to give the document more space for focused reading.',
+      '处理复杂信息时，可展开知识库目录与扩展面板，在正文旁查看评论、任务列表或 AI 问答。文档大纲可在鼠标悬停时临时显示，也可固定在右侧栏。专注阅读时，可收起侧栏，为正文留出更多空间。',
+      'When working with complex information, users can open the knowledge base directory and view comments, task lists, or AI Q&A alongside the document. The document outline can appear on hover or be pinned to the right sidebar. For focused reading, users can collapse the sidebars to give the document more space.',
     ],
   },
   {
