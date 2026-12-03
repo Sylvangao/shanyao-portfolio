@@ -84,8 +84,8 @@ export function RobotLaunchCaseStudy() {
           <p>
             <TextReveal granularity="line">
               {zh
-                ? '从客户提供的演讲文案出发，我独立完成发布会主视觉、演示页面与 Keynote 动效。整场演示从机器人进入家庭的难题讲起，用生活场景和图解解释 WALL-B 的能力，再讲清入户前的隐私和授权。'
-                : 'Starting from the client’s script, I independently designed the key visual, slides and Keynote motion. The presentation used everyday scenes to show why homes are challenging, diagrams to explain WALL-B’s capabilities, and paired slides to explain privacy and consent.'}
+                ? '客户基本只提供了演讲文字稿，几乎没有现成配图。约一周内，我独立完成整场发布会的主视觉、全部配图、演示页面和 Keynote 动效，也负责现场试播与调试。AI 帮我加快出图和试方案，我负责筛选、修正与统一画面，最终有 110 多页用于正式发布。'
+                : 'The client provided little beyond a script, with almost no ready-to-use imagery. In about a week, I created the key visual, all slide imagery, the deck and Keynote motion on my own, and handled on-site rehearsal and tuning. AI helped me generate options quickly; I selected, corrected and unified the visuals. More than 110 slides were used at the launch.'}
             </TextReveal>
           </p>
         </div>

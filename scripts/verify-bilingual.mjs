@@ -108,6 +108,65 @@ try {
   async function evaluate(expression) {
     return (await call('Runtime.evaluate', { expression, returnByValue: true })).result?.value;
   }
+  async function checkLaunchCover(language, width) {
+    const state = () =>
+      evaluate(`(() => {
+      const stack = document.querySelector('.launch-cover-stack');
+      const image = stack?.querySelector('[data-layer="0"] img');
+      return { page: stack?.dataset.slide, src: image?.getAttribute('src'), loaded: image?.naturalWidth,
+        crop: image && getComputedStyle(image).objectFit,
+        label: document.querySelector('.launch-cover-controls button:last-child')?.getAttribute('aria-label'),
+        link: stack?.closest('a')?.href };
+    })()`);
+    const press = (order) =>
+      evaluate(`document.querySelectorAll('.launch-cover-controls button')[${order}]?.click()`);
+    await evaluate(
+      `document.querySelector('.launch-card-frame')?.scrollIntoView({ block: 'center' })`,
+    );
+    const playLabel = language === 'zh' ? '播放轮播' : 'Play slideshow';
+    const pauseLabel = language === 'zh' ? '暂停轮播' : 'Pause slideshow';
+    const waitLabel = async (label) => {
+      let observed;
+      for (let i = 0; i < 40; i++) {
+        observed = (await state()).label;
+        if (observed === label) return observed;
+        await sleep(75);
+      }
+      return observed;
+    };
+    assert.equal(await waitLabel(playLabel), playLabel, 'Reduced motion should default to paused');
+    for (let i = 1; i <= 12; i++) {
+      const page = String(i).padStart(3, '0');
+      let current;
+      for (let attempt = 0; attempt < 35; attempt++) {
+        current = await state();
+        if (current.page === page && current.loaded === 2048) break;
+        await sleep(80);
+      }
+      assert.equal(current.page, page);
+      assert.equal(current.loaded, 2048);
+      assert(current.src.endsWith(`/cover-slides/${page}.jpeg`));
+      assert.equal(current.crop, 'contain');
+      const link = new URL(current.link);
+      assert(link.pathname.endsWith('/projects/robot-launch/'));
+      assert.equal(link.searchParams.get('lang'), language);
+      if (i < 12) await press(1);
+    }
+    await press(2);
+    assert.equal(await waitLabel(pauseLabel), pauseLabel);
+    let current = await state();
+    for (let attempt = 0; attempt < 65 && current.page !== '001'; attempt++) {
+      await sleep(100);
+      current = await state();
+    }
+    assert.equal(current.page, '001', 'Autoplay should loop from 012 to 001');
+    await press(2);
+    assert.equal(await waitLabel(playLabel), playLabel);
+    console.log(
+      `Launch card: all 12 slides loaded in order, autoplay wraps at ${width}px (${language})`,
+    );
+  }
+
   const observe = `(() => {
     const main = document.querySelector('main');
     if (!main) return null;
@@ -197,6 +256,9 @@ try {
           assert.equal(state.media.filter((src) => src.includes('/slides/')).length, 11, label);
           assert(state.chapterLinks.includes('#launch-delivery'), label);
         }
+        if (path === 'work/' && language === (width === 1440 ? 'en' : 'zh')) {
+          await checkLaunchCover(language, width);
+        }
         snapshots.push(state);
       }
       const [first, second] = snapshots;
@@ -207,6 +269,51 @@ try {
       console.log(`Bilingual: ${path || '/ → work/'} at ${width}px`);
     }
   }
+  await call('Emulation.setDeviceMetricsOverride', {
+    width: 1440,
+    height: 900,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await call('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+  });
+  await call('Page.navigate', { url: new URL('work/?lang=en', root).href });
+  const zoomState = (selector) =>
+    evaluate(`(() => {
+    const el = document.querySelector(${JSON.stringify(selector)});
+    const card = el?.closest('a');
+    if (!el || !card) return null;
+    const { transform, transitionDuration, transitionTimingFunction } = getComputedStyle(el);
+    const { x, y, width, height } = card.getBoundingClientRect();
+    return {
+      scale: new DOMMatrixReadOnly(transform === 'none' ? '' : transform).a,
+      duration: transitionDuration, easing: transitionTimingFunction,
+      mouse: [x + width / 2, y + height / 2],
+      outer: Number(card.style.getPropertyValue('--project-hover-scale')) || 1,
+    };
+  })()`);
+  let reference;
+  for (const selector of ['.portfolio-cover-bleed', '.launch-cover-stack']) {
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
+    for (let attempt = 0; attempt < 45 && !(await zoomState(selector)); attempt++) await sleep(100);
+    await evaluate(
+      `document.querySelector(${JSON.stringify(selector)})?.closest('a')?.scrollIntoView({block:'center',behavior:'instant'})`,
+    );
+    await sleep(760);
+    const rest = await zoomState(selector);
+    assert(rest && Math.abs(rest.scale - 1.25) < 0.01, selector + ' resting zoom');
+    const [x, y] = rest.mouse;
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    await sleep(900);
+    const hover = await zoomState(selector);
+    assert(Math.abs(hover.scale - 1) < 0.01, selector + ' hover zoom');
+    assert(Math.abs(hover.outer - 1.015) < 0.003, selector + ' outer spring zoom');
+    const signature = [rest.duration, rest.easing];
+    if (reference) assert.deepEqual(signature, reference, 'Identical timing and easing');
+    reference = signature;
+  }
+  console.log('Home project cards: matched the Yunji cover zoom and outer-card spring.');
 } finally {
   ws?.close();
   chrome.kill();

@@ -126,8 +126,8 @@ export const launchChapters = [
     ],
     paragraphs: [
       [
-        '我用 ChatGPT、Gemini 和 Midjourney 等工具做图像生成与合成。工具生成的画面不能直接拼到一起：我逐页核对 WALL-B 的外形特征，再人工统一构图、文字层级和动效。',
-        'I used tools including ChatGPT, Gemini and Midjourney to generate and composite imagery. The output needed editing before it could work as a deck: I checked WALL-B’s appearance slide by slide and manually aligned composition, typography and motion.',
+        '难点不是把文字排进 Keynote，而是为整份文字稿从头建立一套视觉。家庭场景、技术图解和概念页需要不同的画法，还得看起来像同一场发布会。我用 ChatGPT、Gemini 和 Midjourney 快速生成、比较和合成候选，再亲自核对 WALL-B 的外形，重做不准确的细节，逐页统一构图、文字层级与动效。',
+        'The challenge wasn’t laying out text in Keynote. It was building a visual treatment for the entire script from scratch. Home scenes, technical diagrams and concept slides needed different approaches while still belonging to the same event. I used ChatGPT, Gemini and Midjourney to generate, compare and composite options quickly, then checked WALL-B’s appearance, corrected inaccuracies and aligned composition, typography and motion slide by slide.',
       ],
       [
         '现场试播检验的是画面能不能跟上讲述。我和演讲者对照实际大屏，根据讲述节奏拆分或合并页面、调整动效衔接。约一周完成制作和现场调试，最终有 110 多页用于正式发布。',

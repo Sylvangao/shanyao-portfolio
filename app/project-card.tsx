@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { whenFontsReady } from './motion/runtime';
 import { attachProjectTilt } from './motion/project-tilt';
 import type { Project } from './project-data';
@@ -11,10 +11,14 @@ export function ProjectCard({
   project,
   lang,
   basePath,
+  preview,
+  controls,
 }: {
   project: Project;
   lang: 'en' | 'zh';
   basePath: string;
+  preview?: ReactNode;
+  controls?: ReactNode;
 }) {
   const shadowId = `project-shadow-${useId().replace(/:/g, '')}`;
   const root = useRef<HTMLAnchorElement>(null);
@@ -58,10 +62,10 @@ export function ProjectCard({
       detachTilt();
     };
   }, []);
-  return (
+  const card = (
     <a
       ref={root}
-      className="project-card portfolio-card notched-project"
+      className={`project-card notched-project${controls ? ' launch-card-link' : ' portfolio-card'}`}
       href={`${basePath}/projects/${project.slug}/?lang=${lang}`}
       aria-label={lang === 'zh' ? `查看${project.zh}` : `View ${project.en}`}
     >
@@ -89,15 +93,16 @@ export function ProjectCard({
           className="portfolio-thumb portfolio-glass"
           data-backdrop={lang === 'zh' ? '精选项目' : 'Projects'}
         >
-          {project.cover && (
-            <img
-              className={`portfolio-cover${project.coverLayout === 'bleed' ? ' portfolio-cover-bleed' : ''}`}
-              src={`${basePath}${project.cover}`}
-              alt={lang === 'zh' ? project.zh : project.en}
-              loading="lazy"
-              decoding="async"
-            />
-          )}
+          {preview ??
+            (project.cover && (
+              <img
+                className={`portfolio-cover${project.coverLayout === 'bleed' ? ' portfolio-cover-bleed' : ''}`}
+                src={`${basePath}${project.cover}`}
+                alt={lang === 'zh' ? project.zh : project.en}
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
           <span className="project-tilt-light" aria-hidden="true" />
         </div>
         <div
@@ -117,5 +122,13 @@ export function ProjectCard({
         </div>
       </div>
     </a>
+  );
+  return controls ? (
+    <div className="portfolio-card launch-card-frame">
+      {card}
+      {controls}
+    </div>
+  ) : (
+    card
   );
 }

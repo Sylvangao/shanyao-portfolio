@@ -13,6 +13,7 @@ import { SiteFooter } from '../site-footer';
 import { GlassSection } from '../glass-section';
 import { projects } from '../project-data';
 import { ProjectCard } from '../project-card';
+import { LaunchProjectStack } from '../launch-project-stack';
 
 const advantages = [
   {
@@ -112,7 +113,11 @@ export default function WorkPage() {
       </GlassSection>
       <GlassSection className="portfolio-section" id="portfolio-title" title={zh ? '精选项目' : 'Projects'}>
         <div className="portfolio-grid">
-          {projects.map((project) => <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath} />)}
+          {projects.map((project) => project.slug === 'robot-launch' ? (
+            <LaunchProjectStack key={project.slug} project={project} lang={lang} basePath={basePath} />
+          ) : (
+            <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath} />
+          ))}
         </div>
       </GlassSection>
       <SiteFooter lang={lang} />
