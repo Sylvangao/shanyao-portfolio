@@ -47,9 +47,11 @@ function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
-const figureAssets: Record<string, readonly [width: number, height: number, extension?: 'png']> = {
-  S01: [5600, 2912, 'png'],
-  S03: [3858, 2048, 'png'],
+const figureAssets: Record<string, readonly [width: number, height: number, filename?: string]> = {
+  S01: [5600, 2912, 's01-v2.png'],
+  S03: [3858, 2048, 's03-v2.png'],
+  S05: [5600, 3202, 's05.png'],
+  S06: [5600, 2044, 's06.png'],
   S10: [2400, 1351],
   S11: [2400, 1348],
 };
@@ -65,8 +67,8 @@ function Figure({
   zh: boolean;
   hero?: boolean;
 }) {
-  const [width, height, extension = 'webp'] = figureAssets[id] ?? [2400, 1500];
-  const source = `${basePath}/projects/yunji/${id.toLowerCase()}.${extension}`;
+  const [width, height, filename = `${id.toLowerCase()}.webp`] = figureAssets[id] ?? [2400, 1500];
+  const source = `${basePath}/projects/yunji/${filename}`;
   return (
     <figure className={`yunji-figure${hero ? ' yunji-opening-image' : ''}`} data-reveal-surface>
       <a

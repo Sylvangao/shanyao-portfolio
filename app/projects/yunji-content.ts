@@ -87,13 +87,13 @@ export const yunjiChapters = [
     ],
     image: 'S05',
     caption: [
-      '以正文为中心，区分基础框架、辅助信息与临时操作。',
-      'A document-centered hierarchy separates the frame, supporting information and temporary controls.',
+      '正文是阅读、编辑与协作的核心。大纲、评论和任务属于功能扩展层，默认收起，按需展开。团队空间、知识库和目录组成导航辅助层，帮助用户定位内容。',
+      'The document is the main surface for reading, editing, and collaboration. The outline, comments, and tasks stay collapsed by default and open when needed. Team spaces, knowledge bases, and directories help users find content.',
     ],
     secondaryImage: 'S06',
     secondaryCaption: [
-      '根据当前任务，主动调整侧栏与信息密度。',
-      'Users adjust side panels and information density to suit their task.',
+      '左侧是复杂信息处理状态，目录、大纲和任务面板与正文并列，便于核对上下文和进度。右侧收起这些面板，把更多空间留给正文，方便专注阅读。',
+      'On the left, the directory, outline, and task panel sit alongside the document so users can check context and progress. On the right, the panels collapse to give the document more space for focused reading.',
     ],
   },
   {
