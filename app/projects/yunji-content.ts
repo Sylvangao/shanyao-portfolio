@@ -102,8 +102,8 @@ export const yunjiChapters = [
     title: ['内容可以不同，\n操作规则保持一致。', 'Different content.\nFamiliar interactions.'],
     paragraphs: [
       [
-        '以块作为内容组织的基础，让文字、标题、列表与表格沿用共同的创建、转换和移动规则。通过统一入口插入内容，通过菜单或文本选择转换类型，再以块级操作和拖拽调整顺序。',
-        'Blocks became the foundation for text, headings, lists and tables. A common entry point creates content; menus and text selection change its type; block actions and drag-and-drop reorganize it.',
+        '编辑器以内容块为基本单位。正文、标题、列表和表格沿用一致的编辑规则，用户可以在写作过程中调整内容类型与顺序。',
+        'The editor organizes content into blocks. Paragraphs, headings, lists, and tables follow consistent editing rules so users can change content types and reorder blocks as they write.',
       ],
       [
         '这套方式参考成熟协作工具。我的重点是让新能力建立在已有规则上，同时保留不同内容类型所需的差异，避免每增加一种功能，就增加一套独立操作。',
@@ -112,8 +112,8 @@ export const yunjiChapters = [
     ],
     image: 'S07',
     caption: [
-      '统一内容块的创建、类型转换与移动操作。',
-      'Consistent creation, type conversion and movement for content blocks.',
+      '输入「/」可插入内容块。选中文字后，浮动工具栏可切换类型、设置格式或添加评论。点击块左侧的手柄可打开块菜单，按住拖动即可调整位置。',
+      'Type / to insert a block. Select text to open the floating toolbar and change the block type, apply formatting, or add a comment. Click the handle to the left of a block to open its menu, or drag it to move the block.',
     ],
   },
   {

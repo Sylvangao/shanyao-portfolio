@@ -52,6 +52,7 @@ const figureAssets: Record<string, readonly [width: number, height: number, file
   S03: [3858, 2048, 's03-v2.png'],
   S05: [5600, 3202, 's05.png'],
   S06: [5600, 2044, 's06.png'],
+  S07: [4008, 2262, 's07.png'],
   S10: [2400, 1351],
   S11: [2400, 1348],
 };
