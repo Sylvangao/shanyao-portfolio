@@ -540,6 +540,9 @@
   -webkit-backdrop-filter: blur(24px);
   box-shadow: 0 8px 28px #18223908;
 }
+#yunji-index {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .yunji-index a {
   padding: 8px 12px;
   display: inline-flex;
