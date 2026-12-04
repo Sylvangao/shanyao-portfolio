@@ -451,3 +451,32 @@
     max-width: 245px;
   }
 }
+
+.hearing-principle-group {
+  margin-top: 28px;
+}
+.hearing-principle-group > h4 {
+  font-size: clamp(18px, 2.3vw, 24px);
+  line-height: 1.4;
+  margin: 0;
+}
+.hearing-principle-group .hearing-method-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0 0;
+}
+.hearing-principle-group h5 {
+  margin: 7px 0 9px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.hearing-method-limit {
+  margin-top: 14px;
+}
+.hearing-method-limit > p + p {
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .hearing-principle-group .hearing-method-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

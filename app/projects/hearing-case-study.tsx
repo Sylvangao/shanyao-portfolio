@@ -9,7 +9,7 @@ import { HearingConceptScreen, HearingScreen } from './hearing-visuals';
 import {
   screeningSteps,
   hearingFacts,
-  hearingMethods,
+  hearingPrincipleGroups,
   hearingSections,
   homeStudies,
   reportLayers,
@@ -313,8 +313,8 @@ export function HearingCaseStudy() {
               <p className="hearing-evidence-takeaway" data-takeaway>
                 <strong>{copy(['这说明什么', 'What this shows'])}</strong>
                 {copy([
-                  '筛查服务已经有了实际覆盖。公开数据没有独立完成率，也不能用来证明某一次改版提高了完成率。',
-                  'The screening service reached a substantial number of people. The published figures do not show independent completion or an improvement attributable to a redesign.',
+                  '筛查不再只是一次测听。长者在同一入口里可以继续了解结果、听损和训练。8 万多名是报告披露的服务触达。',
+                  'Screening was a starting point: older adults could keep learning about their hearing and find training in the same product. The 80,000+ figure describes service reach.',
                 ])}
               </p>
               <a className="hearing-source" href={sources[1][0]} target="_blank" rel="noreferrer">
@@ -331,15 +331,15 @@ export function HearingCaseStudy() {
               </h3>
               <p>
                 {copy([
-                  '3 月 12 日，活动为近百位长者提供免费筛查。筛查员用小程序一对一测听，再结合结果当面解释；需要进一步检查的人由现场人员指引到医院。',
-                  'On March 12, nearly 100 older residents were offered free screening. Facilitators used the Mini Program one-to-one, discussed the results in person and directed people who needed further assessment to the hospital.',
+                  '3 月 12 日，活动为近百位长者提供免费筛查。筛查员用小程序一对一测听，再结合结果当面解释；需要进一步检查的人由现场人员指引到医院。院方记录，不少长者活动后表示对自己的听力状况有了更清楚的了解。',
+                  'On March 12, nearly 100 older residents were offered free screening. Facilitators used the Mini Program one-to-one, discussed the results in person and directed people who needed further assessment to the hospital. The hospital reported that many participants left with a clearer understanding of their hearing.',
                 ])}
               </p>
               <p className="hearing-evidence-takeaway" data-takeaway>
                 <strong>{copy(['这说明什么', 'What this shows'])}</strong>
                 {copy([
-                  '小程序能承担现场初筛和结果交接，解释与后续安排仍由工作人员负责。这是协助筛查的实际用例，不是自助完成率的证据。',
-                  'The Mini Program supported initial screening and the handoff of results, while staff handled interpretation and follow-up. This is evidence of assisted use, not of independent completion.',
+                  '小程序承担初筛，工作人员用结果做当面解释和就诊指引。可读的报告在这里不是流程的终点，而是把长者和后续服务接起来的工具。',
+                  'The Mini Program supported initial screening and the handoff of results. Staff used the results to explain what they meant and guide next steps. The report was a tool for connecting people to follow-up, not the end of the process.',
                 ])}
               </p>
               <a className="hearing-source" href={sources[2][0]} target="_blank" rel="noreferrer">
@@ -353,45 +353,45 @@ export function HearingCaseStudy() {
             aria-labelledby="hearing-method-title"
           >
             <p className="hearing-kicker">
-              {copy(['设计复盘 / 适老化方法', 'Reflection / designing for older adults'])}
+              {copy(['设计复盘 / 从应用结果提炼原则', 'Reflection / principles from real use'])}
             </p>
             <h3 id="hearing-method-title">
-              {copy(['把适老化做进一条完整的任务链', 'Make accessibility part of the entire task'])}
-            </h3>
-            <p>
               {copy([
-                '这次最有价值的经验不是一组适老化样式，而是沿着「找到入口、完成测听、理解结果、继续行动」逐步减少无关判断。以下是我用项目里的取舍整理出的方法，以及如果继续做，会如何验证。',
-                'The most useful outcome was not a visual style for older adults. It was a way to remove unnecessary decisions from the entire journey: finding a test, completing it, understanding the result and taking the next step. These principles come from design trade-offs in this project, with a way to test each one next.',
+                '从完成筛查，到理解自己的听力状况',
+                'From completing a screening to understanding your hearing',
               ])}
-            </p>
-            <ol className="hearing-method-grid">
-              {hearingMethods.map(({ title, rationale, example, evaluation }, index) => (
-                <li key={title[1]}>
-                  <span className="hearing-method-number">0{index + 1}</span>
-                  <h4>{copy(title)}</h4>
-                  <p>{copy(rationale)}</p>
-                  <dl>
-                    <div>
-                      <dt>{copy(['项目里的做法', 'How it informed the design'])}</dt>
-                      <dd>{copy(example)}</dd>
-                    </div>
-                    <div>
-                      <dt>{copy(['下一轮怎么验证', 'How to test it next'])}</dt>
-                      <dd>{copy(evaluation)}</dd>
-                    </div>
-                  </dl>
-                </li>
-              ))}
-            </ol>
-            <div className="hearing-method-limit">
-              <h4>{copy(['实际验证到了哪一步？', 'What did we actually validate?'])}</h4>
+            </h3>
+            <div className="hearing-method-limit" data-hearing-outcome>
+              <h4>
+                {copy(['现场反馈印证了什么？', 'What did feedback from the community show?'])}
+              </h4>
               <p>
                 {copy([
-                  '4 位参与者的对照访谈可以指出首页的理解障碍；腾讯的服务人数反映覆盖；社区记录展示了协助场景如何完成交接。三类证据各回答不同问题。目前尚没有自助任务完成率或改版前后对照，不能说已经证实了设计对完成率的提升。',
-                  'The four interviews surfaced comprehension barriers on the home screen. Tencent’s usage figures show service reach. The community record shows a handoff in assisted screening. These are different kinds of evidence; none establishes an improvement in independent completion or a before-and-after design effect.',
+                  '当初我的判断是：长者不该一边专注听声音，一边费力理解界面；测完还应该能知道结果意味着什么。西丽的一对一筛查把这条链跑通了：长者在协助下完成测听，现场人员用结果解释和指引后续，不少参与者反馈对自己的听力状况更清楚了。',
+                  'My initial assumption was that older adults should be able to focus on listening rather than deciphering the interface, and finish with an understanding of what the result means. The Xili sessions put that journey into practice: participants completed the screening with help, staff discussed results and guided follow-up, and many participants reported a clearer understanding of their hearing.',
+                ])}
+              </p>
+              <p>
+                {copy([
+                  '这印证了我在报告设计上的取舍：专业数据要保留，但先给通俗结论和明确的下一步，结果才能成为一次有效沟通。这也是我从项目中提炼出两组设计原则的出发点。',
+                  'That experience supported the decision behind the results screen: keep the technical data, but lead with a plain-language conclusion and a clear next step so the result can support a conversation. This is the starting point for the two sets of principles below.',
                 ])}
               </p>
             </div>
+            {hearingPrincipleGroups.map(({ id, title, points }) => (
+              <section className="hearing-principle-group" key={id} aria-labelledby={id}>
+                <h4 id={id}>{copy(title)}</h4>
+                <ol className="hearing-method-grid">
+                  {points.map(([label, explanation], index) => (
+                    <li key={label[1]}>
+                      <span className="hearing-method-number">0{index + 1}</span>
+                      <h5>{copy(label)}</h5>
+                      <p>{copy(explanation)}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
             <p className="hearing-note">
               {copy([
                 '案例素材：2022 年 AI 测听设计提案、首页访谈与产品工作稿、志愿者手册。设计检查参考 WCAG 2.1：普通文本对比度至少 4.5:1，相关操作不能只靠颜色传达状态。它是设计参照，不代表产品已做合规认证。',

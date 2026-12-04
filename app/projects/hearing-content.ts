@@ -130,71 +130,74 @@ export const reportLayers: readonly (readonly [LocalCopy, LocalCopy])[] = [
   ],
 ];
 
-export const hearingMethods = [
+export const hearingPrincipleGroups = [
   {
-    title: ['从任务找障碍，不从年龄贴标签', 'Identify barriers in the task, not in the age group'],
-    rationale: [
-      '先问用户此刻要完成什么：是选对测试、按顺序作答，还是解释结果？同样看不懂，一个可能是图标辨识问题，另一个可能是专业名词或流程问题，不能都靠放大字号处理。',
-      'Start with what people need to do: choose a test, respond in sequence or interpret a result. An unfamiliar icon, a specialist term and an opaque workflow are different problems; larger type is not the answer to all three.',
-    ],
-    example: [
-      '首页访谈把图形辨识与入口理解分开；产品卡片用图形帮扫读，用通俗用途和动作区分两种测听。',
-      'The home-screen interviews distinguished recognizing a graphic from understanding where it leads. Test cards use an icon for scanning and plain-language purpose and actions for choosing.',
-    ],
-    evaluation: [
-      '给出真实任务，观察首次选对入口的比例和误选原因；不要只问喜欢哪一版。',
-      'Give participants a realistic task. Observe first-choice accuracy and the reasons for wrong choices, not just which design they prefer.',
-    ],
-  },
-  {
-    title: ['把判断放到发生的那一步', 'Put each decision at the point where it is needed'],
-    rationale: [
-      '先做可读、可点的底线，再给每一屏一个主任务。感知通道有分工：测听用声音，任务位置、耳别和进度用界面表达。避免依赖颜色、图标或声音中的单一线索。',
-      'Start with a readable, tappable baseline, then give each screen one job. Use sound for the listening test and on-screen cues for the current step, ear and progress. Don’t make any one color, icon or sound carry the whole instruction.',
-    ],
-    example: [
-      '把测试介绍、音量准备和听声作答拆开；言语识别保留已选顺序，以及「没听清」这一不靠猜测的出口。',
-      'Separate introduction, volume setup and listening. Keep selected words visible in order and offer an explicit way to say that a word was not heard clearly.',
-    ],
-    evaluation: [
-      '记录独立完成、误触、重复阅读、返回与求助。分步是否值得，看错误与中断是否减少，而不只数点击次数。',
-      'Track independent completion, mistaken taps, re-reading, backtracking and help requests. Judge extra steps by whether they reduce errors and interruptions, not by tap count alone.',
-    ],
-  },
-  {
+    id: 'aging-principles',
     title: [
-      '先回答结果意味着什么，再给数据细节',
-      'Explain what the result means before asking people to read data',
+      '适老化设计：让每一步都好懂、好做',
+      'Designing for older adults: make every step clear and achievable',
     ],
-    rationale: [
-      '“能看到图”不等于“知道怎么办”。把结论、细节和后续行动分层，同一份报告既能被长者快速读懂，也保留家属和现场人员需要的细节。',
-      'Seeing a chart is not the same as knowing what to do. Layer the takeaway, detail and next steps so older adults can make sense of the result without withholding detail from families and facilitators.',
-    ],
-    example: [
-      '筛查报告用分耳文字与生活场景解释曲线，并保留复测、保存和服务入口。',
-      'The screening report explains the curve for each ear using written and everyday examples, while keeping retest, save and service links available.',
-    ],
-    evaluation: [
-      '让参与者用自己的话说出结果和下一步，再观察他们能否回到需要的详情。',
-      'Ask participants to explain the result and next step in their own words. Then see whether they can find the detail they need.',
+    points: [
+      [
+        ['先让人看清，再让人选对', 'Make it readable, then make the choice clear'],
+        [
+          '字号、字重、对比度和点击热区是底线。首页还要把专业名称、通俗用途和动作放在一起，让长者能分辨两种测试，而不只是看见大图标。',
+          'Type size, weight, contrast and tap targets are a baseline. Pair each test name with its plain-language purpose and a clear action so people can tell the two tests apart, not just see the icons.',
+        ],
+      ],
+      [
+        ['一屏一个主任务，不要求边做边记', 'Give each screen one job instead of relying on memory'],
+        [
+          '把「理解测试、调整音量、听声作答」拆开。提示放在要操作的那一步，当前进度和主按钮给出明确预期。',
+          'Separate understanding the test, setting the volume and responding. Show each instruction at the point of use, and make the current step and next action clear.',
+        ],
+      ],
+      [
+        ['结果要能读懂，也能交给别人', 'Make the outcome understandable and shareable'],
+        [
+          '先给通俗解释，再让需要的人查看数据。长者、家属和筛查人员看同一份报告时，都能找到结果和接下来可以做什么。',
+          'Lead with a plain explanation and keep the data available. An older adult, a family member or a facilitator should all be able to locate the result and the next action.',
+        ],
+      ],
     ],
   },
   {
+    id: 'hearing-principles',
     title: [
-      '自助和协助都要设计，但分开验证',
-      'Design for independent and assisted use, then test them separately',
+      '听障用户设计：别让听清成为操作前提',
+      'Designing for hearing loss: don’t make hearing a prerequisite for operating the interface',
     ],
-    rationale: [
-      '适老化不是让所有人都独立完成。需要协助时，产品要说明做到哪一步、结果在哪、下一步由谁接手，从数字界面延伸到服务交接。',
-      'Accessible design does not mean everyone must finish unaided. When help is needed, make it clear where the person is, where the result sits and who takes the next step. The handoff is part of the experience.',
-    ],
-    example: [
-      '西丽现场由筛查员操作小程序，人员解释结果并指导后续服务。案例有真实应用记录，但不能外推为自助测试的改善。',
-      'In Xili, facilitators operated the Mini Program, discussed results and guided follow-up. That documents assisted use, not improved self-service.',
-    ],
-    evaluation: [
-      '分开招募和观察自助与协助两组，记录何时需要帮忙、由谁接手、信息有没有断。覆盖人数单独记录，不当作体验效果。',
-      'Observe independent and assisted sessions separately. Record when help was needed, who stepped in and whether information was lost. Keep service reach separate from experience outcomes.',
+    points: [
+      [
+        [
+          '声音只负责测听，界面状态必须可看见',
+          'Use sound for the test and make interface states visible',
+        ],
+        [
+          '当前测哪只耳朵、做到第几步、是否可以继续，都用文字、进度和明确按钮表达。不要把操作说明或确认反馈只放在语音里。',
+          'Show the current ear, test progress and next action with text, progress indicators and explicit controls. Instructions and confirmation should not be available only as audio.',
+        ],
+      ],
+      [
+        [
+          '允许「没听清」，也允许回看自己的作答',
+          'Let users say “I couldn’t hear clearly” and review their answers',
+        ],
+        [
+          '言语识别要测听到的词，不要把认图或猜测变成额外要求。选过的词按顺序保留，不确定时可以明确说没听清。',
+          'Speech recognition should test the words heard, not picture recognition or guessing. Keep selected words in order and offer a direct way to report uncertainty.',
+        ],
+      ],
+      [
+        [
+          '把听力结果翻译成生活语言和下一步',
+          'Translate hearing results into daily life and a next step',
+        ],
+        [
+          '双耳曲线保留专业细节，正文分耳说明，并补充日常场景。把保存结果、复测和后续服务入口放在报告里，让结果能用于沟通，而不只是被看过。',
+          'Keep the per-ear curves for detail, explain each ear in words and connect the outcome to familiar situations. Put saving, retesting and follow-up options in the report so it can support a conversation, not just be viewed.',
+        ],
+      ],
     ],
   },
 ] as const;

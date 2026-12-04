@@ -283,14 +283,105 @@ try {
     );
   }
 
+  async function verifyHearingLanguageSwitch() {
+    const expectLang = async (language, name) => {
+      const text =
+        language === 'zh' ? '现场反馈印证了什么？' : 'What did feedback from the community show?';
+      const locale = language === 'zh' ? 'zh-CN' : 'en';
+      for (let i = 0; i < 110; i++) {
+        const state = await evaluate(`(() => ({
+          query: new URLSearchParams(location.search).get('lang'),
+          locale: document.querySelector('main')?.lang,
+          root: document.documentElement.lang,
+          text: document.querySelector('[data-hearing-outcome]')?.textContent,
+          selected: [...document.querySelectorAll('[data-site-lang][aria-current=page]')].map(a => a.dataset.siteLang),
+          path: location.pathname, hash: location.hash, timeOrigin: performance.timeOrigin
+        }))()`);
+        if (
+          state?.query === language &&
+          state.locale === locale &&
+          state.root === locale &&
+          state.text?.includes(text) &&
+          state.selected.length === 2 &&
+          state.selected.every((value) => value === language)
+        )
+          return state;
+        await sleep(100);
+      }
+      assert.fail(name + ': stale page, content or selected language');
+    };
+    const clickLanguage = async (target, scope) => {
+      const selector = scope + ' [data-site-lang=' + target + ']';
+      let point;
+      for (let i = 0; i < 70 && !point; i++) {
+        point = await evaluate(`(() => {
+          const a=document.querySelector(${JSON.stringify(selector)});
+          if (!a || a.closest('[inert]')) return null;
+          const {x,y,width,height}=a.getBoundingClientRect();
+          const pt=[x+width/2,y+height/2];
+          return a.contains(document.elementFromPoint(...pt)) ? pt : null;
+        })()`);
+        if (!point) await sleep(100);
+      }
+      assert(point, 'Actual language button is clickable: ' + selector);
+      const [x, y] = point;
+      await call('Input.dispatchMouseEvent', {
+        type: 'mousePressed',
+        button: 'left',
+        x,
+        y,
+        clickCount: 1,
+      });
+      await call('Input.dispatchMouseEvent', {
+        type: 'mouseReleased',
+        button: 'left',
+        x,
+        y,
+        clickCount: 1,
+      });
+    };
+    for (const width of [1440, 390]) {
+      await call('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      for (const [scope, anchor] of [
+        ['.language-switch', ''],
+        ['.header-case-language', '#hearing-method'],
+      ]) {
+        const url = new URL('projects/hearing-health/?lang=zh' + anchor, root);
+        await call('Page.navigate', { url: url.href });
+        const initial = await expectLang('zh', 'Direct Chinese entry');
+        assert.equal(initial.path, url.pathname);
+        await clickLanguage('zh', scope);
+        const noOp = await expectLang('zh', 'Click selected Chinese language');
+        assert.equal(noOp.timeOrigin, initial.timeOrigin);
+        for (const lang of ['en', 'zh']) {
+          await clickLanguage(lang, scope);
+          const current = await expectLang(lang, 'Round-trip language switch ' + width);
+          assert.equal(
+            current.timeOrigin,
+            initial.timeOrigin,
+            'No reload through the other language',
+          );
+          assert.equal(current.path, url.pathname);
+          assert.equal(current.hash, anchor);
+        }
+        console.log(
+          'Actual clicks: Chinese → English → Chinese at ' + width + 'px, ' + (anchor || 'top'),
+        );
+      }
+    }
+  }
+
   const observe = `(() => {
     const main = document.querySelector('main');
     if (!main) return null;
     const visibleCopy = (node) => node?.innerText?.replace(/\\s+/g, ' ').trim() || '';
     const opposite = main.lang === 'en' ? 'zh' : 'en';
-    const toggles = [...main.querySelectorAll('a')].filter(a => a.classList.contains('language-switch') ||
-      a.classList.contains('header-case-language') || (a.getAttribute('aria-label') === '切换到中文' ||
-      a.getAttribute('aria-label') === 'Switch to English'));
+    const toggles = [...main.querySelectorAll('a')].filter(a => !a.closest('[inert]') && (a.dataset.siteLang || a.getAttribute('aria-label') === '切换到中文' || a.getAttribute('aria-label') === 'Switch to English'));
     return {
       path: location.pathname, language: main.lang, documentLanguage: document.documentElement.lang,
       hash: location.hash, body: visibleCopy(main), title: visibleCopy(main.querySelector('h1')),
@@ -301,8 +392,8 @@ try {
         .map(el => el.getAttribute('src')),
       chapterLinks: [...main.querySelectorAll('.yunji-index a')].map(a => a.hash),
       togglesOK: toggles.length > 0 && toggles.every(a =>
-        a.pathname === location.pathname && a.hash === location.hash &&
-        new URL(a.href).searchParams.get('lang') === opposite),
+        a.pathname === location.pathname && (!location.hash || a.hash === location.hash) &&
+        new URL(a.href).searchParams.get('lang') === (a.dataset.siteLang || opposite)),
       stickyVisible: [...main.querySelectorAll('.header-case-language')].some(a =>
         getComputedStyle(a).visibility === 'visible' && !a.closest('[inert]')),
       tag: visibleCopy(main.querySelector('.project-tag')),
@@ -328,7 +419,9 @@ try {
       for (const language of ['en', 'zh']) {
         const target = new URL(`${path}?lang=${language}${sections[path] || ''}`, root);
         if (language === 'zh' && sections[path]) {
-          await evaluate(`document.querySelector('.header-case-language')?.click()`);
+          await evaluate(
+            `document.querySelector('.header-case-language [data-site-lang=zh]')?.click()`,
+          );
         } else {
           await call('Page.navigate', { url: target.href });
         }
@@ -401,7 +494,7 @@ try {
           );
           assert.equal(takeaways.length, 2, label);
           assert(
-            takeaways[1].includes(language === 'zh' ? '结果交接' : 'handoff of results'),
+            takeaways[1].includes(language === 'zh' ? '后续服务接起来' : 'handoff of results'),
             label,
           );
           const realScreens = await evaluate(
@@ -418,11 +511,23 @@ try {
             label,
           );
           const methods = await evaluate(
-            "Array.from(document.querySelectorAll('#hearing-method .hearing-method-grid li'), node => [node.querySelector('h4').textContent, node.querySelectorAll('dt').length])",
+            "Array.from(document.querySelectorAll('#hearing-method .hearing-principle-group'), node => [node.querySelector('h4').textContent, node.querySelectorAll('li').length])",
           );
-          assert.equal(methods.length, 4, label);
+          assert.equal(methods.length, 2, label);
           assert(
-            methods.every(([title, blocks]) => title.trim() && blocks === 2),
+            methods.every(([title, count]) => title.trim() && count === 3),
+            label,
+          );
+          assert(
+            state.body.includes(
+              language === 'zh'
+                ? '现场反馈印证了什么？'
+                : 'What did feedback from the community show?',
+            ),
+            label,
+          );
+          assert(
+            !state.body.includes(language === 'zh' ? '下一轮怎么验证' : 'How to test it next'),
             label,
           );
           assert(state.body.includes(language === 'zh' ? '4.5:1' : 'minimum contrast'), label);
@@ -525,6 +630,7 @@ try {
   });
   await checkContinuousPlayback('zh', 5);
   console.log('Launch preview still changes slides in reduced-motion mode.');
+  await verifyHearingLanguageSwitch();
 } finally {
   ws?.close();
   chrome.kill();

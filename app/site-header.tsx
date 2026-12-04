@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { TextReveal } from './text-reveal';
 import { observeScroll } from './motion/runtime';
-import { useLanguageHref } from './use-language';
+import { changePageLanguage, useLanguageHref } from './use-language';
 
 export type CaseNavigation = {
   triggerId: string;
@@ -48,11 +48,32 @@ export function SiteHeader({
   const suffix = lang === 'zh' ? '?lang=zh' : '?lang=en';
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   const zh = lang === 'zh';
-  const languageHref = useLanguageHref(
-    zh ? 'en' : 'zh',
-    `${basePath}${languagePath ?? `/${active}/`}`,
+  const fallback = `${basePath}${languagePath ?? `/${active}/`}`;
+  const zhHref = useLanguageHref('zh', fallback);
+  const enHref = useLanguageHref('en', fallback);
+  const languageControls = (compact: boolean) => (
+    <>
+      {(['en', 'zh'] as const).map((target) => {
+        const href = target === 'en' ? enHref : zhHref;
+        const targetHref = compact && chapter && !href.includes('#') ? `${href}#${chapter}` : href;
+        return (
+          <a
+            key={target}
+            className={target === lang ? 'selected' : undefined}
+            href={targetHref}
+            lang={target === 'zh' ? 'zh-CN' : 'en'}
+            hrefLang={target === 'zh' ? 'zh-CN' : 'en'}
+            aria-label={target === 'en' ? 'English' : '中文'}
+            aria-current={target === lang ? 'page' : undefined}
+            data-site-lang={target}
+            onClick={changePageLanguage}
+          >
+            {target === 'en' ? 'EN' : '中文'}
+          </a>
+        );
+      })}
+    </>
   );
-  const languageLabel = zh ? 'Switch to English' : '切换到中文';
   return (
     <header
       ref={headerRef}
@@ -94,21 +115,15 @@ export function SiteHeader({
           <TextReveal delay={100}>{zh ? '简历' : 'Resume'}</TextReveal>
         </a>
       </nav>
-      <a
+      <div
         className="language-switch"
         inert={caseMode}
         aria-hidden={caseMode || undefined}
-        href={languageHref}
-        aria-label={languageLabel}
+        aria-label={lang === 'zh' ? '切换语言' : 'Choose language'}
+        role="group"
       >
-        <span className={lang === 'en' ? 'selected' : ''}>
-          <TextReveal delay={150}>EN</TextReveal>
-        </span>
-        <i />
-        <span className={lang === 'zh' ? 'selected' : ''}>
-          <TextReveal delay={200}>中</TextReveal>
-        </span>
-      </a>
+        {languageControls(false)}
+      </div>
       {caseNavigation && (
         <nav
           className="header-case-navigation"
@@ -140,15 +155,13 @@ export function SiteHeader({
               </a>
             ))}
           </div>
-          <a
+          <div
             className="header-case-language"
-            href={
-              languageHref.includes('#') || !chapter ? languageHref : `${languageHref}#${chapter}`
-            }
-            aria-label={languageLabel}
+            role="group"
+            aria-label={lang === 'zh' ? '切换语言' : 'Choose language'}
           >
-            <span lang={zh ? 'en' : 'zh-CN'}>{zh ? 'EN' : '中文'}</span>
-          </a>
+            {languageControls(true)}
+          </div>
         </nav>
       )}
     </header>

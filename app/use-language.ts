@@ -1,13 +1,18 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore, type MouseEvent } from 'react';
 export type Language = 'zh' | 'en';
+const languageChange = 'portfolio:languagechange';
 const serverLanguage = (): Language => 'en';
 const browserLanguage = (): Language =>
   new URLSearchParams(window.location.search).get('lang') === 'zh' ? 'zh' : 'en';
 function subscribe(callback: () => void) {
   window.addEventListener('popstate', callback);
-  return () => window.removeEventListener('popstate', callback);
+  window.addEventListener(languageChange, callback);
+  return () => {
+    window.removeEventListener('popstate', callback);
+    window.removeEventListener(languageChange, callback);
+  };
 }
 // The server snapshot keeps static-export hydration stable; all pages resolve
 // the query consistently, without a separate language-setting effect.
@@ -39,4 +44,23 @@ export function useLanguageHref(target: Language, fallbackPath: string) {
     },
     () => `${fallbackPath}?lang=${target}`,
   );
+}
+
+export function changePageLanguage(event: MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  const target = new URL(event.currentTarget.href);
+  const here = new URL(window.location.href);
+  if (target.origin !== here.origin || target.pathname !== here.pathname) return;
+  event.preventDefault();
+  if (target.searchParams.get('lang') === browserLanguage()) return;
+  window.history.pushState(window.history.state, '', target.pathname + target.search + target.hash);
+  window.dispatchEvent(new Event(languageChange));
 }
