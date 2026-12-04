@@ -118,7 +118,7 @@ export default function WorkPage() {
             <LaunchProjectStack key={project.slug} project={project} lang={lang} basePath={basePath} />
           ) : (
             <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
-              preview={project.slug === 'hearing-health' ? <HearingCover zh={zh} basePath={basePath} card /> : undefined}
+              preview={project.slug === 'hearing-health' ? <HearingCover zh={zh} card /> : undefined}
             />
           ))}
         </div>

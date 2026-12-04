@@ -1,6 +1,4 @@
 export type LocalCopy = readonly [zh: string, en: string];
-type Asset = { file: string; width: number; height: number; caption: LocalCopy };
-
 export const hearingSections = [
   { id: 'hearing-research', zh: '研究与首页', en: 'Research' },
   { id: 'hearing-flow', zh: '筛查流程', en: 'Screening' },
@@ -27,71 +25,35 @@ export const hearingFacts: readonly (readonly [LocalCopy, LocalCopy])[] = [
   ],
 ];
 
-export const hearingAssets = {
-  home: {
-    file: 'product-home.webp',
-    width: 375,
-    height: 1452,
-    caption: [
-      '首页把测听、科普和训练按目的分组。每张测试卡都说明测什么、怎么开始。',
-      'The home screen groups testing, learning and training by purpose. Each test card explains what it does and how to start.',
+export const screeningSteps = [
+  [
+    ['理解任务', 'Understand the task'],
+    [
+      '先交代要测什么，再让用户决定开始。将测试依据与操作说明分层，避免在第一屏堆满规则。',
+      'Explain what is being screened before asking the user to start. Separate the test reference from operating instructions rather than leading with a wall of rules.',
     ],
-  },
-  intro: {
-    file: 'product-intro.webp',
-    width: 375,
-    height: 812,
-    caption: [
-      '先了解这项测试测什么，再决定开始。',
-      'Understand what the test measures before starting.',
+    ['开始测试', 'Start test'],
+    null,
+  ],
+  [
+    ['完成准备', 'Set the volume'],
+    [
+      '把音量准备单独放在作答前。通过图示提示用户当前操作，完成后再进入测听。',
+      'Put volume setup before the test on a dedicated screen. An illustration shows the current action; the user proceeds once ready.',
     ],
-  },
-  prepare: {
-    file: 'product-prepare.webp',
-    width: 375,
-    height: 812,
-    caption: [
-      '把音量准备放在单独一步，避免边听边回想。',
-      'Set the volume separately so there is nothing to recall while listening.',
+    ['下一步', 'Continue'],
+    'art-prepare',
+  ],
+  [
+    ['听声作答', 'Listen and respond'],
+    [
+      '用耳别和进度确认状态，突出「听到了」这一个主动作。文字负责定位当前步骤，声音只承担测听任务。',
+      'Show the ear and progress, with “I heard it” as the single primary action. Text orients the user; sound is reserved for the test itself.',
     ],
-  },
-  respond: {
-    file: 'product-response.webp',
-    width: 375,
-    height: 812,
-    caption: [
-      '当前耳别和进度始终可见，主操作只有「听到了」。',
-      'The current ear and progress stay visible, with one primary action: “I heard it”.',
-    ],
-  },
-  speech: {
-    file: 'product-speech.webp',
-    width: 375,
-    height: 812,
-    caption: [
-      '听到的词按顺序保留在顶部，「没听清」是独立动作。',
-      'Selected words stay in order at the top, and “I couldn’t hear clearly” is a separate action.',
-    ],
-  },
-  report: {
-    file: 'product-report.webp',
-    width: 282,
-    height: 1800,
-    caption: [
-      '报告原稿保留曲线、左右耳文字结论、日常例子和后续入口。截图展示报告上半部分。',
-      'The original report keeps the graph, per-ear explanations, everyday examples and follow-up links. The preview shows the top of the report.',
-    ],
-  },
-  simulator: {
-    file: 'product-simulator.webp',
-    width: 375,
-    height: 866,
-    caption: [
-      '模拟室把生活场景和受损级别分开选择，并用文字与勾选确认状态。',
-      'The simulator separates everyday situations from levels of hearing loss and confirms selections with labels and checkmarks.',
-    ],
-  },
-} satisfies Record<string, Asset>;
+    ['听到了', 'I heard it'],
+    'art-listen',
+  ],
+] as const;
 
 export const researchCriteria: readonly (readonly [LocalCopy, LocalCopy])[] = [
   [

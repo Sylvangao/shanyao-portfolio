@@ -6,7 +6,15 @@ import { SiteFooter } from '../site-footer';
 import { ProjectBack, ProjectMeta } from './project-chrome';
 import { HearingCover } from './hearing-cover';
 import {
-  hearingAssets,
+  HearingArt,
+  HearingConcept,
+  HearingEntry,
+  HearingReport,
+  HearingSimulation,
+  HearingSpeech,
+} from './hearing-visuals';
+import {
+  screeningSteps,
   hearingFacts,
   hearingSections,
   homeStudies,
@@ -15,43 +23,8 @@ import {
   type LocalCopy,
 } from './hearing-content';
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-const assetRoot = `${base}/projects/hearing-health`;
 const navigation = { triggerId: 'hearing-index', links: hearingSections };
 type Copy = (value: LocalCopy) => string;
-
-function Shot({
-  asset,
-  copy,
-  crop,
-}: {
-  asset: (typeof hearingAssets)[keyof typeof hearingAssets];
-  copy: Copy;
-  crop?: string;
-}) {
-  const src = `${assetRoot}/${asset.file}`;
-  return (
-    <figure className="hearing-shot">
-      <a
-        href={src}
-        target="_blank"
-        rel="noreferrer"
-        data-crop={crop}
-        aria-label={copy(['打开完整设计图：', 'Open full design image: ']) + copy(asset.caption)}
-      >
-        <img
-          src={src}
-          width={asset.width}
-          height={asset.height}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
-      <figcaption>{copy(asset.caption)}</figcaption>
-    </figure>
-  );
-}
 
 function Chapter({
   index,
@@ -143,11 +116,11 @@ export function HearingCaseStudy() {
         </dl>
       </header>
       <figure className="yunji-width hearing-hero-figure">
-        <HearingCover zh={zh} basePath={base} />
+        <HearingCover zh={zh} />
         <figcaption>
           {copy([
-            '原始产品设计稿：小程序首页与测听界面。项目文字为本页实时排版。',
-            'Original design screens: Mini Program home and hearing test. The case title is live web text.',
+            '配图取自原设计稿；首页与测听界面以网页组件重排，随中英文切换。',
+            'Illustrations are extracted from the design files. The home and screening layouts are rebuilt as bilingual web components.',
           ])}
         </figcaption>
       </figure>
@@ -189,18 +162,19 @@ export function HearingCaseStudy() {
             <ol className="hearing-concepts">
               {homeStudies.map(([label, finding], i) => (
                 <li key={label[1]}>
-                  <img
-                    src={`${assetRoot}/home-${i + 1}.webp`}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <HearingConcept index={i} />
                   <span>0{i + 1}</span>
                   <h4>{copy(label)}</h4>
                   <p>{copy(finding)}</p>
                 </li>
               ))}
             </ol>
+            <p className="hearing-note">
+              {copy([
+                '图示为六个方案的版式抽象，保留图标、标题与色块的区别，不是缩小的整页截图。',
+                'The diagrams abstract differences in icon placement, headings and color. They are not miniature screenshots.',
+              ])}
+            </p>
             <p className="hearing-note">
               {copy([
                 '这轮是定性访谈，仅用于发现首页理解问题；不能说明哪版测听完成率高，也不是适老化合规评测。',
@@ -224,7 +198,7 @@ export function HearingCaseStudy() {
                 ])}
               </p>
             </div>
-            <Shot asset={hearingAssets.home} copy={copy} crop="home" />
+            <HearingEntry copy={copy} />
           </div>
         </Chapter>
         <Chapter
@@ -237,17 +211,17 @@ export function HearingCaseStudy() {
           ]}
         >
           <ol className="hearing-flow">
-            {(
-              [
-                [['理解任务', 'Understand the task'], hearingAssets.intro],
-                [['完成准备', 'Get ready'], hearingAssets.prepare],
-                [['听声作答', 'Listen and respond'], hearingAssets.respond],
-              ] as const
-            ).map(([label, asset], i) => (
-              <li key={asset.file}>
+            {screeningSteps.map(([label, detail, action, art], i) => (
+              <li key={label[1]}>
                 <p className="hearing-kicker">0{i + 1}</p>
                 <h3>{copy(label)}</h3>
-                <Shot asset={asset} copy={copy} />
+                <div className="hearing-step-art" aria-hidden="true">
+                  {art ? <HearingArt name={art} /> : <span>01 / 03</span>}
+                </div>
+                <p>{copy(detail)}</p>
+                <p className="hearing-step-action">
+                  {copy(['界面主操作', 'Primary label'])} · {copy(action)}
+                </p>
               </li>
             ))}
           </ol>
@@ -267,7 +241,7 @@ export function HearingCaseStudy() {
                 ])}
               </p>
             </div>
-            <Shot asset={hearingAssets.speech} copy={copy} />
+            <HearingSpeech copy={copy} />
           </div>
         </Chapter>
         <Chapter
@@ -295,7 +269,7 @@ export function HearingCaseStudy() {
                 ))}
               </ol>
             </div>
-            <Shot asset={hearingAssets.report} copy={copy} crop="report" />
+            <HearingReport copy={copy} />
           </div>
           <div className="hearing-split hearing-split-reverse">
             <div>
@@ -313,7 +287,7 @@ export function HearingCaseStudy() {
                 ])}
               </p>
             </div>
-            <Shot asset={hearingAssets.simulator} copy={copy} />
+            <HearingSimulation copy={copy} />
           </div>
         </Chapter>
         <Chapter
@@ -328,40 +302,55 @@ export function HearingCaseStudy() {
             'The volunteer guide shows an assisted use case: facilitators find the entry point, help complete the screening and review the results with older adults. Community sessions add a further step: staff explain results in person and direct people to follow-up services where appropriate.',
           ]}
         >
+          <p className="hearing-launch-note">
+            {copy([
+              '2022 年 9 月，小程序上线，把听力筛查、科普和模拟放进同一个产品。下面两条公开记录分别回答：服务触达了多少人，以及在社区现场怎么用。',
+              'The Mini Program launched in September 2022, bringing screening, education and simulation together. Two public records show how many people it reached and how it was used in a community setting.',
+            ])}
+          </p>
           <div className="hearing-evidence">
             <section>
-              <span>2022.09</span>
-              <h3>{copy(['微信小程序正式发布', 'WeChat Mini Program launched'])}</h3>
-              <p>
-                {copy([
-                  '把听力筛查、听力科普和听损模拟接入同一产品。',
-                  'Screening, hearing education and simulation were brought into one product.',
-                ])}
-              </p>
-            </section>
-            <section>
               <span>80,000+</span>
-              <h3>{copy(['长者在 2023 年接受测试', 'Older adults tested in 2023'])}</h3>
+              <h3>{copy(['2023 年：小程序服务触达', '2023: reach of the Mini Program'])}</h3>
               <p>
                 {copy([
-                  '腾讯 ESG 报告披露的是服务触达，不是改版前后的效果对比。',
-                  'Tencent’s ESG report measures service reach, not the effect of a redesign.',
+                  '腾讯披露，2023 年有 8 万多名长者通过小程序接受听力测试。同一个入口还提供听力科普、听损模拟与听觉训练，筛查之后不必另找工具才能继续了解和练习。',
+                  'Tencent reports that more than 80,000 older adults took a hearing test through the Mini Program in 2023. The same product also offered education, hearing-loss simulation and auditory training, so there was somewhere to continue after the test.',
                 ])}
               </p>
-              <a href={sources[1][0]} target="_blank" rel="noreferrer">
+              <p className="hearing-evidence-takeaway" data-takeaway>
+                <strong>{copy(['这说明什么', 'What this shows'])}</strong>
+                {copy([
+                  '筛查服务已经有了实际覆盖。公开数据没有独立完成率，也不能用来证明某一次改版提高了完成率。',
+                  'The screening service reached a substantial number of people. The published figures do not show independent completion or an improvement attributable to a redesign.',
+                ])}
+              </p>
+              <a className="hearing-source" href={sources[1][0]} target="_blank" rel="noreferrer">
                 {copy(sources[1][1])} ↗
               </a>
             </section>
             <section>
               <span>2024.03</span>
-              <h3>{copy(['西丽社区现场筛查', 'Community screening in Xili'])}</h3>
+              <h3>
+                {copy([
+                  '西丽社区：从筛查到后续服务',
+                  'Xili community: from screening to follow-up',
+                ])}
+              </h3>
               <p>
                 {copy([
-                  '南方科技大学医院记录了近百位社区长者参与的公益筛查。',
-                  'SUSTech Hospital documented free screening for nearly 100 older residents.',
+                  '3 月 12 日，活动为近百位长者提供免费筛查。筛查员用小程序一对一测听，再结合结果当面解释；需要进一步检查的人由现场人员指引到医院。',
+                  'On March 12, nearly 100 older residents were offered free screening. Facilitators used the Mini Program one-to-one, discussed the results in person and directed people who needed further assessment to the hospital.',
                 ])}
               </p>
-              <a href={sources[2][0]} target="_blank" rel="noreferrer">
+              <p className="hearing-evidence-takeaway" data-takeaway>
+                <strong>{copy(['这说明什么', 'What this shows'])}</strong>
+                {copy([
+                  '小程序能承担现场初筛和结果交接，解释与后续安排仍由工作人员负责。这是协助筛查的实际用例，不是自助完成率的证据。',
+                  'The Mini Program supported initial screening and the handoff of results, while staff handled interpretation and follow-up. This is evidence of assisted use, not of independent completion.',
+                ])}
+              </p>
+              <a className="hearing-source" href={sources[2][0]} target="_blank" rel="noreferrer">
                 {copy(sources[2][1])} ↗
               </a>
             </section>
@@ -382,8 +371,8 @@ export function HearingCaseStudy() {
             </p>
             <p className="hearing-note">
               {copy([
-                '案例素材：2022 年 AI 测听设计提案、首页方案访谈报告、产品设计工作稿及志愿者手册。研究指标仅作设计参照。',
-                'Case material: the 2022 AI hearing-test proposal, home-concept interview report, product design files and volunteer guides. Research criteria were design references only.',
+                '案例素材：2022 年 AI 测听设计提案、首页访谈与产品工作稿、志愿者手册。设计检查参考 WCAG 2.1：普通文本对比度至少 4.5:1，相关操作不能只靠颜色传达状态。它是设计参照，不代表产品已做合规认证。',
+                'Case material: the 2022 hearing-test proposal, home interviews, product design files and volunteer guides. WCAG 2.1 informed checks such as 4.5:1 minimum contrast for normal text and not relying on color alone. This was a design reference, not a compliance certification.',
               ])}{' '}
               <a href={sources[0][0]} target="_blank" rel="noreferrer">
                 {copy(sources[0][1])} ↗

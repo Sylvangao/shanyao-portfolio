@@ -396,6 +396,19 @@ try {
             await evaluate("document.querySelectorAll('.hearing-layers > li').length"),
             3,
           );
+          const takeaways = await evaluate(
+            "Array.from(document.querySelectorAll('.hearing-evidence [data-takeaway]'), node => node.textContent)",
+          );
+          assert.equal(takeaways.length, 2, label);
+          assert(
+            takeaways[1].includes(language === 'zh' ? '结果交接' : 'handoff of results'),
+            label,
+          );
+          const legible = await evaluate(
+            "Array.from(document.querySelectorAll('.hearing-case img[src*=hearing-health]'), img => img.getAttribute('src')).every(src => /\\/(icon-|art-)/.test(src))",
+          );
+          assert(legible, 'Only cropped illustration assets in the case');
+          assert(state.body.includes(language === 'zh' ? '4.5:1' : 'minimum contrast'), label);
         }
         if (path === 'resume/') {
           const [responsibilities, outcomes] = state.tencent;

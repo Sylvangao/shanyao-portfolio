@@ -1,34 +1,30 @@
-/* Silver hearing-care case and its shared cover composition. */
+/* Scoped to the case and its reusable homepage cover. */
 .hearing-cover {
   position: relative;
   container-type: inline-size;
   isolation: isolate;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  color: #103a35;
-  background: linear-gradient(125deg, #e6f1ee, #eff7fd 65%, #f5eef8);
+  color: #21222d;
+  background: linear-gradient(135deg, #f5f5fa 20%, #eceff6 64%, #eeeaf5);
 }
 .hearing-cover-card {
   position: absolute;
   inset: 0;
   z-index: 1;
   aspect-ratio: auto;
-  background: radial-gradient(ellipse at 75% 55%, #c4e7e3d9, #ecf3f500 67%);
+  background: radial-gradient(ellipse at 72% 50%, #e0e4f1b8, #f1f1f700 66%);
 }
 .hearing-cover-rings {
   position: absolute;
-  left: 48%;
-  top: 2%;
-  width: 52%;
-  height: 100%;
-  opacity: 0.75;
+  inset: 0 0 0 46%;
   background: repeating-radial-gradient(
-    ellipse at 53% 50%,
+    ellipse at 54% 50%,
     transparent 0 14%,
-    #278c842a 14.3% 14.6%,
+    #7c84a52d 14.3% 14.6%,
     transparent 14.9% 22%
   );
-  mask-image: radial-gradient(ellipse, #000 34%, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000 28%, transparent 72%);
 }
 .hearing-cover-type {
   position: absolute;
@@ -43,7 +39,7 @@
   font-size: 2cqw;
   font-weight: 650;
   letter-spacing: 0.12em;
-  color: #34655e;
+  color: #595c73;
 }
 .hearing-cover-type > strong {
   font-size: 5.5cqw;
@@ -53,21 +49,16 @@
 }
 .hearing-cover-type > small {
   font-size: 2cqw;
-  color: #3e655e;
+  color: #5e6070;
   line-height: 1.35;
 }
 .hearing-cover-phone {
   position: absolute;
   padding: 0.55cqw;
-  background: #203c39;
+  background: #292d3c;
   border-radius: 3cqw;
-  box-shadow: 0 1.4cqw 3cqw #1d60593d;
-}
-.hearing-cover-phone img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 2.5cqw;
+  box-shadow: 0 1.4cqw 3cqw #2b385332;
+  aspect-ratio: 375 / 770;
 }
 .hearing-cover-phone-front {
   top: 18%;
@@ -91,10 +82,47 @@
   left: 74%;
   width: 19%;
 }
-.hearing-case .hearing-ambient {
-  background:
-    radial-gradient(ellipse at 68% 24%, #a7ded145, transparent 62%),
-    radial-gradient(ellipse at 93% 58%, #afe0f566, transparent 60%);
+.hearing-cover-phone > div {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2.5cqw;
+  padding: 2cqw 1.2cqw;
+}
+.hearing-cover-phone .hearing-ui-title,
+.hearing-cover-phone .hearing-listen-ui > span,
+.hearing-cover-phone .hearing-entry strong {
+  font-size: 1.48cqw;
+}
+.hearing-cover-phone :is(.hearing-entry small, .hearing-listen-ui .hearing-visual-action) {
+  font-size: 1cqw;
+}
+.hearing-cover-phone .hearing-entry ul,
+.hearing-cover-phone .hearing-listen-ui {
+  gap: 0.7cqw;
+}
+.hearing-cover-phone .hearing-entry li {
+  border-radius: 1.3cqw;
+  padding: 0.65cqw;
+  gap: 0.55cqw;
+  grid-template-columns: 31% 1fr;
+}
+.hearing-cover-phone .hearing-entry .hearing-art {
+  border-radius: 0.5cqw;
+  width: 100%;
+}
+.hearing-cover-phone .hearing-listen-ui .hearing-art {
+  width: 80%;
+}
+.hearing-cover-phone .hearing-listen-ui > strong {
+  font-size: 2.5cqw;
+}
+.hearing-cover-phone .hearing-visual-action {
+  padding: 0.5cqw;
+}
+.hearing-case {
+  --hearing-border: #282b4619;
+  --hearing-muted: #64646e;
+  --hearing-accent: #605580;
 }
 .hearing-case .hearing-hero h1 {
   font-size: clamp(45px, 7.2vw, 104px);
@@ -109,11 +137,11 @@
   border-radius: clamp(18px, 4vw, 42px);
 }
 .hearing-hero-figure > figcaption,
-.hearing-shot figcaption {
+.hearing-native-panel figcaption {
   margin-top: 12px;
   font-size: 13px;
   line-height: 1.6;
-  color: #576463;
+  color: var(--hearing-muted);
 }
 .hearing-chapter-body {
   grid-column: 1 / -1;
@@ -132,13 +160,14 @@
 }
 .hearing-chapter-body p {
   margin: 0;
-  line-height: 1.72;
-  color: #405653;
+  line-height: 1.75;
+  color: var(--hearing-muted);
 }
 .hearing-principles,
 .hearing-flow,
 .hearing-concepts,
-.hearing-layers {
+.hearing-layers,
+.hearing-entry ul {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -150,14 +179,18 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 24px);
 }
+.hearing-evidence {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .hearing-principles > li,
 .hearing-flow > li,
 .hearing-evidence > section,
 .hearing-panel,
 .hearing-reflection {
-  border: 1px solid #8ab2aa46;
-  border-radius: 22px;
-  background: #fbfffece;
+  border: 1px solid var(--hearing-border);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fafafc, #f2f3f8);
+  box-shadow: 0 12px 32px #18223906;
   padding: clamp(18px, 3vw, 32px);
   min-width: 0;
 }
@@ -168,29 +201,84 @@
 }
 .hearing-concepts {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   margin-top: 24px;
 }
 .hearing-concepts > li {
   min-width: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffffa1;
+  border: 1px solid var(--hearing-border);
 }
-.hearing-concepts img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 4.1;
-  object-fit: contain;
-  object-position: top center;
-  background: #eaf3f1;
-  border-radius: 12px;
+.hearing-concept-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 28px;
+  gap: 5px;
+  min-height: 56px;
+  padding: 10px;
   margin-bottom: 12px;
+  background: #eceef4;
+  border-radius: 9px;
 }
-.hearing-concepts span,
+.hearing-concept-visual span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 4px;
+  background: #d4c7ee;
+}
+.hearing-concept-visual span:nth-child(2n) {
+  background: #b9cde9;
+}
+.hearing-concept-visual span:nth-child(n + 3) {
+  background: #e0cbd2;
+}
+.hearing-concept-visual i {
+  width: 11px;
+  height: 11px;
+  border-radius: 45%;
+  background: #5a61849b;
+}
+.hearing-concept-visual b {
+  width: 44%;
+  height: 3px;
+  border-radius: 2px;
+  background: #56597688;
+}
+.hearing-concept-visual[data-concept='2'] span {
+  background: #d2d3e9;
+}
+.hearing-concept-visual[data-concept='2'] i {
+  width: 6px;
+  height: 6px;
+}
+.hearing-concept-visual[data-concept='3'] span:first-child {
+  grid-column: span 2;
+  background: #e4e7fa;
+}
+.hearing-concept-visual[data-concept='4'] span {
+  background: #d5dbea;
+}
+.hearing-concept-visual[data-concept='5'] b {
+  order: -1;
+  width: 58%;
+  height: 5px;
+}
+.hearing-concept-visual[data-concept='6'] i {
+  border-radius: 2px 7px 5px 3px;
+  width: 14px;
+  height: 14px;
+}
+.hearing-concepts > li > span,
 .hearing-kicker,
-.hearing-evidence span {
+.hearing-evidence > section > span {
   font-size: 12px;
   font-weight: 650;
-  color: #286759;
+  color: var(--hearing-accent);
   letter-spacing: 0.08em;
 }
 .hearing-concepts h4,
@@ -203,21 +291,19 @@
   font-size: 13px;
 }
 .hearing-case .hearing-note {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 .hearing-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: clamp(24px, 6vw, 82px);
-  background: linear-gradient(125deg, #def2ec, #f5fbfd);
-  padding: clamp(24px, 4vw, 56px);
-  border-radius: clamp(20px, 3vw, 34px);
+  gap: clamp(24px, 5vw, 72px);
+  background: linear-gradient(135deg, #f8f8fb, #eeeff6);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--hearing-border);
 }
-.hearing-split-reverse {
-  background: linear-gradient(125deg, #f4f1fd, #ecf7f6);
-}
-.hearing-split-reverse > .hearing-shot {
+.hearing-split-reverse > :last-child {
   grid-row: 1;
   grid-column: 1;
 }
@@ -229,32 +315,7 @@
 .hearing-flow .hearing-kicker,
 .hearing-reflection .hearing-kicker {
   margin-bottom: 8px;
-  color: #286759;
-}
-.hearing-shot {
-  width: 100%;
-  max-width: 315px;
-  margin: 0 auto;
-  min-width: 0;
-}
-.hearing-shot > a {
-  display: block;
-  border: 1px solid #49615e36;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 12px 22px #1d544211;
-}
-.hearing-shot > a[data-crop] {
-  aspect-ratio: 375 / 812;
-}
-.hearing-shot > a[data-crop='report'] {
-  aspect-ratio: 282 / 660;
-}
-.hearing-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
+  color: var(--hearing-accent);
 }
 .hearing-layers {
   display: grid;
@@ -263,30 +324,188 @@
 }
 .hearing-layers li {
   padding-left: 16px;
-  border-left: 2px solid #73af9e;
+  border-left: 2px solid #b7aecb;
 }
-.hearing-evidence span {
+.hearing-step-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.6;
+  background: #edeef4;
+  border-radius: 14px;
+  margin: 12px 0 16px;
+  color: #676881;
+  font-weight: 600;
+}
+.hearing-art {
   display: block;
-  font-size: clamp(19px, 3.1vw, 37px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.hearing-step-art .hearing-art {
+  height: 82%;
+  max-height: 130px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.hearing-flow .hearing-step-action {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hearing-accent);
+}
+.hearing-native-panel,
+.hearing-entry,
+.hearing-listen-ui {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+  padding: 19px;
+  background: #fbfbfd;
+  color: #303347;
+  border: 1px solid #282b4619;
+  border-radius: 17px;
+  box-shadow: 0 12px 28px #18223909;
+}
+.hearing-native-panel figcaption {
+  margin: 0 0 5px;
+}
+.hearing-native-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hearing-ui-title {
+  font-size: 15px;
+  font-weight: 650;
+}
+.hearing-entry ul {
+  display: grid;
+  gap: 9px;
+}
+.hearing-entry li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: #f3edf8;
+}
+.hearing-entry li:first-child {
+  background: #fbf0e6;
+}
+.hearing-entry li:nth-child(2) {
+  background: #eaf0fa;
+}
+.hearing-entry strong,
+.hearing-entry small {
+  display: block;
+}
+.hearing-entry small {
+  margin-top: 3px;
+  color: #5b5966;
+}
+.hearing-entry .hearing-art {
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 7px;
+}
+.hearing-listen-ui {
+  text-align: center;
+  align-content: center;
+}
+.hearing-listen-ui .hearing-art {
+  border-radius: 50%;
+  margin-inline: auto;
+}
+.hearing-visual-action {
+  color: #fff;
+  background: #4b639e;
+  border-radius: 100px;
+}
+.hearing-ui-chips,
+.hearing-ui-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.hearing-ui-chips span {
+  padding: 4px 8px;
+  background: #eaeaf4;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.hearing-ui-legend {
+  font-size: 12px;
+}
+.hearing-ui-legend span:first-child {
+  color: #416198;
+}
+.hearing-ui-legend span:last-child {
+  color: #8e5949;
+}
+.hearing-ui-secondary {
+  font-size: 13px;
+  color: #5f5782;
+}
+.hearing-evidence > section > span {
+  display: block;
+  font-size: clamp(23px, 3.1vw, 40px);
   letter-spacing: -0.035em;
   margin-bottom: 10px;
 }
-.hearing-case .hearing-evidence a,
-.hearing-case .hearing-note a {
-  display: inline-block;
-  margin-top: 10px;
+.hearing-evidence .hearing-evidence-takeaway {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hearing-border);
+}
+.hearing-evidence-takeaway > strong {
+  display: block;
+  color: #20212c;
   font-size: 13px;
-  color: #1b5e52;
+  margin-bottom: 4px;
+}
+.hearing-case :is(.hearing-source, .hearing-note a) {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--hearing-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.hearing-reflection {
-  background: #eef6f4;
+.hearing-case :is(.hearing-source, .hearing-note a):focus-visible {
+  outline: 2px solid #66578b;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
-@media (max-width: 920px) {
-  .hearing-concepts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 24px;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hearing-case
+    :is(
+      .hearing-principles > li,
+      .hearing-flow > li,
+      .hearing-concepts > li,
+      .hearing-evidence > section
+    ) {
+    transition:
+      transform 260ms ease,
+      border-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+  .hearing-case
+    :is(
+      .hearing-principles > li,
+      .hearing-flow > li,
+      .hearing-concepts > li,
+      .hearing-evidence > section
+    ):is(:hover, :focus-within) {
+    transform: translateY(-4px);
+    border-color: #9386b05c;
+    box-shadow: 0 16px 40px #18223912;
   }
 }
 @media (max-width: 600px) {
@@ -308,15 +527,12 @@
   .hearing-split {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hearing-split-reverse > .hearing-shot,
+  .hearing-split-reverse > :last-child,
   .hearing-split-reverse > :first-child {
     grid-area: auto;
   }
   .hearing-concepts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hearing-shot {
-    max-width: 235px;
   }
   #hearing-index a {
     white-space: normal;
