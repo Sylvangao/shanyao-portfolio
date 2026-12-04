@@ -304,6 +304,11 @@ try {
       stickyVisible: [...main.querySelectorAll('.header-case-language')].some(a =>
         getComputedStyle(a).visibility === 'visible' && !a.closest('[inert]')),
       tag: visibleCopy(main.querySelector('.project-tag')),
+      tencent: [...main.querySelectorAll('.resume-job [data-job-group]')].map((group) => ({
+        key: group.dataset.jobGroup,
+        title: visibleCopy(group.querySelector('h5')),
+        points: [...group.querySelectorAll('li')].map(visibleCopy),
+      })),
     };
   })()`;
   for (const width of [1440, 390]) {
@@ -365,6 +370,31 @@ try {
             state = await evaluate(observe);
           }
           assert(state.stickyVisible, `${label} missing sticky language control`);
+        }
+        if (path === 'resume/') {
+          const [responsibilities, outcomes] = state.tencent;
+          assert.deepEqual(
+            state.tencent.map(({ key }) => key),
+            ['responsibilities', 'outcomes'],
+          );
+          assert.equal(responsibilities.title, language === 'zh' ? '工作职责' : 'Responsibilities');
+          assert.equal(outcomes.title, language === 'zh' ? '工作成绩' : 'Outcomes');
+          assert.equal(responsibilities.points.length, 4, label);
+          assert.deepEqual(
+            outcomes.points.map((point) => point.slice(0, 4)),
+            ['2023', '2024', '2025', '2026'],
+          );
+          assert(
+            responsibilities.points[0].includes(language === 'zh' ? '智能表格' : 'smart tables'),
+          );
+          assert(
+            outcomes.points[2].includes(language === 'zh' ? 'CSIG 核心业务' : 'core CSIG business'),
+          );
+          assert(
+            outcomes.points[3].includes(
+              language === 'zh' ? '营收持续增长' : 'revenue continued to grow',
+            ),
+          );
         }
         if (path === 'projects/robot-launch/') {
           assert.equal(state.media.filter((src) => src.includes('/slides/')).length, 11, label);

@@ -14,21 +14,43 @@ const experience = [
     role: ['Product Design Expert · CSIG', '产品设计专家 · CSIG'],
     team: ['Enterprise Platform / Tencent Lexiang', '企业中台产品部 / 乐享产品中心'],
     copy: [
-      'Designed the initial AI framework for Tencent Lexiang and its 2.0 redesign. Led zero-to-one design for Yunji, an internally incubated knowledge and collaboration product, alongside product and operational design for Tencent Yunzhi.',
-      '负责腾讯乐享 AI 一期体验框架与乐享 2.0 整体改版，推动内部孵化的云迹知识与协作产品从零到一落地，并参与腾讯云知的产品体验与运营设计建设。',
+      'Designed enterprise knowledge and collaboration experiences across desktop and mobile, from Lexiang’s first AI assistant release to the Yunji incubation and Lexiang 2.0 rollout.',
+      '从乐享 AI 一期、云迹孵化到乐享 2.0，负责企业知识与协作产品在桌面端和移动端的体验落地。',
+    ],
+    responsibilities: [
+      [
+        'Led design for Tencent Lexiang 2.0 on desktop and independently owned three core modules: collaborative documents, tasks and smart tables.',
+        '负责腾讯乐享 2.0 桌面端设计，独立负责协作型文档、任务和智能表格三大核心模块。',
+      ],
+      [
+        'Owned end-to-end design for the Lexiang WeChat Mini Program and H5 mobile web experience.',
+        '负责腾讯乐享微信小程序及 H5 移动网页的整体设计。',
+      ],
+      [
+        'Designed the first AI experience framework for Lexiang 1.0 and its 2.0 redesign, and brought Yunji, an internally incubated knowledge and collaboration product, from concept to launch.',
+        '负责腾讯乐享 1.0 AI 一期体验框架及乐享 2.0 整体改版，推动内部孵化的知识与协作产品云迹从零到一落地。',
+      ],
+      [
+        'Contributed to product experience and design for operations at Tencent Yunzhi.',
+        '参与腾讯云知的产品体验与运营设计建设。',
+      ],
     ],
     points: [
       [
-        'Designed the core AI assistant experience, from access points and task flows to pricing.',
-        '搭建 AI 助手核心使用体验，贯通能力入口、任务流程与产品定价。',
+        '2023: Designed the core AI assistant experience, connecting feature entry points with task workflows. Named a Tencent Xi’an H2 Outstanding Employee and earned an annual performance rating of S.',
+        '2023 年：搭建 AI 助手核心体验，贯通能力入口和任务流程；获腾讯（西安）H2 优秀员工，年度绩效 S。',
       ],
       [
-        'Established core knowledge-base interactions and collaboration workflows later incorporated into Lexiang 2.0.',
-        '建立知识库核心交互与协作流程，相关能力后续整合至乐享 2.0。',
+        '2024: Defined core knowledge-base interactions and collaboration workflows as the sole designer on Yunji, an S-tier Enterprise Platform incubation project (2 product managers, 14 engineers and 1 designer). Invited to present the Yunji design at CSIG Enterprise Platform.',
+        '2024 年：建立知识库核心交互与协作流程，作为唯一设计师加入企业中台 S 级孵化项目云迹（2 名产品经理、14 名研发、1 名设计师）；同年受邀进行 CSIG 企业中台云迹设计分享。',
       ],
       [
-        'Recognized as an outstanding employee in 2023, with an S performance rating.',
-        '2023 年优秀员工，年度绩效 S。',
+        '2025: Tencent Lexiang launched its 2.0 upgrade with Yunji at its core, and Lexiang 2.0 became a core CSIG business.',
+        '2025 年：腾讯乐享以云迹为产品核心完成 2.0 升级，乐享 2.0 成为 CSIG 核心业务。',
+      ],
+      [
+        '2026: The Lexiang WeChat Mini Program and H5 mobile web experience launched, expanding where the product could be used. The user base and revenue continued to grow.',
+        '2026 年：乐享微信小程序与 H5 上线，扩大产品覆盖场景，用户规模与营收持续增长。',
       ],
     ],
   },
@@ -275,14 +297,38 @@ export default function ResumePage() {
                 <p>
                   <TextReveal>{e.copy[n]}</TextReveal>
                 </p>
+                {e.responsibilities && (
+                  <div className="resume-job-group" data-job-group="responsibilities">
+                    <h5>
+                      <TextReveal>{zh ? '工作职责' : 'Responsibilities'}</TextReveal>
+                    </h5>
+                    <ul>
+                      {e.responsibilities.map((p) => (
+                        <li key={p[0]}>
+                          <TextReveal>{p[n]}</TextReveal>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {e.points.length > 0 && (
-                  <ul>
-                    {e.points.map((p) => (
-                      <li key={p[0]}>
-                        <TextReveal>{p[n]}</TextReveal>
-                      </li>
-                    ))}
-                  </ul>
+                  <div
+                    className={e.responsibilities ? 'resume-job-group' : undefined}
+                    data-job-group={e.responsibilities ? 'outcomes' : undefined}
+                  >
+                    {e.responsibilities && (
+                      <h5>
+                        <TextReveal>{zh ? '工作成绩' : 'Outcomes'}</TextReveal>
+                      </h5>
+                    )}
+                    <ul>
+                      {e.points.map((p) => (
+                        <li key={p[0]}>
+                          <TextReveal>{p[n]}</TextReveal>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
               </article>
             ))}
