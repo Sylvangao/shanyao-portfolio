@@ -404,10 +404,27 @@ try {
             takeaways[1].includes(language === 'zh' ? '结果交接' : 'handoff of results'),
             label,
           );
-          const legible = await evaluate(
-            "Array.from(document.querySelectorAll('.hearing-case img[src*=hearing-health]'), img => img.getAttribute('src')).every(src => /\\/(icon-|art-)/.test(src))",
+          const realScreens = await evaluate(
+            "Array.from(document.querySelectorAll('[data-original-ui]'), node => node.dataset.originalUi)",
           );
-          assert(legible, 'Only cropped illustration assets in the case');
+          assert.deepEqual(
+            realScreens,
+            ['home', 'intro', 'prepare', 'respond', 'speech', 'report', 'simulator'],
+            label,
+          );
+          assert.equal(
+            await evaluate("document.querySelectorAll('.hearing-concept-screen').length"),
+            6,
+            label,
+          );
+          const methods = await evaluate(
+            "Array.from(document.querySelectorAll('#hearing-method .hearing-method-grid li'), node => [node.querySelector('h4').textContent, node.querySelectorAll('dt').length])",
+          );
+          assert.equal(methods.length, 4, label);
+          assert(
+            methods.every(([title, blocks]) => title.trim() && blocks === 2),
+            label,
+          );
           assert(state.body.includes(language === 'zh' ? '4.5:1' : 'minimum contrast'), label);
         }
         if (path === 'resume/') {

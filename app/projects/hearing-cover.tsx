@@ -1,8 +1,5 @@
-import type { LocalCopy } from './hearing-content';
-import { HearingEntry, HearingListening } from './hearing-visuals';
-
 export function HearingCover({ zh, card = false }: { zh: boolean; card?: boolean }) {
-  const copy = (text: LocalCopy) => text[zh ? 0 : 1];
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   return (
     <div className={`hearing-cover${card ? ' hearing-cover-card' : ''}`} aria-hidden="true">
       <span className="hearing-cover-rings" />
@@ -22,10 +19,24 @@ export function HearingCover({ zh, card = false }: { zh: boolean; card?: boolean
         <small>{zh ? '微信小程序 · 适老化设计' : 'Accessible design · WeChat'}</small>
       </div>
       <div className="hearing-cover-phone hearing-cover-phone-back">
-        <HearingListening copy={copy} />
+        <img
+          src={`${base}/projects/hearing-health/product-response.webp`}
+          width="375"
+          height="812"
+          alt=""
+          decoding="async"
+          draggable={false}
+        />
       </div>
       <div className="hearing-cover-phone hearing-cover-phone-front">
-        <HearingEntry copy={copy} compact />
+        <img
+          src={`${base}/projects/hearing-health/cover-home.webp`}
+          width="375"
+          height="812"
+          alt=""
+          decoding="async"
+          draggable={false}
+        />
       </div>
     </div>
   );

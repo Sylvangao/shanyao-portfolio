@@ -5,17 +5,11 @@ import { SiteHeader } from '../site-header';
 import { SiteFooter } from '../site-footer';
 import { ProjectBack, ProjectMeta } from './project-chrome';
 import { HearingCover } from './hearing-cover';
-import {
-  HearingArt,
-  HearingConcept,
-  HearingEntry,
-  HearingReport,
-  HearingSimulation,
-  HearingSpeech,
-} from './hearing-visuals';
+import { HearingConceptScreen, HearingScreen } from './hearing-visuals';
 import {
   screeningSteps,
   hearingFacts,
+  hearingMethods,
   hearingSections,
   homeStudies,
   reportLayers,
@@ -119,8 +113,8 @@ export function HearingCaseStudy() {
         <HearingCover zh={zh} />
         <figcaption>
           {copy([
-            '配图取自原设计稿；首页与测听界面以网页组件重排，随中英文切换。',
-            'Illustrations are extracted from the design files. The home and screening layouts are rebuilt as bilingual web components.',
+            '小程序首页与测听原稿。保留真实界面；案例讲解和图注随语言切换。',
+            'Original Chinese-language home and listening screens. Case-study commentary and captions follow the selected language.',
           ])}
         </figcaption>
       </figure>
@@ -162,7 +156,7 @@ export function HearingCaseStudy() {
             <ol className="hearing-concepts">
               {homeStudies.map(([label, finding], i) => (
                 <li key={label[1]}>
-                  <HearingConcept index={i} />
+                  <HearingConceptScreen index={i} label={label} copy={copy} />
                   <span>0{i + 1}</span>
                   <h4>{copy(label)}</h4>
                   <p>{copy(finding)}</p>
@@ -171,8 +165,8 @@ export function HearingCaseStudy() {
             </ol>
             <p className="hearing-note">
               {copy([
-                '图示为六个方案的版式抽象，保留图标、标题与色块的区别，不是缩小的整页截图。',
-                'The diagrams abstract differences in icon placement, headings and color. They are not miniature screenshots.',
+                '保留六套真实首页，方便对照图标、色彩与入口的差异。图中是当时的中文产品界面，访谈结论在图下。',
+                'The original Chinese-language concepts show differences in icons, color and entry points. Interview takeaways appear below the screens.',
               ])}
             </p>
             <p className="hearing-note">
@@ -198,7 +192,7 @@ export function HearingCaseStudy() {
                 ])}
               </p>
             </div>
-            <HearingEntry copy={copy} />
+            <HearingScreen screen="home" framing="home" copy={copy} />
           </div>
         </Chapter>
         <Chapter
@@ -211,13 +205,11 @@ export function HearingCaseStudy() {
           ]}
         >
           <ol className="hearing-flow">
-            {screeningSteps.map(([label, detail, action, art], i) => (
+            {screeningSteps.map(([label, detail, action], i) => (
               <li key={label[1]}>
                 <p className="hearing-kicker">0{i + 1}</p>
                 <h3>{copy(label)}</h3>
-                <div className="hearing-step-art" aria-hidden="true">
-                  {art ? <HearingArt name={art} /> : <span>01 / 03</span>}
-                </div>
+                <HearingScreen screen={(['intro', 'prepare', 'respond'] as const)[i]} copy={copy} />
                 <p>{copy(detail)}</p>
                 <p className="hearing-step-action">
                   {copy(['界面主操作', 'Primary label'])} · {copy(action)}
@@ -241,7 +233,7 @@ export function HearingCaseStudy() {
                 ])}
               </p>
             </div>
-            <HearingSpeech copy={copy} />
+            <HearingScreen screen="speech" copy={copy} />
           </div>
         </Chapter>
         <Chapter
@@ -269,7 +261,7 @@ export function HearingCaseStudy() {
                 ))}
               </ol>
             </div>
-            <HearingReport copy={copy} />
+            <HearingScreen screen="report" framing="report" copy={copy} />
           </div>
           <div className="hearing-split hearing-split-reverse">
             <div>
@@ -287,7 +279,7 @@ export function HearingCaseStudy() {
                 ])}
               </p>
             </div>
-            <HearingSimulation copy={copy} />
+            <HearingScreen screen="simulator" copy={copy} />
           </div>
         </Chapter>
         <Chapter
@@ -355,20 +347,51 @@ export function HearingCaseStudy() {
               </a>
             </section>
           </div>
-          <div className="hearing-reflection">
-            <p className="hearing-kicker">{copy(['设计复盘', 'Reflection'])}</p>
-            <h3>
-              {copy([
-                '从「看得见」继续验证到「能独立完成」',
-                'Test beyond visibility: can people complete the task independently?',
-              ])}
+          <section
+            className="hearing-reflection"
+            id="hearing-method"
+            aria-labelledby="hearing-method-title"
+          >
+            <p className="hearing-kicker">
+              {copy(['设计复盘 / 适老化方法', 'Reflection / designing for older adults'])}
+            </p>
+            <h3 id="hearing-method-title">
+              {copy(['把适老化做进一条完整的任务链', 'Make accessibility part of the entire task'])}
             </h3>
             <p>
               {copy([
-                '下一轮应分开观察自助和协助场景：是否选对入口、卡在哪一步、何时求助，以及能否复述报告和下一步。访谈能揭示理解障碍，服务人数能说明覆盖范围；要判断设计有没有降低负担，还需要任务观察与前后对照。',
-                'A follow-up should observe independent and assisted use separately: which entry people choose, where they stall, when they ask for help and whether they can explain the result and next action. Interviews uncover comprehension issues; usage counts show reach. Task observation and a comparison are needed to establish reduced burden.',
+                '这次最有价值的经验不是一组适老化样式，而是沿着「找到入口、完成测听、理解结果、继续行动」逐步减少无关判断。以下是我用项目里的取舍整理出的方法，以及如果继续做，会如何验证。',
+                'The most useful outcome was not a visual style for older adults. It was a way to remove unnecessary decisions from the entire journey: finding a test, completing it, understanding the result and taking the next step. These principles come from design trade-offs in this project, with a way to test each one next.',
               ])}
             </p>
+            <ol className="hearing-method-grid">
+              {hearingMethods.map(({ title, rationale, example, evaluation }, index) => (
+                <li key={title[1]}>
+                  <span className="hearing-method-number">0{index + 1}</span>
+                  <h4>{copy(title)}</h4>
+                  <p>{copy(rationale)}</p>
+                  <dl>
+                    <div>
+                      <dt>{copy(['项目里的做法', 'How it informed the design'])}</dt>
+                      <dd>{copy(example)}</dd>
+                    </div>
+                    <div>
+                      <dt>{copy(['下一轮怎么验证', 'How to test it next'])}</dt>
+                      <dd>{copy(evaluation)}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ol>
+            <div className="hearing-method-limit">
+              <h4>{copy(['实际验证到了哪一步？', 'What did we actually validate?'])}</h4>
+              <p>
+                {copy([
+                  '4 位参与者的对照访谈可以指出首页的理解障碍；腾讯的服务人数反映覆盖；社区记录展示了协助场景如何完成交接。三类证据各回答不同问题。目前尚没有自助任务完成率或改版前后对照，不能说已经证实了设计对完成率的提升。',
+                  'The four interviews surfaced comprehension barriers on the home screen. Tencent’s usage figures show service reach. The community record shows a handoff in assisted screening. These are different kinds of evidence; none establishes an improvement in independent completion or a before-and-after design effect.',
+                ])}
+              </p>
+            </div>
             <p className="hearing-note">
               {copy([
                 '案例素材：2022 年 AI 测听设计提案、首页访谈与产品工作稿、志愿者手册。设计检查参考 WCAG 2.1：普通文本对比度至少 4.5:1，相关操作不能只靠颜色传达状态。它是设计参照，不代表产品已做合规认证。',
@@ -376,9 +399,12 @@ export function HearingCaseStudy() {
               ])}{' '}
               <a href={sources[0][0]} target="_blank" rel="noreferrer">
                 {copy(sources[0][1])} ↗
+              </a>{' '}
+              <a href="https://www.w3.org/WAI/older-users/" target="_blank" rel="noreferrer">
+                {copy(['W3C · 长者与网页无障碍', 'W3C · Older users and web accessibility'])} ↗
               </a>
             </p>
-          </div>
+          </section>
         </Chapter>
       </article>
       <SiteFooter lang={lang} />
