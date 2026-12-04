@@ -283,17 +283,25 @@ try {
     );
   }
 
-  async function verifyHearingLanguageSwitch() {
+  async function verifyCaseLanguageSwitch(project = 'hearing-health', section = '#hearing-method') {
     const expectLang = async (language, name) => {
+      const selector =
+        project === 'hearing-health' ? '[data-hearing-outcome]' : '#launch-reflection-title';
       const text =
-        language === 'zh' ? '现场反馈印证了什么？' : 'What did feedback from the community show?';
+        project === 'hearing-health'
+          ? language === 'zh'
+            ? '现场反馈印证了什么？'
+            : 'What did feedback from the community show?'
+          : language === 'zh'
+            ? '让技术讲得懂'
+            : 'Make the technology understandable';
       const locale = language === 'zh' ? 'zh-CN' : 'en';
       for (let i = 0; i < 110; i++) {
         const state = await evaluate(`(() => ({
           query: new URLSearchParams(location.search).get('lang'),
           locale: document.querySelector('main')?.lang,
           root: document.documentElement.lang,
-          text: document.querySelector('[data-hearing-outcome]')?.textContent,
+          text: document.querySelector(${JSON.stringify(selector)})?.textContent,
           selected: [...document.querySelectorAll('[data-site-lang][aria-current=page]')].map(a => a.dataset.siteLang),
           path: location.pathname, hash: location.hash, timeOrigin: performance.timeOrigin
         }))()`);
@@ -349,9 +357,9 @@ try {
       });
       for (const [scope, anchor] of [
         ['.language-switch', ''],
-        ['.header-case-language', '#hearing-method'],
+        ['.header-case-language', section],
       ]) {
-        const url = new URL('projects/hearing-health/?lang=zh' + anchor, root);
+        const url = new URL(`projects/${project}/?lang=zh` + anchor, root);
         await call('Page.navigate', { url: url.href });
         const initial = await expectLang('zh', 'Direct Chinese entry');
         assert.equal(initial.path, url.pathname);
@@ -560,6 +568,17 @@ try {
         if (path === 'projects/robot-launch/') {
           assert.equal(state.media.filter((src) => src.includes('/slides/')).length, 11, label);
           assert(state.chapterLinks.includes('#launch-delivery'), label);
+          assert(state.chapterLinks.includes('#launch-reflection'), label);
+          const principles = await evaluate(
+            "Array.from(document.querySelectorAll('#launch-reflection .yunji-reflection-points h3'), el => el.textContent)",
+          );
+          assert.equal(principles.length, 3, label);
+          assert(
+            principles[1].includes(
+              language === 'zh' ? '把判断留给设计师' : 'not to make the judgment',
+            ),
+            label,
+          );
         }
         if (path === 'work/' && language === (width === 1440 ? 'en' : 'zh')) {
           await checkLaunchCover(language);
@@ -630,7 +649,8 @@ try {
   });
   await checkContinuousPlayback('zh', 5);
   console.log('Launch preview still changes slides in reduced-motion mode.');
-  await verifyHearingLanguageSwitch();
+  await verifyCaseLanguageSwitch();
+  await verifyCaseLanguageSwitch('robot-launch', '#launch-reflection');
 } finally {
   ws?.close();
   chrome.kill();

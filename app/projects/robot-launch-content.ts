@@ -136,3 +136,46 @@ export const launchChapters = [
     ],
   },
 ] as const;
+
+export const launchReflection = {
+  title: [
+    '让技术讲得懂，也让画面讲得完。',
+    'Make the technology understandable and the talk deliverable.',
+  ],
+  intro: [
+    '约一周内从文字稿做到 110 多页成稿，并在现场正式使用。回头看，最有价值的不是页数，而是把技术逻辑、视觉制作与演讲者的节奏当成同一个设计问题。现场试播也改变了成稿：有些内容需要拆开讲，有些画面要合并，动效要等一句话说完再推进。',
+    'In about a week, I turned a script into more than 110 slides used at the launch. The lesson was not about slide count. It was treating technical clarity, visual production and the speaker’s pacing as one design problem. Rehearsal shaped the final deck: some slides needed to be split, others combined, and transitions had to follow the spoken point.',
+  ],
+  points: [
+    {
+      title: [
+        '先排观众要理解的问题，再排素材',
+        'Sequence the audience’s questions before arranging assets',
+      ],
+      body: [
+        '先用餐桌和客厅回答「为什么家庭比工厂难」，再用图解释机器人的能力，最后处理隐私与授权。技术图解一页只回答一个问题；遇到隐私这样的抽象主题，先用画面让人认出主题，再用下一页交代具体规则。',
+        'The dining table and living room establish why homes are harder than factories. The diagrams then explain what the robot does, and the privacy sequence addresses what families need to know. Give each diagram one question to answer. For an abstract topic like privacy, let a visual introduce it and a second slide explain the actual rule.',
+      ],
+    },
+    {
+      title: [
+        '让 AI 扩大候选，把判断留给设计师',
+        'Use AI to broaden the options, not to make the judgment',
+      ],
+      body: [
+        '文字稿给的是内容，不是画面。AI 适合快速试家庭场景、构图和配图方向；机器人外形、技术逻辑、跨页一致性和最终取舍仍由我把关。需要精确表达关系的页面先定图解结构，再用素材服务结构，不把生成图直接当成设计结论。',
+        'The script gave me content, not imagery. AI helped me explore home settings, compositions and illustration approaches quickly. I remained responsible for the robot’s appearance, technical logic, consistency and final choices. Where a slide needed to show a precise relationship, I built the diagram first and chose assets to serve it.',
+      ],
+    },
+    {
+      title: [
+        '把大屏试播当成设计的一部分',
+        'Treat rehearsal on the actual screen as part of design',
+      ],
+      body: [
+        '在电脑上成立的一页，不一定能跟上台上的讲述。试播时我和演讲者按真实语速看大屏，调整拆页、合页和动效时机。最有用的检查不是单看一页好不好看，而是观众能不能在演讲继续前读到该读的信息。',
+        'A slide that works on a laptop may not work at the speaker’s pace. During rehearsal, I reviewed the live screen with the speaker at delivery speed, then changed slide breaks and animation cues. The useful check was whether viewers had time to read the point before the talk moved on.',
+      ],
+    },
+  ],
+} as const;

@@ -9,6 +9,7 @@ import { ProjectBack, ProjectMeta } from './project-chrome';
 import {
   launchChapters,
   launchDecisions,
+  launchReflection,
   launchSlides,
   type LaunchSlide,
 } from './robot-launch-content';
@@ -25,7 +26,8 @@ const navigation = {
   links: [
     { id: 'launch-context', zh: '项目背景', en: 'Context' },
     { id: 'launch-expression', zh: '关键设计判断', en: 'Design decisions' },
-    { id: 'launch-delivery', zh: '制作与现场交付', en: 'Production & delivery' },
+    { id: 'launch-delivery', zh: '制作交付', en: 'Production' },
+    { id: 'launch-reflection', zh: '设计复盘', en: 'Reflection' },
   ],
 };
 
@@ -222,6 +224,30 @@ export function RobotLaunchCaseStudy() {
             )}
           </section>
         ))}
+        <section
+          className="yunji-chapter yunji-reflection launch-reflection"
+          id="launch-reflection"
+          aria-labelledby="launch-reflection-title"
+        >
+          <div className="yunji-chapter-heading">
+            <p className="yunji-eyebrow">{zh ? '04 / 设计复盘' : '04 / Reflection'}</p>
+            <h2 id="launch-reflection-title">{copy(launchReflection.title)}</h2>
+          </div>
+          <div className="yunji-copy">
+            <p>{copy(launchReflection.intro)}</p>
+          </div>
+          <div className="yunji-reflection-points">
+            {launchReflection.points.map(({ title, body }, index) => (
+              <section key={title[1]}>
+                <span className="yunji-reflection-number" aria-hidden="true">
+                  0{index + 1}
+                </span>
+                <h3>{copy(title)}</h3>
+                <p>{copy(body)}</p>
+              </section>
+            ))}
+          </div>
+        </section>
       </article>
       <section
         id="launch-video"
