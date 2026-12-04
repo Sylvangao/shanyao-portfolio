@@ -44,6 +44,20 @@ export const projects: readonly Project[] = [
     tone: 'coral',
   },
   {
+    slug: 'hearing-health',
+    company: 'TENCENT SSV',
+    companyZh: '腾讯 SSV',
+    period: '2022',
+    en: 'Hearing care for older adults',
+    zh: '银发听力健康',
+    labels: [
+      ['Product design', '产品设计'],
+      ['Accessibility', '适老化'],
+      ['Mini Program', '小程序'],
+    ],
+    tone: 'green',
+  },
+  {
     slug: 'digital-service',
     en: 'Digital service',
     zh: '数字化服务',

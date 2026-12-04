@@ -14,6 +14,7 @@ const paths = [
   ['projects/yunji/', 'Key decision', '关键决策'],
   ['projects/product-experience/', 'Key decision', '关键决策'],
   ['projects/robot-launch/', 'Design decisions', '关键设计判断'],
+  ['projects/hearing-health/', 'Research', '研究与首页'],
   ['projects/digital-service/', 'Digital service', '数字化服务'],
   ['projects/enterprise-product/', 'Enterprise product', '企业产品'],
   ['projects/growth-experience/', 'Growth experience', '增长体验'],
@@ -21,6 +22,7 @@ const paths = [
 ];
 const sections = {
   'projects/robot-launch/': '#launch-expression',
+  'projects/hearing-health/': '#hearing-flow',
   'projects/yunji/': '#navigation',
   'projects/product-experience/': '#navigation',
 };
@@ -371,6 +373,30 @@ try {
           }
           assert(state.stickyVisible, `${label} missing sticky language control`);
         }
+        if (path === 'work/') {
+          assert.equal(
+            await evaluate("document.querySelectorAll('.portfolio-grid > a')[2]?.pathname"),
+            prefix + 'projects/hearing-health/',
+            label,
+          );
+        }
+        if (path === 'projects/hearing-health/') {
+          assert.deepEqual(state.chapterLinks, [
+            '#hearing-research',
+            '#hearing-flow',
+            '#hearing-results',
+            '#hearing-impact',
+          ]);
+          assert.equal(
+            await evaluate("document.querySelectorAll('.hearing-concepts li').length"),
+            6,
+          );
+          assert.equal(await evaluate("document.querySelectorAll('.hearing-flow > li').length"), 3);
+          assert.equal(
+            await evaluate("document.querySelectorAll('.hearing-layers > li').length"),
+            3,
+          );
+        }
         if (path === 'resume/') {
           const [responsibilities, outcomes] = state.tencent;
           assert.deepEqual(
@@ -438,7 +464,11 @@ try {
     };
   })()`);
   let reference;
-  for (const selector of ['.portfolio-cover-bleed', '.launch-cover-composition']) {
+  for (const selector of [
+    '.portfolio-cover-bleed',
+    '.launch-cover-composition',
+    '.hearing-cover-card',
+  ]) {
     await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
     for (let attempt = 0; attempt < 45 && !(await zoomState(selector)); attempt++) await sleep(100);
     await evaluate(

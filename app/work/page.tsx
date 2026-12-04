@@ -13,6 +13,7 @@ import { SiteFooter } from '../site-footer';
 import { GlassSection } from '../glass-section';
 import { projects } from '../project-data';
 import { ProjectCard } from '../project-card';
+import { HearingCover } from '../projects/hearing-cover';
 import { LaunchProjectStack } from '../launch-project-stack';
 
 const advantages = [
@@ -116,7 +117,9 @@ export default function WorkPage() {
           {projects.map((project) => project.slug === 'robot-launch' ? (
             <LaunchProjectStack key={project.slug} project={project} lang={lang} basePath={basePath} />
           ) : (
-            <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath} />
+            <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
+              preview={project.slug === 'hearing-health' ? <HearingCover zh={zh} basePath={basePath} card /> : undefined}
+            />
           ))}
         </div>
       </GlassSection>

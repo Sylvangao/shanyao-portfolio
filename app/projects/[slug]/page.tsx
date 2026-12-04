@@ -1,3 +1,4 @@
+import { HearingCaseStudy } from '../hearing-case-study';
 import { RobotLaunchCaseStudy } from '../robot-launch-case-study';
 import type { Metadata } from 'next';
 import { YunjiCaseStudy } from '../yunji-case-study';
@@ -13,6 +14,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   if (slug === 'yunji' || slug === 'product-experience') return <YunjiCaseStudy />;
   if (slug === 'robot-launch') return <RobotLaunchCaseStudy />;
+  if (slug === 'hearing-health') return <HearingCaseStudy />;
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
   return <ProjectDetailClient project={project} />;
