@@ -1,7 +1,6 @@
 export type LocalCopy = readonly [zh: string, en: string];
 export const hearingSections = [
   { id: 'hearing-research', zh: '研究与首页', en: 'Research' },
-  { id: 'hearing-brand', zh: '品牌设计', en: 'Brand design' },
   { id: 'hearing-illustrations', zh: '插画与动效', en: 'Illustration' },
   { id: 'hearing-flow', zh: '生肖辅助', en: 'Zodiac answers' },
   { id: 'hearing-results', zh: '报告与听觉模拟', en: 'Results & simulation' },
@@ -19,10 +18,7 @@ export const hearingFacts: readonly (readonly [LocalCopy, LocalCopy])[] = [
   ],
   [
     ['设计范围', 'Design scope'],
-    [
-      '信息架构、交互、视觉与品牌设计',
-      'Information architecture, interaction, visual & brand design',
-    ],
+    ['信息架构、交互与视觉', 'Information architecture, interaction & visual design'],
   ],
   [
     ['正式发布', 'Launched'],

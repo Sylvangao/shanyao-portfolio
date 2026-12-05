@@ -291,7 +291,10 @@ try {
     );
   }
 
-  async function verifyCaseLanguageSwitch(project = 'hearing-health', section = '#hearing-brand') {
+  async function verifyCaseLanguageSwitch(
+    project = 'hearing-health',
+    section = '#hearing-illustrations',
+  ) {
     const expectLang = async (language, name) => {
       const selector =
         project === 'hearing-health' ? '[data-hearing-outcome]' : '#launch-reflection-title';
@@ -310,7 +313,6 @@ try {
           locale: document.querySelector('main')?.lang,
           root: document.documentElement.lang,
           text: document.querySelector(${JSON.stringify(selector)})?.textContent,
-          brand: document.querySelector('#hearing-brand-title')?.textContent,
           selected: [...document.querySelectorAll('[data-site-lang][aria-current=page]')].map(a => a.dataset.siteLang),
           path: location.pathname, hash: location.hash, timeOrigin: performance.timeOrigin
         }))()`);
@@ -319,9 +321,6 @@ try {
           state.locale === locale &&
           state.root === locale &&
           state.text?.includes(text) &&
-          (project !== 'hearing-health' ||
-            state.brand ===
-              (language === 'zh' ? '把听力与关怀放进同一个标志' : 'A mark for hearing and care')) &&
           state.selected.length === 2 &&
           state.selected.every((value) => value === language)
         )
@@ -597,7 +596,6 @@ try {
         if (path === 'projects/hearing-health/') {
           assert.deepEqual(state.chapterLinks, [
             '#hearing-research',
-            '#hearing-brand',
             '#hearing-illustrations',
             '#hearing-flow',
             '#hearing-results',

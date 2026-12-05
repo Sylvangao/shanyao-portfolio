@@ -2,27 +2,6 @@ import type { LocalCopy } from './hearing-content';
 
 type Copy = (value: LocalCopy) => string;
 const root = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/projects/hearing-health';
-export function HearingBrandMark({ copy }: { copy: Copy }) {
-  return (
-    <figure className="hearing-brand-mark">
-      <img
-        src={`${root}/brand-mark.png`}
-        width={200}
-        height={200}
-        alt={copy([
-          '蓝色圆形图标，浅蓝心形与白色耳形相叠',
-          'Blue circular icon with a light blue heart and white ear',
-        ])}
-        decoding="async"
-        loading="lazy"
-      />
-      <figcaption>
-        {copy(['品牌图标提案 · Figma 原稿', 'Proposed brand icon · Original Figma artwork'])}
-      </figcaption>
-    </figure>
-  );
-}
-
 export const hearingScreens = {
   home: [
     'product-home',

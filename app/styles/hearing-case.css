@@ -106,7 +106,6 @@
   border-radius: clamp(18px, 4vw, 42px);
 }
 .hearing-hero-figure > figcaption,
-.hearing-brand-mark figcaption,
 .hearing-screen figcaption {
   margin-top: 12px;
   font-size: 13px;
@@ -114,7 +113,7 @@
   color: var(--hearing-muted);
 }
 #hearing-index {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .hearing-chapter-body {
@@ -250,21 +249,6 @@
 }
 .hearing-split > div {
   max-width: 65ch;
-}
-.hearing-brand-layout p + p {
-  margin-top: 14px;
-}
-.hearing-brand-mark {
-  margin: 0;
-  justify-self: center;
-  text-align: center;
-}
-.hearing-brand-mark img {
-  display: block;
-  width: clamp(128px, 22vw, 200px);
-  height: auto;
-  margin-inline: auto;
-  border-radius: 50%;
 }
 .hearing-split + .hearing-split,
 .hearing-reading-note,

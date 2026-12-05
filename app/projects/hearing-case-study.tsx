@@ -5,7 +5,7 @@ import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { ProjectBack, ProjectDetailShell, ProjectMeta } from './project-chrome';
 import { HearingCover } from './hearing-cover';
-import { HearingBrandMark, HearingConceptScreen, HearingScreen } from './hearing-visuals';
+import { HearingConceptScreen, HearingScreen } from './hearing-visuals';
 import {
   screeningSteps,
   hearingFacts,
@@ -30,7 +30,7 @@ function Chapter({
 }: {
   index: number;
   title: LocalCopy;
-  intro?: LocalCopy;
+  intro: LocalCopy;
   copy: Copy;
   children: React.ReactNode;
 }) {
@@ -47,11 +47,9 @@ function Chapter({
         </p>
         <h2 id={`${section.id}-title`}>{copy(title)}</h2>
       </header>
-      {intro && (
-        <div className="yunji-copy">
-          <p>{copy(intro)}</p>
-        </div>
-      )}
+      <div className="yunji-copy">
+        <p>{copy(intro)}</p>
+      </div>
       <div className="hearing-chapter-body">{children}</div>
     </section>
   );
@@ -231,29 +229,6 @@ export function HearingCaseStudy() {
         <Chapter
           index={1}
           copy={copy}
-          title={['把听力与关怀放进同一个标志', 'A mark for hearing and care']}
-        >
-          <div className="hearing-split hearing-brand-layout">
-            <div>
-              <p>
-                {copy([
-                  '我用耳朵指向听力，用心形表达关怀，让图标一眼能联想到项目在做什么。提案把两种形态合成一条圆润的外轮廓，用深浅蓝区分层次、用白色突出耳形。',
-                  'I used an ear to signal hearing and a heart to convey care. The proposal brings them together in one rounded silhouette, with two shades of blue for depth and white to make the ear stand out.',
-                ])}
-              </p>
-              <p>
-                {copy([
-                  '我反复调整两者的交接和留白，让图标缩到小程序入口尺寸时，耳形和心形仍然容易辨认。',
-                  'I refined where the shapes meet and how much space sits between them so both remain legible at Mini Program icon size.',
-                ])}
-              </p>
-            </div>
-            <HearingBrandMark copy={copy} />
-          </div>
-        </Chapter>
-        <Chapter
-          index={2}
-          copy={copy}
           title={[
             '先让人愿意开始，再把每一步画清楚。',
             'Make the test approachable, then show each step clearly.',
@@ -287,7 +262,7 @@ export function HearingCaseStudy() {
           </section>
         </Chapter>
         <Chapter
-          index={3}
+          index={2}
           copy={copy}
           title={[
             '生肖是提示，大字让答案一眼可辨。',
@@ -323,7 +298,7 @@ export function HearingCaseStudy() {
           </div>
         </Chapter>
         <Chapter
-          index={4}
+          index={3}
           copy={copy}
           title={[
             '先看懂结果，再决定下一步。',
@@ -367,7 +342,7 @@ export function HearingCaseStudy() {
           </div>
         </Chapter>
         <Chapter
-          index={5}
+          index={4}
           copy={copy}
           title={[
             '筛查也是人与人之间的交接。',
