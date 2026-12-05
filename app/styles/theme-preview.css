@@ -21,7 +21,7 @@ html[data-preview-theme='dark'] .work-hero::after {
 html[data-preview-theme='dark'] .hero-note p {
   color: #b5b6c1;
 }
-html[data-preview-theme='dark'] .shape-header :is(.page-tabs a, a[data-site-lang]) {
+html[data-preview-theme='dark'] .shape-header :is(.page-tabs a, [data-site-lang]) {
   color: #9395a2;
 }
 html[data-preview-theme='dark'] .site-header .language-switch {

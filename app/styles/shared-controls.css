@@ -156,7 +156,7 @@
 .site-header.shape-header :is(.page-tabs a, [data-site-lang]) {
   font-weight: 400;
 }
-.site-header.shape-header :is(.page-tabs a.active, [data-site-lang][aria-current]) {
+.site-header.shape-header .page-tabs a.active {
   font-weight: 650;
 }
 :root {
@@ -523,12 +523,11 @@
   border: 0;
   border-radius: 4px;
   background: none;
-  color: var(--ink);
+  color: var(--muted);
   cursor: pointer;
 }
 .site-header a[data-site-lang] {
   grid-column: 1;
-  color: var(--muted);
 }
 .site-header [data-language-open='false'] a[data-site-lang],
 .site-header [data-language-open='false']::before {
