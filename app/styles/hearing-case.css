@@ -172,6 +172,33 @@
 .hearing-evidence h3 {
   font-size: clamp(17px, 1.8vw, 23px);
 }
+#hearing-interview {
+  scroll-margin-top: 100px;
+}
+.hearing-study-method {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 16px 24px;
+  margin: 18px 0;
+  padding-block: 16px;
+  border-block: 1px solid var(--hearing-border);
+}
+.hearing-study-method dt {
+  color: var(--hearing-accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+.hearing-study-method dd {
+  margin: 4px 0 0;
+  line-height: 1.55;
+}
+.hearing-principles h4 {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 1.6vw, 20px);
+}
+.hearing-case .hearing-study-decision {
+  margin-top: 10px;
+}
 .hearing-concepts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

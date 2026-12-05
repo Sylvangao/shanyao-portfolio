@@ -53,26 +53,56 @@ export const screeningSteps = [
   ],
 ] as const;
 
-export const researchCriteria: readonly (readonly [LocalCopy, LocalCopy])[] = [
+export const homeInterviewMethod: readonly (readonly [LocalCopy, LocalCopy])[] = [
   [
-    ['看清信息', 'See the information'],
+    ['样本', 'Participants'],
+    ['4 位受访者，57–62 岁', '4 participants, ages 57–62'],
+  ],
+  [
+    ['方式', 'Method'],
+    ['2022 年 8 月线上定性访谈', 'Remote qualitative interviews, August 2022'],
+  ],
+  [
+    ['材料与问题', 'Materials and prompts'],
     [
-      '一起检查字号、字重、行距和前景对比，不靠放大字号解决所有问题。',
-      'Check type size, weight, line spacing and contrast together, rather than relying on bigger type alone.',
+      '对照 6 套首页设计，询问理解、偏好与日常手机使用习惯',
+      'Compared 6 home concepts and discussed comprehension, preferences and everyday phone use',
+    ],
+  ],
+];
+
+export const homeInterviewDecisions: readonly (readonly [LocalCopy, LocalCopy, LocalCopy])[] = [
+  [
+    ['图文要让人想到同一个功能', 'Make the image and label point to the same feature'],
+    [
+      '方案 4 的书籍和模拟器图标难以从图形判断用途。方案 6 的直观大图更醒目，图文对应也更容易理解。',
+      'The book and simulator icons in concept 4 were hard to interpret. Concept 6 drew attention with larger, more recognizable images that matched their labels.',
+    ],
+    [
+      '首页用图形帮助扫读，每个测试同时写清名称、用途和动作。',
+      'Use images to help people scan, and state each test’s name, purpose and action in words.',
     ],
   ],
   [
-    ['理解下一步', 'Understand what’s next'],
+    ['专业感来自统一，也要好读', 'Use consistency for a professional look and keep it readable'],
     [
-      '入口按任务目的归组，长说明拆到需要它的那一步，减少记忆与推断。',
-      'Group entry points by task and show instructions when they become relevant, reducing recall and guesswork.',
+      '方案 2 的统一图标被认为更正式，但小图标不易看清。温和色调可以被接受，受访者对颜色没有统一偏好。',
+      'Concept 2’s consistent icons felt more formal, but their small size made them hard to see. Muted colors were acceptable, and participants had no single color preference.',
+    ],
+    [
+      '统一图形语言，给关键图标足够的尺寸，对比度和字重单独检查。',
+      'Keep the visual language consistent, size key icons generously, and check contrast and type weight separately.',
     ],
   ],
   [
-    ['点准并确认', 'Tap and confirm'],
+    ['把下一步写成看得见的动作', 'Make the next action explicit'],
     [
-      '给主操作足够大的热区，用文字与进度提示确认状态，不只靠声音或颜色。',
-      'Give primary actions generous tap areas and show status in words and progress indicators, not just in sound or color.',
+      '方案 6 的「去测试」按钮让人更愿意尝试，但大图也可能抢走标题的注意力。',
+      'Concept 6’s “Go to test” button invited people to try it, although large images could draw attention away from headings.',
+    ],
+    [
+      '测试入口保持明确的动作按钮，并让插画、测试名称和按钮各有清楚的层级。',
+      'Keep an explicit action on each test entry and give the illustration, test name and button a clear hierarchy.',
     ],
   ],
 ];

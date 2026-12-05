@@ -13,7 +13,8 @@ import {
   hearingSections,
   homeStudies,
   reportLayers,
-  researchCriteria,
+  homeInterviewMethod,
+  homeInterviewDecisions,
   type LocalCopy,
 } from './hearing-content';
 
@@ -139,20 +140,32 @@ export function HearingCaseStudy() {
             'Seeing a control isn’t the same as knowing what it does.',
           ]}
           intro={[
-            '前期从辨读、理解和点击三类障碍出发，把适老化规范转成具体检查项。2022 年 8 月，4 名 57–62 岁受访者线上看了 6 套首页，反馈集中在图标能否辨认、图文是否对应、入口是否明确。没有一版得到一致偏好。',
-            'Early research turned three barriers—reading, understanding and tapping—into concrete checks. In August 2022, four participants aged 57–62 compared six home screens remotely. Feedback centered on recognizable icons, how well visuals matched labels and how easy it was to find the test. No single concept was preferred by everyone.',
+            '前期访谈想弄清楚，长者第一次打开小程序时，能否从首页认出功能并找到测试入口。我们让受访者对照六版界面，再结合他们平时怎么用手机，理解偏好背后的原因。',
+            'The interviews asked whether older adults could recognize features and find the test on their first visit. We compared six home concepts with participants and asked about their everyday phone use to understand what shaped their preferences.',
           ]}
         >
-          <ul className="hearing-principles">
-            {researchCriteria.map(([label, text]) => (
-              <li key={label[1]}>
-                <h3>{copy(label)}</h3>
-                <p>{copy(text)}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="hearing-panel">
-            <h3>{copy(['六套首页，留下哪些线索？', 'What did the six home concepts tell us?'])}</h3>
+          <section
+            className="hearing-panel"
+            id="hearing-interview"
+            aria-labelledby="hearing-interview-title"
+          >
+            <h3 id="hearing-interview-title">
+              {copy(['首页方案访谈', 'Home-screen concept interviews'])}
+            </h3>
+            <dl className="hearing-study-method">
+              {homeInterviewMethod.map(([label, detail]) => (
+                <div key={label[1]}>
+                  <dt>{copy(label)}</dt>
+                  <dd>{copy(detail)}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              {copy([
+                '除方案 4 外，其余五版都有人喜欢。没有一版明显胜出，真正能指导设计的是不同方案在图文理解、阅读和测试入口上的表现。',
+                'Five concepts received positive feedback, with concept 4 the exception. No clear favorite emerged. The comparison helped identify what made images and labels understandable, text readable and test entry points clear.',
+              ])}
+            </p>
             <ol className="hearing-concepts">
               {homeStudies.map(([label, finding], i) => (
                 <li key={label[1]}>
@@ -165,17 +178,33 @@ export function HearingCaseStudy() {
             </ol>
             <p className="hearing-note">
               {copy([
-                '保留六套真实首页，方便对照图标、色彩与入口的差异。图中是当时的中文产品界面，访谈结论在图下。',
-                'The original Chinese-language concepts show differences in icons, color and entry points. Interview takeaways appear below the screens.',
+                '上图为当时的中文方案，按报告顺序排列。来源：《纯音测试小程序界面访谈报告》（2022 年 8 月），第 2–3、5–7、10–11 页。',
+                'Original Chinese-language concepts, shown in report order. Source: Pure-tone Mini Program interface interview report (August 2022), pp. 2–3, 5–7 and 10–11.',
               ])}
             </p>
             <p className="hearing-note">
               {copy([
-                '这轮是定性访谈，仅用于发现首页理解问题；不能说明哪版测听完成率高，也不是适老化合规评测。',
-                'These qualitative interviews helped identify comprehension issues on the home screen. They did not compare completion rates or validate accessibility compliance.',
+                '这轮小样本访谈用于发现首页理解问题。访谈以看设计图和讨论为主，未测量实际任务完成率。',
+                'This small qualitative study identified comprehension issues. Participants reviewed and discussed design mockups, and task completion was not measured.',
               ])}
             </p>
-          </div>
+          </section>
+          <section aria-labelledby="hearing-interview-decisions">
+            <h3 id="hearing-interview-decisions">
+              {copy(['访谈发现如何落到首页', 'How the interviews informed the home screen'])}
+            </h3>
+            <ul className="hearing-principles">
+              {homeInterviewDecisions.map(([label, finding, decision]) => (
+                <li key={label[1]}>
+                  <h4>{copy(label)}</h4>
+                  <p>{copy(finding)}</p>
+                  <p className="hearing-study-decision">
+                    <strong>{copy(['设计处理', 'Design response'])}</strong> · {copy(decision)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className="hearing-split">
             <div>
               <p className="hearing-kicker">{copy(['设计判断 01', 'Design decision 01'])}</p>
