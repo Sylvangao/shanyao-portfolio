@@ -1,5 +1,6 @@
 'use client';
 
+import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { SiteFooter } from '../site-footer';
@@ -168,12 +169,12 @@ export function HearingCaseStudy() {
             </p>
             <ol className="hearing-concepts">
               {homeStudies.map(([label, finding], i) => (
-                <li key={label[1]}>
+                <TiltCard as="li" className="case-detail-card" key={label[1]}>
                   <HearingConceptScreen index={i} label={label} copy={copy} />
                   <span>0{i + 1}</span>
                   <h4>{copy(label)}</h4>
                   <p>{copy(finding)}</p>
-                </li>
+                </TiltCard>
               ))}
             </ol>
             <p className="hearing-note">
@@ -195,13 +196,13 @@ export function HearingCaseStudy() {
             </h3>
             <ul className="hearing-principles">
               {homeInterviewDecisions.map(([label, finding, decision]) => (
-                <li key={label[1]}>
+                <TiltCard as="li" className="case-detail-card" key={label[1]}>
                   <h4>{copy(label)}</h4>
                   <p>{copy(finding)}</p>
                   <p className="hearing-study-decision">
                     <strong>{copy(['设计处理', 'Design response'])}</strong> · {copy(decision)}
                   </p>
-                </li>
+                </TiltCard>
               ))}
             </ul>
           </section>
@@ -238,7 +239,7 @@ export function HearingCaseStudy() {
         >
           <ol className="hearing-flow">
             {screeningSteps.map(([label, detail, action], i) => (
-              <li key={label[1]}>
+              <TiltCard as="li" className="case-detail-card" key={label[1]}>
                 <p className="hearing-kicker">0{i + 1}</p>
                 <h3>{copy(label)}</h3>
                 <HearingScreen screen={(['intro', 'prepare', 'respond'] as const)[i]} copy={copy} />
@@ -246,7 +247,7 @@ export function HearingCaseStudy() {
                 <p className="hearing-step-action">
                   {copy(['界面主操作', 'Primary label'])} · {copy(action)}
                 </p>
-              </li>
+              </TiltCard>
             ))}
           </ol>
           <section className="hearing-panel">
@@ -365,8 +366,8 @@ export function HearingCaseStudy() {
             ])}
           </p>
           <div className="hearing-evidence">
-            <section>
-              <span>80,000+</span>
+            <TiltCard as="section" className="case-detail-card">
+              <span className="hearing-evidence-stat">80,000+</span>
               <h3>{copy(['2023 年：小程序服务触达', '2023: reach of the Mini Program'])}</h3>
               <p>
                 {copy([
@@ -384,9 +385,9 @@ export function HearingCaseStudy() {
               <a className="hearing-source" href={sources[1][0]} target="_blank" rel="noreferrer">
                 {copy(sources[1][1])} ↗
               </a>
-            </section>
-            <section>
-              <span>2024.03</span>
+            </TiltCard>
+            <TiltCard as="section" className="case-detail-card">
+              <span className="hearing-evidence-stat">2024.03</span>
               <h3>
                 {copy([
                   '西丽社区：从筛查到后续服务',
@@ -409,7 +410,7 @@ export function HearingCaseStudy() {
               <a className="hearing-source" href={sources[2][0]} target="_blank" rel="noreferrer">
                 {copy(sources[2][1])} ↗
               </a>
-            </section>
+            </TiltCard>
           </div>
           <section
             className="hearing-reflection"
@@ -467,11 +468,11 @@ export function HearingCaseStudy() {
                 <h4 id={id}>{copy(title)}</h4>
                 <ol className="hearing-method-grid">
                   {points.map(([label, explanation], index) => (
-                    <li key={label[1]}>
+                    <TiltCard as="li" className="case-detail-card" key={label[1]}>
                       <span className="hearing-method-number">0{index + 1}</span>
                       <h5>{copy(label)}</h5>
                       <p>{copy(explanation)}</p>
-                    </li>
+                    </TiltCard>
                   ))}
                 </ol>
               </section>

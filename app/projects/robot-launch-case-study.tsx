@@ -1,6 +1,7 @@
 'use client';
 
 import { IconUser, IconTools, IconCalendar, IconPresentation } from '@tabler/icons-react';
+import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { SiteFooter } from '../site-footer';
@@ -266,13 +267,13 @@ export function RobotLaunchCaseStudy() {
           </div>
           <div className="yunji-reflection-points">
             {launchReflection.points.map(({ title, body }, index) => (
-              <section key={title[1]}>
+              <TiltCard as="section" className="case-detail-card" key={title[1]}>
                 <span className="yunji-reflection-number" aria-hidden="true">
                   0{index + 1}
                 </span>
                 <h3>{copy(title)}</h3>
                 <p>{copy(body)}</p>
-              </section>
+              </TiltCard>
             ))}
           </div>
         </section>

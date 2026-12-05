@@ -155,9 +155,9 @@
 .hearing-evidence {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.hearing-principles > li,
-.hearing-flow > li,
-.hearing-evidence > section,
+.hearing-chapter-body .case-detail-card {
+  min-width: 0;
+}
 .hearing-panel,
 .hearing-reflection {
   border: 1px solid var(--hearing-border);
@@ -209,12 +209,10 @@
   min-width: 0;
   padding: 14px;
   border-radius: 16px;
-  background: #ffffffa1;
-  border: 1px solid var(--hearing-border);
 }
-.hearing-concepts > li > span,
+.hearing-concepts > li > span:not([aria-hidden]),
 .hearing-kicker,
-.hearing-evidence > section > span {
+.hearing-evidence-stat {
   font-size: 12px;
   font-weight: 650;
   color: var(--hearing-accent);
@@ -271,7 +269,7 @@
   font-weight: 600;
   color: var(--hearing-accent);
 }
-.hearing-evidence > section > span {
+.hearing-evidence-stat {
   display: block;
   font-size: clamp(23px, 3.1vw, 40px);
   letter-spacing: -0.035em;
@@ -300,31 +298,6 @@
   outline: 2px solid #66578b;
   outline-offset: 4px;
   border-radius: 2px;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hearing-case
-    :is(
-      .hearing-principles > li,
-      .hearing-flow > li,
-      .hearing-concepts > li,
-      .hearing-evidence > section
-    ) {
-    transition:
-      transform 260ms ease,
-      border-color 260ms ease,
-      box-shadow 260ms ease;
-  }
-  .hearing-case
-    :is(
-      .hearing-principles > li,
-      .hearing-flow > li,
-      .hearing-concepts > li,
-      .hearing-evidence > section
-    ):is(:hover, :focus-within) {
-    transform: translateY(-4px);
-    border-color: #9386b05c;
-    box-shadow: 0 16px 40px #18223912;
-  }
 }
 @media (max-width: 600px) {
   .hearing-cover:not(.hearing-cover-card) {
@@ -415,13 +388,6 @@
   padding: 0;
   margin: 24px 0;
 }
-.hearing-method-grid > li {
-  min-width: 0;
-  padding: clamp(16px, 2.6vw, 26px);
-  border: 1px solid var(--hearing-border);
-  border-radius: 16px;
-  background: #ffffffbc;
-}
 .hearing-method-number {
   color: var(--hearing-accent);
   font-size: 12px;
@@ -461,7 +427,7 @@
       transform 260ms ease,
       box-shadow 260ms ease;
   }
-  .hearing-screen-link:hover {
+  .hearing-split .hearing-screen-link:hover {
     transform: translateY(-3px);
     box-shadow: 0 16px 30px #18223916;
   }

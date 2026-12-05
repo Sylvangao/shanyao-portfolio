@@ -428,7 +428,7 @@ html[data-preview-theme='dark'] .project-tag {
 .tilt-card {
   position: relative;
 }
-.tilt-card > :is(h3, p, .text-reveal) {
+.tilt-card > :is(h3, h4, h5, p, .text-reveal) {
   position: relative;
   z-index: 1;
 }
@@ -463,7 +463,7 @@ html[data-preview-theme='dark'] .project-tag {
    translate composes with reveal transforms rather than replacing them. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .notched-project .portfolio-cover,
-  .tilt-card > :is(h3, p, .text-reveal),
+  .tilt-card > :is(h3, h4, h5, p, .text-reveal),
   .dribbble-preview-stack > .stack,
   .dribbble-preview-link {
     translate: calc(var(--project-depth-x, 0) * var(--content-depth))
@@ -472,7 +472,7 @@ html[data-preview-theme='dark'] .project-tag {
   .notched-project .portfolio-cover {
     --content-depth: 64px;
   }
-  .tilt-card > :is(h3, .text-reveal) {
+  .tilt-card > :is(h3, h4, h5, .text-reveal) {
     --content-depth: 32px;
   }
   .tilt-card > p {

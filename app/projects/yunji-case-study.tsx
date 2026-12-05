@@ -480,7 +480,7 @@ export function YunjiCaseStudy() {
                     'Connect tasks, databases and sharing to action',
                   ],
                 ].map(([cn, en, desc, descEn], i) => (
-                  <TiltCard key={en} data-reveal-surface>
+                  <TiltCard key={en} className="case-detail-card" data-reveal-surface>
                     <span className="yunji-pillar-number">0{i + 1}</span>
                     <h3>
                       <TextReveal>{zh ? cn : en}</TextReveal>
