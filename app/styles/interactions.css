@@ -562,38 +562,6 @@ html[data-preview-theme='dark'] .project-tag {
   height: 100%;
 }
 
-.yunji-document-mask {
-  position: absolute;
-}
-
-.yunji-document-mask span {
-  position: absolute;
-  inset-inline: 0;
-  background: #fff;
-  transform-origin: right;
-}
-
-.yunji-document-mask[data-started='true'] span {
-  animation: yunji-reveal-line var(--yunji-cycle-duration) var(--yunji-line-progress) infinite;
-  animation-play-state: paused;
-}
-
-.yunji-document-mask[data-playing='true'] span {
-  animation-play-state: running;
-}
-
-@keyframes yunji-reveal-line {
-  to {
-    transform: scaleX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  .yunji-document-mask {
-    display: none;
-  }
-}
-
 .launch-cover-stack {
   position: absolute;
   inset: 50% auto auto 50%;
