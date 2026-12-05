@@ -455,10 +455,22 @@ try {
     const main = document.querySelector('main');
     if (!main) return null;
     const visibleCopy = (node) => node?.innerText?.replace(/\\s+/g, ' ').trim() || '';
+    const endNav = main.querySelector(':scope > .project-detail-return');
+    const endLinks = [...(endNav?.querySelectorAll(':scope > a') || [])];
     const opposite = main.lang === 'en' ? 'zh' : 'en';
     const toggles = [...main.querySelectorAll('a')].filter(a => !a.closest('[inert]') && (a.dataset.siteLang || a.getAttribute('aria-label') === '切换到中文' || a.getAttribute('aria-label') === 'Switch to English'));
     return {
       path: location.pathname, language: main.lang, documentLanguage: document.documentElement.lang,
+      end: endNav && {
+        count: main.querySelectorAll('.project-detail-return').length,
+        beforeFooter: endNav.nextElementSibling?.matches('footer.site-footer:last-child'),
+        top: main.id,
+        links: endLinks.map(a => ({
+          label: visibleCopy(a).replace(/ ↑$/, ''),
+          path: a.pathname, search: a.search, hash: a.hash,
+          visible: a.getBoundingClientRect().height >= 44 && getComputedStyle(a).visibility === 'visible',
+        })),
+      },
       hash: location.hash, body: visibleCopy(main), title: visibleCopy(main.querySelector('h1')),
       overflow: document.documentElement.scrollWidth - innerWidth,
       structure: [...main.querySelectorAll('section[id], article[id], h1, h2, h3, h4')]
@@ -541,7 +553,41 @@ try {
           }
           assert(state.stickyVisible, `${label} missing sticky language control`);
         }
+        if (path.startsWith('projects/')) {
+          assert.deepEqual(
+            state.end,
+            {
+              count: 1,
+              beforeFooter: true,
+              top: 'top',
+              links: [
+                {
+                  label: language === 'zh' ? '返回全部作品' : 'Back to all projects',
+                  path: prefix + 'work/',
+                  search: `?lang=${language}`,
+                  hash: '#portfolio-title',
+                  visible: true,
+                },
+                {
+                  label: language === 'zh' ? '回到顶部' : 'Back to top',
+                  path: finalPath,
+                  search: `?lang=${language}`,
+                  hash: '#top',
+                  visible: true,
+                },
+              ],
+            },
+            `${label} must use the shared project end navigation before the footer`,
+          );
+        }
         if (path === 'work/') {
+          const casePaths = await evaluate(
+            "Array.from(document.querySelectorAll('.portfolio-grid > a'), a => a.pathname)",
+          );
+          assert(
+            casePaths.every((pathname) => paths.some(([entry]) => prefix + entry === pathname)),
+            `${label} every linked project must be covered by the release checks`,
+          );
           assert.equal(
             await evaluate("document.querySelectorAll('.portfolio-grid > a')[2]?.pathname"),
             prefix + 'projects/hearing-health/',

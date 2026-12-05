@@ -3,8 +3,7 @@
 import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
-import { SiteFooter } from '../site-footer';
-import { ProjectBack, ProjectMeta } from './project-chrome';
+import { ProjectBack, ProjectDetailShell, ProjectMeta } from './project-chrome';
 import { HearingCover } from './hearing-cover';
 import { HearingBrandMark, HearingConceptScreen, HearingScreen } from './hearing-visuals';
 import {
@@ -74,11 +73,7 @@ export function HearingCaseStudy() {
     ],
   ] as const;
   return (
-    <main
-      id="top"
-      className="project-detail-page yunji-case hearing-case"
-      lang={zh ? 'zh-CN' : 'en'}
-    >
+    <ProjectDetailShell lang={lang} className="yunji-case hearing-case">
       <SiteHeader
         active="work"
         lang={lang}
@@ -518,7 +513,6 @@ export function HearingCaseStudy() {
           </section>
         </Chapter>
       </article>
-      <SiteFooter lang={lang} />
-    </main>
+    </ProjectDetailShell>
   );
 }

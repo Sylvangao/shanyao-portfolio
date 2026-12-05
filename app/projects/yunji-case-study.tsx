@@ -5,9 +5,8 @@ import { OverlayScrollArea } from '../components/overlay-scroll-area';
 import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
-import { SiteFooter } from '../site-footer';
 import { TextReveal } from '../text-reveal';
-import { ProjectBack, ProjectMeta } from './project-chrome';
+import { ProjectBack, ProjectDetailShell, ProjectMeta } from './project-chrome';
 import { yunjiChapters } from './yunji-content';
 import { YunjiMobileEvidence } from './yunji-mobile-evidence';
 
@@ -25,27 +24,6 @@ const caseNavigation = {
     { id: 'delivery', zh: '落地与反思', en: 'Delivery' },
   ],
 };
-function Arrow({ back = false }: { back?: boolean }) {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      style={back ? { rotate: '180deg' } : undefined}
-    >
-      <path
-        d="M4 10h12m-5-5 5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 const figureAssets: Record<string, readonly [width: number, height: number, filename?: string]> = {
   S01: [5600, 2912, 's01-v2.png'],
   S03: [3858, 2048, 's03-v2.png'],
@@ -308,7 +286,7 @@ export function YunjiCaseStudy() {
   const copy = (text: readonly string[]) => text[zh ? 0 : 1];
   const back = `${basePath}/work/?lang=${lang}`;
   return (
-    <main id="top" className="project-detail-page yunji-case" lang={zh ? 'zh-CN' : 'en'}>
+    <ProjectDetailShell lang={lang} className="yunji-case">
       <SiteHeader
         active="work"
         lang={lang}
@@ -549,14 +527,6 @@ export function YunjiCaseStudy() {
           </section>
         ))}
       </article>
-      <div className="yunji-return yunji-width">
-        <a href={back} data-reveal-surface>
-          <TextReveal>{zh ? '返回全部作品' : 'Back to all projects'}</TextReveal>
-          <Arrow />
-        </a>
-        <a href="#top">{zh ? '回到顶部' : 'Back to top'} ↑</a>
-      </div>
-      <SiteFooter lang={lang} />
-    </main>
+    </ProjectDetailShell>
   );
 }

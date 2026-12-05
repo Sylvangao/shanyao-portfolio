@@ -2,7 +2,7 @@
 
 import { useLanguage } from '../../use-language';
 import { TextReveal } from '../../text-reveal';
-import { ProjectBack, ProjectMeta } from '../project-chrome';
+import { ProjectBack, ProjectDetailShell, ProjectMeta } from '../project-chrome';
 import type { Project } from '../../project-data';
 import { SiteHeader } from '../../site-header';
 
@@ -10,7 +10,7 @@ export function ProjectDetailClient({ project }: { project: Project }) {
   const lang = useLanguage();
   const zh = lang === 'zh';
   return (
-    <main className="project-detail-page" lang={zh ? 'zh-CN' : 'en'}>
+    <ProjectDetailShell lang={lang}>
       <SiteHeader active="work" lang={lang} languagePath={`/projects/${project.slug}/`} />
       <section className="project-detail-hero">
         <ProjectBack href={`../../work/?lang=${lang}`} className="project-back" zh={zh} />
@@ -31,6 +31,6 @@ export function ProjectDetailClient({ project }: { project: Project }) {
           {zh ? '完整案例正在整理。' : 'The full case study is in preparation.'}
         </TextReveal>
       </p>
-    </main>
+    </ProjectDetailShell>
   );
 }

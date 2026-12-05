@@ -4,9 +4,8 @@ import { IconUser, IconTools, IconCalendar, IconPresentation } from '@tabler/ico
 import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
-import { SiteFooter } from '../site-footer';
 import { TextReveal } from '../text-reveal';
-import { ProjectBack, ProjectMeta } from './project-chrome';
+import { ProjectBack, ProjectDetailShell, ProjectMeta } from './project-chrome';
 import {
   launchChapters,
   launchDecisions,
@@ -61,11 +60,7 @@ export function RobotLaunchCaseStudy() {
   const zh = lang === 'zh';
   const copy = (pair: readonly [string, string]) => pair[zh ? 0 : 1];
   return (
-    <main
-      id="top"
-      className="project-detail-page yunji-case launch-case"
-      lang={zh ? 'zh-CN' : 'en'}
-    >
+    <ProjectDetailShell lang={lang} className="yunji-case launch-case">
       <SiteHeader
         active="work"
         lang={lang}
@@ -304,22 +299,6 @@ export function RobotLaunchCaseStudy() {
             : 'Full launch recording · Explore the slides, animation and live presentation.'}
         </p>
       </section>
-      <div className="yunji-return yunji-width">
-        <a href={`../../work/?lang=${lang}`} data-reveal-surface>
-          <TextReveal>{zh ? '返回全部作品' : 'Back to all projects'}</TextReveal>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path
-              d="M4 10h12m-5-5 5 5-5 5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
-        <a href="#top">{zh ? '回到顶部' : 'Back to top'} ↑</a>
-      </div>
-      <SiteFooter lang={lang} />
-    </main>
+    </ProjectDetailShell>
   );
 }

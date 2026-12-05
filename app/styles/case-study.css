@@ -4,7 +4,6 @@
   display: flow-root;
   position: relative;
   isolation: isolate;
-  padding-bottom: 0;
   color: var(--ink, #171717);
 }
 .yunji-width {
@@ -698,14 +697,18 @@
   border-top: 1px solid #17171717;
   padding-top: 70px;
 }
-.yunji-return {
+.project-detail-return {
   margin-bottom: 130px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
 }
-.yunji-return > a:first-child {
+.project-detail-placeholder + .project-detail-return {
+  margin-top: clamp(40px, 7vw, 90px);
+}
+.project-detail-return > a:first-child {
   display: inline-flex;
   align-items: center;
   gap: 24px;
@@ -716,16 +719,22 @@
   font-size: 16px;
   white-space: nowrap;
 }
-.yunji-return > a:first-child svg {
+.project-detail-return > a:first-child svg {
   transition: translate 0.25s;
 }
-.yunji-return > a:first-child:hover svg {
+.project-detail-return > a:first-child:hover svg {
   translate: 4px 0;
 }
-.yunji-return > a:last-child {
+.project-detail-return > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-inline-start: auto;
   color: #83838a;
   font-size: 13px;
 }
+.project-detail-return a:focus-visible,
 .yunji-case a:focus-visible {
   outline: 2px solid #6552b9;
   outline-offset: 6px;
@@ -844,10 +853,10 @@
   .yunji-reflection {
     padding-top: 36px;
   }
-  .yunji-return {
+  .project-detail-return {
     margin-bottom: 80px;
   }
-  .yunji-return > a:first-child {
+  .project-detail-return > a:first-child {
     padding: 18px 24px;
     gap: 16px;
     font-size: 14px;
@@ -857,7 +866,7 @@
   .yunji-case [data-reveal-surface]:not([data-revealed='true']) {
     opacity: 1;
   }
-  .yunji-return svg {
+  .project-detail-return svg {
     transition: none;
   }
 }
