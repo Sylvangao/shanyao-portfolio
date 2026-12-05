@@ -120,7 +120,7 @@ export default function WorkPage() {
           ) : (
             <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
               preview={project.slug === 'yunji' && project.cover ? (
-                <YunjiHomeCover lang={lang} basePath={basePath} cover={project.cover} />
+                <YunjiHomeCover basePath={basePath} cover={project.cover} />
               ) : project.slug === 'hearing-health' ? <HearingCover zh={zh} card /> : undefined}
             />
           ))}
