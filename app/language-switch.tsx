@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
+import { TextReveal } from './text-reveal';
 import { changePageLanguage, useLanguageHref, type Language } from './use-language';
 
 const labels = { en: 'EN', zh: '中文' } as const;
@@ -63,7 +64,9 @@ export function LanguageSwitch({
           setOpen(mouse || !expanded);
         }}
       >
-        {labels[lang]}
+        <TextReveal active={!inactive} delay={100}>
+          {labels[lang]}
+        </TextReveal>
       </button>
       <a
         id={id}
