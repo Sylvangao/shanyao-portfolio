@@ -618,12 +618,25 @@ try {
             takeaways[1].includes(language === 'zh' ? '后续服务接起来' : 'handoff of results'),
             label,
           );
+          assert.deepEqual(
+            await evaluate(`(() => ({
+              homeArtwork: document.querySelector('.hearing-home-illustration img')?.getAttribute('src'),
+              references: document.querySelectorAll('#hearing-home-references li').length,
+              illustrations: document.querySelectorAll('.hearing-illustration-grid img').length,
+            }))()`),
+            {
+              homeArtwork: prefix + 'projects/hearing-health/home-research-art.webp',
+              references: 13,
+              illustrations: 18,
+            },
+            label,
+          );
           const realScreens = await evaluate(
             "Array.from(document.querySelectorAll('[data-original-ui]'), node => node.dataset.originalUi)",
           );
           assert.deepEqual(
             realScreens,
-            ['home', 'intro', 'prepare', 'respond', 'speech', 'report', 'simulator'],
+            ['intro', 'prepare', 'respond', 'speech', 'report', 'simulator'],
             label,
           );
           assert.equal(
