@@ -172,8 +172,30 @@
 .hearing-evidence h3 {
   font-size: clamp(17px, 1.8vw, 23px);
 }
-#hearing-interview {
+.hearing-interview {
   scroll-margin-top: 100px;
+}
+.hearing-interview-summary {
+  max-width: 76ch;
+}
+.hearing-concept-review {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.hearing-concept-review > h4 {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+}
+.hearing-concept-notes {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hearing-border);
+}
+.hearing-case .hearing-concept-notes .hearing-note {
+  margin-top: 0;
+}
+.hearing-case .hearing-concept-notes .hearing-note + .hearing-note {
+  margin-top: 6px;
 }
 .hearing-study-method {
   display: grid;
@@ -201,9 +223,8 @@
 }
 .hearing-concepts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 24px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
 }
 .hearing-concepts > li {
   min-width: 0;
@@ -322,9 +343,6 @@
   .hearing-split-reverse > :first-child {
     grid-area: auto;
   }
-  .hearing-concepts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   #hearing-index a {
     white-space: normal;
     text-align: center;
@@ -369,9 +387,6 @@
 }
 .hearing-flow .hearing-screen {
   margin-bottom: 12px;
-}
-.hearing-concepts {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 .hearing-concept-screen {
   margin-bottom: 12px;

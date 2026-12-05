@@ -146,7 +146,7 @@ export function HearingCaseStudy() {
           ]}
         >
           <section
-            className="hearing-panel"
+            className="hearing-interview"
             id="hearing-interview"
             aria-labelledby="hearing-interview-title"
           >
@@ -161,34 +161,41 @@ export function HearingCaseStudy() {
                 </div>
               ))}
             </dl>
-            <p>
+            <p className="hearing-interview-summary">
               {copy([
                 '除方案 4 外，其余五版都有人喜欢。没有一版明显胜出，真正能指导设计的是不同方案在图文理解、阅读和测试入口上的表现。',
                 'Five concepts received positive feedback, with concept 4 the exception. No clear favorite emerged. The comparison helped identify what made images and labels understandable, text readable and test entry points clear.',
               ])}
             </p>
-            <ol className="hearing-concepts">
-              {homeStudies.map(([label, finding], i) => (
-                <TiltCard as="li" className="case-detail-card" key={label[1]}>
-                  <HearingConceptScreen index={i} label={label} copy={copy} />
-                  <span>0{i + 1}</span>
-                  <h4>{copy(label)}</h4>
-                  <p>{copy(finding)}</p>
-                </TiltCard>
-              ))}
-            </ol>
-            <p className="hearing-note">
-              {copy([
-                '上图为当时的中文方案，按报告顺序排列。来源：《纯音测试小程序界面访谈报告》（2022 年 8 月），第 2–3、5–7、10–11 页。',
-                'Original Chinese-language concepts, shown in report order. Source: Pure-tone Mini Program interface interview report (August 2022), pp. 2–3, 5–7 and 10–11.',
-              ])}
-            </p>
-            <p className="hearing-note">
-              {copy([
-                '这轮小样本访谈用于发现首页理解问题。访谈以看设计图和讨论为主，未测量实际任务完成率。',
-                'This small qualitative study identified comprehension issues. Participants reviewed and discussed design mockups, and task completion was not measured.',
-              ])}
-            </p>
+            <section className="hearing-concept-review" aria-labelledby="hearing-concepts-title">
+              <h4 id="hearing-concepts-title">
+                {copy(['六套首页对照', 'Six home-screen concepts'])}
+              </h4>
+              <ol className="hearing-concepts">
+                {homeStudies.map(([label, finding], i) => (
+                  <TiltCard as="li" className="case-detail-card" key={label[1]}>
+                    <HearingConceptScreen index={i} label={label} copy={copy} />
+                    <span>0{i + 1}</span>
+                    <h4>{copy(label)}</h4>
+                    <p>{copy(finding)}</p>
+                  </TiltCard>
+                ))}
+              </ol>
+              <footer className="hearing-concept-notes">
+                <p className="hearing-note">
+                  {copy([
+                    '上图为当时的中文方案，按报告顺序排列。来源：《纯音测试小程序界面访谈报告》（2022 年 8 月），第 2–3、5–7、10–11 页。',
+                    'Original Chinese-language concepts, shown in report order. Source: Pure-tone Mini Program interface interview report (August 2022), pp. 2–3, 5–7 and 10–11.',
+                  ])}
+                </p>
+                <p className="hearing-note">
+                  {copy([
+                    '这轮小样本访谈用于发现首页理解问题。访谈以看设计图和讨论为主，未测量实际任务完成率。',
+                    'This small qualitative study identified comprehension issues. Participants reviewed and discussed design mockups, and task completion was not measured.',
+                  ])}
+                </p>
+              </footer>
+            </section>
           </section>
           <section aria-labelledby="hearing-interview-decisions">
             <h3 id="hearing-interview-decisions">
