@@ -173,7 +173,7 @@ export function HearingCaseStudy() {
               </h4>
               <ol className="hearing-concepts">
                 {homeStudies.map(([label, finding], i) => (
-                  <TiltCard as="li" className="case-detail-card" key={label[1]}>
+                  <TiltCard as="li" key={label[1]}>
                     <HearingConceptScreen index={i} label={label} copy={copy} />
                     <span>0{i + 1}</span>
                     <h4>{copy(label)}</h4>
@@ -215,7 +215,6 @@ export function HearingCaseStudy() {
           </section>
           <div className="hearing-split">
             <div>
-              <p className="hearing-kicker">{copy(['设计判断 01', 'Design decision 01'])}</p>
               <h3>
                 {copy([
                   '用图形吸引注意，用文字说明区别',
@@ -246,7 +245,7 @@ export function HearingCaseStudy() {
         >
           <ol className="hearing-flow">
             {screeningSteps.map(([label, detail, action], i) => (
-              <TiltCard as="li" className="case-detail-card" key={label[1]}>
+              <TiltCard as="li" key={label[1]}>
                 <p className="hearing-kicker">0{i + 1}</p>
                 <h3>{copy(label)}</h3>
                 <HearingScreen screen={(['intro', 'prepare', 'respond'] as const)[i]} copy={copy} />
@@ -257,7 +256,7 @@ export function HearingCaseStudy() {
               </TiltCard>
             ))}
           </ol>
-          <section className="hearing-panel">
+          <section className="hearing-reading-note">
             <h3>{copy(['画面只指向一个动作', 'Make the intended action unmistakable'])}</h3>
             <p>
               {copy([
@@ -281,9 +280,6 @@ export function HearingCaseStudy() {
         >
           <div className="hearing-split hearing-split-reverse">
             <div>
-              <p className="hearing-kicker">
-                {copy(['生肖选项的设计取舍', 'Design trade-offs for the zodiac choices'])}
-              </p>
               <h3>
                 {copy([
                   '从完整动物插画，改成大字加剪影',
@@ -320,7 +316,6 @@ export function HearingCaseStudy() {
         >
           <div className="hearing-split">
             <div>
-              <p className="hearing-kicker">{copy(['设计判断 03', 'Design decision 03'])}</p>
               <h3>{copy(['同一份报告，分三层阅读', 'One report, three ways to read it'])}</h3>
               <ol className="hearing-layers">
                 {reportLayers.map(([label, text]) => (
@@ -335,9 +330,6 @@ export function HearingCaseStudy() {
           </div>
           <div className="hearing-split hearing-split-reverse">
             <div>
-              <p className="hearing-kicker">
-                {copy(['给家属的听觉模拟', 'Hearing simulation for families'])}
-              </p>
               <h3>
                 {copy([
                   '让家属听见同一个场景里的差异',
@@ -433,43 +425,45 @@ export function HearingCaseStudy() {
                 'From individual screening to shared understanding at home',
               ])}
             </h3>
-            <div className="hearing-method-limit" data-hearing-outcome>
-              <h4>
-                {copy(['现场反馈印证了什么？', 'What did feedback from the community show?'])}
-              </h4>
-              <p>
-                {copy([
-                  '当初我的判断是：长者不该一边专注听声音，一边费力理解界面；测完还应该能知道结果意味着什么。西丽的一对一筛查把这条链跑通了：长者在协助下完成测听，现场人员用结果解释和指引后续，不少参与者反馈对自己的听力状况更清楚了。',
-                  'My initial assumption was that older adults should be able to focus on listening rather than deciphering the interface, and finish with an understanding of what the result means. The Xili sessions put that journey into practice: participants completed the screening with help, staff discussed results and guided follow-up, and many participants reported a clearer understanding of their hearing.',
-                ])}
-              </p>
-              <p>
-                {copy([
-                  '反馈让我更确定报告需要先给通俗结论和下一步。公开记录描述的是有工作人员协助的筛查，独立使用和家庭沟通的变化没有在这次活动中测量。',
-                  'That feedback supported leading with a plain-language conclusion and a next step. The public record describes assisted screening. Independent use and changes in communication at home were outside what the event measured.',
-                ])}
-              </p>
+            <div className="hearing-reflection-notes">
+              <div className="hearing-method-limit" data-hearing-outcome>
+                <h4>
+                  {copy(['现场反馈印证了什么？', 'What did feedback from the community show?'])}
+                </h4>
+                <p>
+                  {copy([
+                    '当初我的判断是：长者不该一边专注听声音，一边费力理解界面；测完还应该能知道结果意味着什么。西丽的一对一筛查把这条链跑通了：长者在协助下完成测听，现场人员用结果解释和指引后续，不少参与者反馈对自己的听力状况更清楚了。',
+                    'My initial assumption was that older adults should be able to focus on listening rather than deciphering the interface, and finish with an understanding of what the result means. The Xili sessions put that journey into practice: participants completed the screening with help, staff discussed results and guided follow-up, and many participants reported a clearer understanding of their hearing.',
+                  ])}
+                </p>
+                <p>
+                  {copy([
+                    '反馈让我更确定报告需要先给通俗结论和下一步。公开记录描述的是有工作人员协助的筛查，独立使用和家庭沟通的变化没有在这次活动中测量。',
+                    'That feedback supported leading with a plain-language conclusion and a next step. The public record describes assisted screening. Independent use and changes in communication at home were outside what the event measured.',
+                  ])}
+                </p>
+              </div>
+              <section className="hearing-method-limit" aria-labelledby="hearing-family-reflection">
+                <h4 id="hearing-family-reflection">
+                  {copy([
+                    '一起听，才有具体的体验可以讨论',
+                    'Shared listening gives families a starting point',
+                  ])}
+                </h4>
+                <p>
+                  {copy([
+                    '和长者接触时，我感受到有些人听不清，也未必愿意把自己归为「老人」，更不愿把一次测试当成对年龄的定义。家属则很难从「听力下降」四个字体会长者在日常交流中有多费力。这让我更重视用亲和的画面开启筛查，用明确的图文和可核对的选项把判断交还给长者。',
+                    'In conversations with older adults, I met people who struggled to hear but did not identify as old or want a test to define them by their age. Relatives, meanwhile, could struggle to imagine the effort everyday conversations took. That made it more important to invite people in with approachable visuals and leave decisions in their hands through clear prompts and answers they could review.',
+                  ])}
+                </p>
+                <p>
+                  {copy([
+                    '听觉模拟给了两边一个可以一起听、一起讨论的例子。对我来说，这是项目从个人筛查走向家庭理解的一步：长者可以说出具体哪里听得费力，家属也有了理解和回应的起点。',
+                    'The simulator gives both sides an example they can listen to and discuss together. For me, that extended the project from individual screening to shared understanding: older adults can describe when listening is difficult, and relatives have a starting point for understanding and responding.',
+                  ])}
+                </p>
+              </section>
             </div>
-            <section className="hearing-method-limit" aria-labelledby="hearing-family-reflection">
-              <h4 id="hearing-family-reflection">
-                {copy([
-                  '一起听，才有具体的体验可以讨论',
-                  'Shared listening gives families a starting point',
-                ])}
-              </h4>
-              <p>
-                {copy([
-                  '和长者接触时，我感受到有些人听不清，也未必愿意把自己归为「老人」，更不愿把一次测试当成对年龄的定义。家属则很难从「听力下降」四个字体会长者在日常交流中有多费力。这让我更重视用亲和的画面开启筛查，用明确的图文和可核对的选项把判断交还给长者。',
-                  'In conversations with older adults, I met people who struggled to hear but did not identify as old or want a test to define them by their age. Relatives, meanwhile, could struggle to imagine the effort everyday conversations took. That made it more important to invite people in with approachable visuals and leave decisions in their hands through clear prompts and answers they could review.',
-                ])}
-              </p>
-              <p>
-                {copy([
-                  '听觉模拟给了两边一个可以一起听、一起讨论的例子。对我来说，这是项目从个人筛查走向家庭理解的一步：长者可以说出具体哪里听得费力，家属也有了理解和回应的起点。',
-                  'The simulator gives both sides an example they can listen to and discuss together. For me, that extended the project from individual screening to shared understanding: older adults can describe when listening is difficult, and relatives have a starting point for understanding and responding.',
-                ])}
-              </p>
-            </section>
             {hearingPrincipleGroups.map(({ id, title, points }) => (
               <section className="hearing-principle-group" key={id} aria-labelledby={id}>
                 <h4 id={id}>{copy(title)}</h4>

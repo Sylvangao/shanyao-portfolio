@@ -158,15 +158,6 @@
 .hearing-chapter-body .case-detail-card {
   min-width: 0;
 }
-.hearing-panel,
-.hearing-reflection {
-  border: 1px solid var(--hearing-border);
-  border-radius: 24px;
-  background: linear-gradient(135deg, #fafafc, #f2f3f8);
-  box-shadow: 0 12px 32px #18223906;
-  padding: clamp(18px, 3vw, 32px);
-  min-width: 0;
-}
 .hearing-principles h3,
 .hearing-flow h3,
 .hearing-evidence h3 {
@@ -228,8 +219,7 @@
 }
 .hearing-concepts > li {
   min-width: 0;
-  padding: 14px;
-  border-radius: 16px;
+  border-radius: 15px;
 }
 .hearing-concepts > li > span:not([aria-hidden]),
 .hearing-kicker,
@@ -253,13 +243,21 @@
 }
 .hearing-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 72px);
-  background: linear-gradient(135deg, #f8f8fb, #eeeff6);
-  padding: clamp(24px, 4vw, 48px);
-  border-radius: clamp(20px, 3vw, 32px);
-  border: 1px solid var(--hearing-border);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  align-items: start;
+  gap: clamp(28px, 7vw, 110px);
+}
+.hearing-split > div {
+  max-width: 65ch;
+}
+.hearing-split + .hearing-split,
+.hearing-reading-note,
+.hearing-reflection {
+  padding-top: clamp(20px, 3vw, 36px);
+  border-top: 1px solid var(--hearing-border);
+}
+.hearing-reading-note > p {
+  max-width: 76ch;
 }
 .hearing-split-reverse > :last-child {
   grid-row: 1;
@@ -269,7 +267,6 @@
   grid-column: 2;
   grid-row: 1;
 }
-.hearing-split .hearing-kicker,
 .hearing-flow .hearing-kicker,
 .hearing-reflection .hearing-kicker {
   margin-bottom: 8px;
@@ -335,17 +332,21 @@
   }
   .hearing-principles,
   .hearing-flow,
-  .hearing-evidence,
+  .hearing-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #hearing-index a {
+    white-space: normal;
+    text-align: center;
+  }
+}
+@media (max-width: 760px) {
   .hearing-split {
     grid-template-columns: minmax(0, 1fr);
   }
   .hearing-split-reverse > :last-child,
   .hearing-split-reverse > :first-child {
     grid-area: auto;
-  }
-  #hearing-index a {
-    white-space: normal;
-    text-align: center;
   }
 }
 
@@ -354,6 +355,9 @@
   width: 100%;
   max-width: 292px;
   min-width: 0;
+}
+.hearing-split .hearing-screen {
+  max-width: 272px;
 }
 .hearing-screen-link {
   display: block;
@@ -385,7 +389,12 @@
   font-weight: 650;
   margin-bottom: 4px;
 }
+.hearing-flow > li {
+  width: min(100%, 292px);
+  margin-inline: auto;
+}
 .hearing-flow .hearing-screen {
+  max-width: none;
   margin-bottom: 12px;
 }
 .hearing-concept-screen {
@@ -395,13 +404,19 @@
 .hearing-reflection {
   scroll-margin-top: 155px;
 }
-.hearing-method-grid {
+.hearing-reflection-notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 56px);
+  margin-top: 20px;
+}
+.hearing-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   list-style: none;
   padding: 0;
-  margin: 24px 0;
+  margin: 14px 0 0;
 }
 .hearing-method-number {
   color: var(--hearing-accent);
@@ -415,25 +430,8 @@
   line-height: 1.4;
   margin: 7px 0 10px;
 }
-.hearing-method-grid dl {
-  margin: 16px 0 0;
-}
-.hearing-method-grid dl > div + div {
-  margin-top: 12px;
-}
-.hearing-method-grid dt {
-  font-size: 12px;
-  color: var(--hearing-accent);
-  font-weight: 650;
-}
-.hearing-method-grid dd {
-  margin: 3px 0 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--hearing-muted);
-}
 .hearing-method-limit {
-  padding: 16px 0 0;
+  padding-top: 12px;
   border-top: 1px solid var(--hearing-border);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -456,11 +454,12 @@
   .hearing-concepts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hearing-method-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hearing-screen {
+  .hearing-screen,
+  .hearing-split .hearing-screen {
     max-width: 245px;
+  }
+  .hearing-flow > li {
+    width: min(100%, 245px);
   }
 }
 
@@ -472,23 +471,17 @@
   line-height: 1.4;
   margin: 0;
 }
-.hearing-principle-group .hearing-method-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 14px 0 0;
-}
 .hearing-principle-group h5 {
   margin: 7px 0 9px;
   font-size: 17px;
   line-height: 1.45;
 }
-.hearing-method-limit {
-  margin-top: 14px;
-}
 .hearing-method-limit > p + p {
   margin-top: 12px;
 }
 @media (max-width: 760px) {
-  .hearing-principle-group .hearing-method-grid {
+  .hearing-method-grid,
+  .hearing-reflection-notes {
     grid-template-columns: minmax(0, 1fr);
   }
 }
