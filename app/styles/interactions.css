@@ -541,13 +541,28 @@ html[data-preview-theme='dark'] .project-tag {
   inset: 0;
   z-index: 1;
 }
-:is(.launch-cover-logo, .yunji-home-logo) {
+:is(.launch-cover-logo, .yunji-home-brand) {
   position: absolute;
   left: 15.3%;
   top: 16.1%;
   height: 4.5%;
   width: auto;
   pointer-events: none;
+}
+
+.yunji-home-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.8vw, 12px);
+}
+
+.yunji-home-brand img {
+  width: auto;
+  height: 100%;
+}
+
+.yunji-home-brand .yunji-home-lexiang-logo {
+  height: 86%;
 }
 
 .yunji-home-cover {

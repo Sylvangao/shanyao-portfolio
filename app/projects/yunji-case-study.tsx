@@ -52,6 +52,7 @@ const figureAssets: Record<string, readonly [width: number, height: number, file
   S05: [5600, 3202, 'workspace-layers.png'],
   S06: [5600, 2044, 'workspace-focused.png'],
   S07: [4038, 2262, 'editor-toolbar.png'],
+  'team-knowledge-hub': [4210, 2294, 'team-knowledge-hub.png'],
 };
 
 function InternalUseSummary({ zh }: { zh: boolean }) {

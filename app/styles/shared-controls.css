@@ -517,6 +517,7 @@
 .site-header [data-site-lang] {
   grid-area: 1 / 3;
   display: inline-grid;
+  font-size: 10px;
   place-items: center;
   min-height: 44px;
   min-width: 44px;

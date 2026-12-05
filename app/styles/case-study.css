@@ -1189,7 +1189,18 @@
 .launch-selected h2 {
   font-size: clamp(20px, 2.4vw, 30px);
   font-weight: 500;
-  margin: 0 0 20px;
+  margin: 0 0 8px;
+}
+.launch-overview-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #595961;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#launch-deck-overview {
+  scroll-margin-top: 100px;
 }
 .launch-expression-themes {
   grid-column: 1 / -1;

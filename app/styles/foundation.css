@@ -83,7 +83,7 @@ a {
 .page-tabs.active-resume .tab-glider {
   transform: translateX(100%);
 }
-.site-header :is(.page-tabs a, [data-site-lang]) {
+.site-header .page-tabs a {
   font-size: 13px;
 }
 .page-tabs a {
@@ -799,7 +799,7 @@ a {
     min-width: 49px;
     padding-inline: 7px;
   }
-  .site-header :is(.page-tabs a, [data-site-lang]) {
+  .site-header .page-tabs a {
     font-size: 12px;
   }
   .language-switch {
@@ -907,7 +907,7 @@ a {
     min-width: 42px;
     padding: 7px 4px;
   }
-  .site-header :is(.page-tabs a, [data-site-lang]) {
+  .site-header .page-tabs a {
     font-size: 11px;
   }
   .language-switch {

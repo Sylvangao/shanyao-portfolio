@@ -137,6 +137,15 @@ export const launchChapters = [
   },
 ] as const;
 
+export const launchOverview = {
+  label: ['发布会成稿总览', 'Launch deck overview'],
+  caption: [
+    '从家庭场景开场，经过 WALL-B 的能力与技术图解，再到训练数据、隐私与授权和收尾。前面按关键决策拆解的选页，都能在这张总览里看到它们在整场演讲中的位置。',
+    'The deck opens with scenes from home, moves through WALL-B’s capabilities and technical diagrams, then covers training data, privacy and consent before the close. The overview places the slides discussed earlier in the sequence of the full talk.',
+  ],
+  open: ['查看总览原图（新标签页）', 'Open the deck overview full size (new tab)'],
+} as const;
+
 export const launchReflection = {
   title: [
     '让技术讲得懂，也让画面讲得完。',

@@ -67,6 +67,11 @@ export const yunjiChapters = [
         'This gave content clear ownership, but it also left four levels. In simpler organizations, people still had to learn the difference between a team and a knowledge base before reaching a document. I also explored separating team switching from content browsing. The early concept relied on recognizable icons, adding setup work for teams, so we did not adopt it.',
       ],
     ],
+    image: 'team-knowledge-hub',
+    caption: [
+      '团队知识库界面原稿。左侧集中列出团队下的知识库及最近文档，右侧保留当前文档和任务面板，便于查看团队内容时保留工作上下文。',
+      'Original Chinese interface. The left panel groups the team’s knowledge bases and recent documents, while the current document and task panel stay visible on the right.',
+    ],
   },
   {
     id: 'workspace',

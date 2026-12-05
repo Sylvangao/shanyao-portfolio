@@ -9,6 +9,7 @@ import { ProjectBack, ProjectMeta } from './project-chrome';
 import {
   launchChapters,
   launchDecisions,
+  launchOverview,
   launchReflection,
   launchSlides,
   type LaunchSlide,
@@ -148,6 +149,9 @@ export function RobotLaunchCaseStudy() {
         <h2 id="launch-selected-title">
           {zh ? '从开场主视觉到技术图解' : 'From opening visual to technical diagram'}
         </h2>
+        <a className="launch-overview-link" href="#launch-deck-overview">
+          {zh ? '跳到发布会成稿总览 ↓' : 'Jump to the launch deck overview ↓'}
+        </a>
         <div className="launch-slide-grid" data-columns="2">
           <LaunchSlideFigure number={1} zh={zh} />
           <LaunchSlideFigure number={54} zh={zh} />
@@ -184,6 +188,30 @@ export function RobotLaunchCaseStudy() {
                 </p>
               ))}
             </div>
+            {chapter.id === 'launch-delivery' && (
+              <figure className="yunji-figure" id="launch-deck-overview" data-reveal-surface>
+                <a
+                  href={`${basePath}/projects/robot-launch/deck-overview.png`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={copy(launchOverview.open)}
+                >
+                  <img
+                    src={`${basePath}/projects/robot-launch/deck-overview.png`}
+                    width="2317"
+                    height="1452"
+                    loading="lazy"
+                    decoding="async"
+                    alt={copy(launchOverview.label)}
+                  />
+                </a>
+                <figcaption>
+                  <TextReveal granularity="line">
+                    {`${copy(launchOverview.label)} · ${copy(launchOverview.caption)}`}
+                  </TextReveal>
+                </figcaption>
+              </figure>
+            )}
             {chapter.id === 'launch-expression' && (
               <div className="launch-expression-themes">
                 {launchDecisions.map((decision, i) => (
