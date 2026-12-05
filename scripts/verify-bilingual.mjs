@@ -318,7 +318,7 @@ try {
       }
       assert.fail(name + ': stale page, content or selected language');
     };
-    const clickVisible = async (selector) => {
+    const clickVisible = async (selector, hover = false) => {
       let point;
       for (let i = 0; i < 70 && !point; i++) {
         point = await evaluate(`(() => {
@@ -332,6 +332,10 @@ try {
       }
       assert(point, 'Control is clickable: ' + selector);
       const [x, y] = point;
+      if (hover) {
+        await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+        return;
+      }
       await call('Input.dispatchMouseEvent', {
         type: 'mousePressed',
         button: 'left',
@@ -362,11 +366,22 @@ try {
         await call('Page.navigate', { url: url.href });
         const initial = await expectLang('zh', 'Direct Chinese entry');
         assert.equal(initial.path, url.pathname);
-        await clickVisible(scope + ' [data-site-lang=zh]');
-        const noOp = await expectLang('zh', 'Click selected Chinese language');
+        const trigger = scope + ' button[data-site-lang]';
+        const openLanguage = async () => {
+          await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 2 });
+          await clickVisible(trigger, width === 1440);
+        };
+        assert(
+          await evaluate(
+            `document.querySelector('${trigger}').getAttribute('aria-expanded') === 'false'`,
+          ),
+        );
+        await openLanguage();
+        const noOp = await expectLang('zh', 'Reveal keeps the current language');
         assert.equal(noOp.timeOrigin, initial.timeOrigin);
         for (const lang of ['en', 'zh']) {
-          await clickVisible(scope + ' [data-site-lang=' + lang + ']');
+          if (lang === 'zh') await openLanguage();
+          await clickVisible(scope + ' a[data-site-lang=' + lang + ']');
           const current = await expectLang(lang, 'Round-trip language switch ' + width);
           assert.equal(
             current.timeOrigin,

@@ -21,18 +21,18 @@ html[data-preview-theme='dark'] .work-hero::after {
 html[data-preview-theme='dark'] .hero-note p {
   color: #b5b6c1;
 }
-html[data-preview-theme='dark'] .shape-header .page-tabs a {
+html[data-preview-theme='dark'] .shape-header :is(.page-tabs a, a[data-site-lang]) {
   color: #9395a2;
 }
 html[data-preview-theme='dark'] .site-header .language-switch {
-  --language-muted: #a0a1ad;
-  --language-active: #f5f5f7;
   --language-dot: #727480;
 }
-html[data-preview-theme='dark'] .shape-header .page-tabs a.active {
+html[data-preview-theme='dark']
+  .shape-header
+  :is(.page-tabs a.active, [data-site-lang][aria-current]) {
   color: #f5f5f7;
 }
-html[data-preview-theme='dark'] .shape-header .page-tabs a:hover {
+html[data-preview-theme='dark'] .shape-header :is(.page-tabs a, [data-site-lang]):hover {
   color: #f5f5f7;
 }
 html[data-preview-theme='dark'] .site-header.shape-header[data-compact='true'] {
