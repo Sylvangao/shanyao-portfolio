@@ -108,7 +108,15 @@ export function HearingScreen({
   );
 }
 
-const conceptWidths = [349, 370, 359, 321, 340, 284] as const;
+// Source width and narrow capture-edge insets, in pixels; full originals stay linked.
+const conceptBounds = [
+  [349, 1, 1],
+  [370, 1, 0],
+  [359, 0, 0],
+  [321, 0, 0],
+  [340, 6, 5],
+  [284, 4, 8],
+] as const;
 export function HearingConceptScreen({
   index,
   label,
@@ -119,6 +127,12 @@ export function HearingConceptScreen({
   copy: Copy;
 }) {
   const source = `${root}/home-${index + 1}.webp`;
+  const [width, start, end] = conceptBounds[index];
+  const visibleWidth = width - start - end;
+  const imageCrop = {
+    width: `${(width / visibleWidth) * 100}%`,
+    marginInlineStart: `${(-start / visibleWidth) * 100}%`,
+  };
   return (
     <a
       className="hearing-screen-link hearing-concept-screen"
@@ -129,8 +143,9 @@ export function HearingConceptScreen({
     >
       <img
         src={source}
-        width={conceptWidths[index]}
+        width={width}
         height="901"
+        style={imageCrop}
         alt=""
         decoding="async"
         loading="lazy"

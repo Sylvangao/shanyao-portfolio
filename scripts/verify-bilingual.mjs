@@ -732,7 +732,7 @@ try {
   })()`);
   let reference;
   for (const selector of [
-    '.portfolio-cover-bleed',
+    '.yunji-home-cover',
     '.launch-cover-composition',
     '.hearing-cover-card',
   ]) {
@@ -743,7 +743,10 @@ try {
     );
     await sleep(760);
     const rest = await zoomState(selector);
-    assert(rest && Math.abs(rest.scale - 1.25) < 0.01, selector + ' resting zoom');
+    assert(
+      rest && Math.abs(rest.scale - 1.25) < 0.01,
+      selector + ' resting zoom: ' + JSON.stringify(rest),
+    );
     const [x, y] = rest.mouse;
     await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
     await sleep(900);

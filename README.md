@@ -23,6 +23,12 @@ command. A failed check/build does not replace the currently published files.
 
 For preparing output without publishing, use `npm run build && npm run prepare:pages`.
 
+## Project cover rules
+
+- Homepage covers use the shared `ProjectCard` reveal, clip, tilt and keyboard behavior. Full-frame compositions use the same centered 4:3 crop, easing and touch fallback. Keep artwork and the brand row in that same moving layer.
+- Use the shared brand treatment for paired marks. Yunji uses a top-left row; Hearing Health uses an optically balanced top-right row; center the visible phone artwork beneath it without counting the source image’s uneven transparent margins. Keep each SVG's intrinsic aspect ratio and tune its optical **height** individually for whitespace, symbol size and visual weight. Do not force matching widths. Check Yunji / Lexiang and Hearing Health / Tencent SSV side by side at desktop and mobile sizes.
+- The Hearing Health card and case hero use the same alpha WebP and staggered line-only ripple. The artwork and ripple backgrounds are transparent; the homepage still uses its shared glass surface. Reduced-motion users see static rings. The case hero uses the Tencent SSV asset above its bold title and stacks the artwork below the copy on small screens.
+
 ## Bilingual release checks
 
 - Edit English and Chinese copy together, including titles, chapter labels, captions, links, and dates. Keep one shared structure and the same source artwork in both languages.
@@ -50,6 +56,8 @@ For preparing output without publishing, use `npm run build && npm run prepare:p
 - `ProjectCard` measures its tags and shares a single path between the clipped
   glass and its separate shadow. Do not clip an ancestor around that shadow.
 - `SiteHeader`, `SiteFooter` and `ContactPopover` are shared between pages.
+- Use `ProjectCaseHero` for the three featured case-study headers so the back link, project metadata, titles and reveal order follow Yunji.
+- Use `ProjectFactLabel` for case-study facts. It pairs the label reveal with a 19 px Tabler outline icon using a 1.5 stroke. Choose the icon by meaning, not by column position.
 
 When changing motion or layout, check Work and Resume at desktop and mobile sizes,
 both languages, patent open/close, keyboard focus, and reduced motion. Check the

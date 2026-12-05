@@ -6,15 +6,12 @@ import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { TextReveal } from '../text-reveal';
-import { ProjectBack, ProjectDetailShell, ProjectMeta } from './project-chrome';
+import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
 import { yunjiChapters } from './yunji-content';
 import { YunjiMobileEvidence } from './yunji-mobile-evidence';
 
 type Copy = readonly [string, string];
-function FactIcon({ index }: { index: number }) {
-  const Icon = [IconUser, IconTools, IconUsers, IconCalendar][index];
-  return <Icon className="yunji-fact-icon" size={19} stroke={1.5} aria-hidden="true" />;
-}
+const factIcons = [IconUser, IconTools, IconUsers, IconCalendar] as const;
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const caseNavigation = {
   triggerId: 'yunji-index',
@@ -284,7 +281,6 @@ export function YunjiCaseStudy() {
   const lang = useLanguage();
   const zh = lang === 'zh';
   const copy = (text: readonly string[]) => text[zh ? 0 : 1];
-  const back = `${basePath}/work/?lang=${lang}`;
   return (
     <ProjectDetailShell lang={lang} className="yunji-case">
       <SiteHeader
@@ -294,26 +290,14 @@ export function YunjiCaseStudy() {
         caseNavigation={caseNavigation}
       />
       <div className="yunji-ambient" aria-hidden="true" />
-      <header className="yunji-hero yunji-width">
-        <ProjectBack href={back} className="yunji-back" zh={zh} />
-        <ProjectMeta
-          company={zh ? '腾讯' : 'TENCENT'}
-          period="2023—2026"
-          className="yunji-eyebrow"
-        />
-        <h1>
-          <span className="yunji-title-row">
-            <TextReveal delay={140}>{zh ? '云迹' : 'Yunji'}</TextReveal>
-            <span className="yunji-title-context">
-              <TextReveal delay={180}>{zh ? '腾讯乐享 2.0' : 'Tencent Lexiang 2.0'}</TextReveal>
-            </span>
-          </span>
-          <span>
-            <TextReveal delay={220}>
-              {zh ? '让内容，连接协作。' : 'Where content meets collaboration.'}
-            </TextReveal>
-          </span>
-        </h1>
+      <ProjectCaseHero
+        lang={lang}
+        company={zh ? '腾讯' : 'TENCENT'}
+        period="2023—2026"
+        title={zh ? '云迹' : 'Yunji'}
+        context={zh ? '腾讯乐享 2.0' : 'Tencent Lexiang 2.0'}
+        subtitle={zh ? '让内容，连接协作。' : 'Where content meets collaboration.'}
+      >
         <div className="yunji-intro">
           {[
             [
@@ -357,10 +341,7 @@ export function YunjiCaseStudy() {
             ],
           ].map(([label, value, nextPhase], index) => (
             <div key={label[1]}>
-              <dt data-reveal-surface>
-                <FactIcon index={index} />
-                <TextReveal delay={350}>{copy(label)}</TextReveal>
-              </dt>
+              <ProjectFactLabel icon={factIcons[index]}>{copy(label)}</ProjectFactLabel>
               <dd>
                 <TextReveal delay={400}>{copy(value)}</TextReveal>
                 {nextPhase && (
@@ -372,7 +353,7 @@ export function YunjiCaseStudy() {
             </div>
           ))}
         </dl>
-      </header>
+      </ProjectCaseHero>
       <div className="yunji-width">
         <Figure
           id="S01"

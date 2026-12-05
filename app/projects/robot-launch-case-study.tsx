@@ -5,7 +5,7 @@ import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
 import { TextReveal } from '../text-reveal';
-import { ProjectBack, ProjectDetailShell, ProjectMeta } from './project-chrome';
+import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
 import {
   launchChapters,
   launchDecisions,
@@ -15,10 +15,7 @@ import {
   type LaunchSlide,
 } from './robot-launch-content';
 
-function LaunchFactIcon({ index }: { index: number }) {
-  const Icon = [IconUser, IconTools, IconCalendar, IconPresentation][index];
-  return <Icon className="yunji-fact-icon" size={19} stroke={1.5} aria-hidden="true" />;
-}
+const factIcons = [IconUser, IconTools, IconCalendar, IconPresentation] as const;
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -68,17 +65,13 @@ export function RobotLaunchCaseStudy() {
         caseNavigation={navigation}
       />
       <div className="yunji-ambient" aria-hidden="true" />
-      <header className="yunji-hero yunji-width">
-        <ProjectBack href={`../../work/?lang=${lang}`} className="yunji-back" zh={zh} />
-        <ProjectMeta company={zh ? '自变量机器人' : 'X Square Robot'} period="2026.04.21" />
-        <h1>
-          <TextReveal>{zh ? '一个家庭成员的诞生' : 'The Birth of a Family Member'}</TextReveal>
-        </h1>
-        <p className="launch-subtitle">
-          <TextReveal>
-            {zh ? 'WALL-B 发布会视觉设计' : 'WALL-B launch presentation design'}
-          </TextReveal>
-        </p>
+      <ProjectCaseHero
+        lang={lang}
+        company={zh ? '自变量机器人' : 'X Square Robot'}
+        period="2026.04.21"
+        title={zh ? '一个家庭成员的诞生' : 'The Birth of a Family Member'}
+        subtitle={zh ? 'WALL-B 发布会视觉设计' : 'WALL-B launch presentation design'}
+      >
         <div className="yunji-intro">
           <p>
             <TextReveal granularity="line">
@@ -111,15 +104,14 @@ export function RobotLaunchCaseStudy() {
             ],
           ].map(([label, value], index) => (
             <div key={label[1]}>
-              <dt data-reveal-surface>
-                <LaunchFactIcon index={index} />
-                <TextReveal delay={350}>{copy(label as [string, string])}</TextReveal>
-              </dt>
+              <ProjectFactLabel icon={factIcons[index]}>
+                {copy(label as [string, string])}
+              </ProjectFactLabel>
               <dd>{copy(value as [string, string])}</dd>
             </div>
           ))}
         </dl>
-      </header>
+      </ProjectCaseHero>
       <figure className="yunji-width launch-stage">
         <img
           src={`${basePath}/projects/robot-launch/launch-stage.webp`}

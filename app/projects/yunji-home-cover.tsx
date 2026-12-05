@@ -2,7 +2,7 @@ export function YunjiHomeCover({ cover, basePath }: { cover: string; basePath: s
   return (
     <div className="yunji-home-cover portfolio-cover-bleed" aria-hidden="true">
       <img src={`${basePath}${cover}`} alt="" width="4000" height="3000" loading="lazy" />
-      <div className="yunji-home-brand">
+      <div className="project-cover-brand yunji-home-brand">
         <img
           className="yunji-home-logo"
           src={`${basePath}/projects/yunji/cover-logo-horizontal.svg`}

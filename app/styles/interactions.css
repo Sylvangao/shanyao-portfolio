@@ -510,28 +510,26 @@ html[data-preview-theme='dark'] .project-tag {
   object-fit: cover;
   translate: none;
 }
-.notched-project :is(.portfolio-cover-bleed, .launch-cover-composition, .hearing-cover-card) {
+.notched-project :is(.portfolio-cover-bleed, .launch-cover-composition) {
   transform-origin: center;
   transform: scale(1.25);
   transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .notched-project:hover
-    :is(.portfolio-cover-bleed, .launch-cover-composition, .hearing-cover-card) {
+  .notched-project:hover :is(.portfolio-cover-bleed, .launch-cover-composition) {
     transform: scale(1);
   }
 }
-.notched-project:focus-visible
-  :is(.portfolio-cover-bleed, .launch-cover-composition, .hearing-cover-card) {
+.notched-project:focus-visible :is(.portfolio-cover-bleed, .launch-cover-composition) {
   transform: scale(1);
 }
 @media (hover: none) {
-  .notched-project :is(.portfolio-cover-bleed, .launch-cover-composition, .hearing-cover-card) {
+  .notched-project :is(.portfolio-cover-bleed, .launch-cover-composition) {
     transform: scale(1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .notched-project :is(.portfolio-cover-bleed, .launch-cover-composition, .hearing-cover-card) {
+  .notched-project :is(.portfolio-cover-bleed, .launch-cover-composition) {
     transition: none;
   }
 }
@@ -541,7 +539,7 @@ html[data-preview-theme='dark'] .project-tag {
   inset: 0;
   z-index: 1;
 }
-:is(.launch-cover-logo, .yunji-home-brand) {
+:is(.launch-cover-logo, .project-cover-brand) {
   position: absolute;
   left: 15.3%;
   top: 16.1%;
@@ -550,19 +548,22 @@ html[data-preview-theme='dark'] .project-tag {
   pointer-events: none;
 }
 
-.yunji-home-brand {
+.project-cover-brand {
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: clamp(6px, 0.8vw, 12px);
 }
 
-.yunji-home-brand img {
+.project-cover-brand img {
   width: auto;
-  height: 100%;
+  height: var(--cover-logo-optical-height, 100%);
+  max-width: none;
+  flex: none;
 }
 
 .yunji-home-brand .yunji-home-lexiang-logo {
-  height: 86%;
+  --cover-logo-optical-height: 116%;
 }
 
 .yunji-home-cover {

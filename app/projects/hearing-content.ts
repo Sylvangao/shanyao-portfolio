@@ -53,10 +53,62 @@ export const screeningSteps = [
   ],
 ] as const;
 
+export const hearingIllustrationGroups = [
+  {
+    title: ['理解任务', 'Recognize the task'],
+    description: [
+      '用医生、长者、家人和协助者，把抽象的听力筛查放回熟悉的场景。说明页用大幅人物插画建立语境，旁边的短句再说清要测什么。',
+      'Clinicians, older adults, family members and helpers put screening in a familiar context. A large illustration introduces the situation, while a short line explains what is being tested.',
+    ],
+    items: [
+      [1, ['医生说明', 'Clinician explaining']],
+      [2, ['侧耳倾听', 'Leaning in to listen']],
+      [3, ['协助使用手机', 'Getting help with the phone']],
+      [4, ['家人陪伴', 'Family support']],
+      [12, ['男性长者', 'Older man']],
+      [13, ['女性长者', 'Older woman']],
+    ],
+  },
+  {
+    title: ['准备与测听', 'Get ready and listen'],
+    description: [
+      '把戴耳机、调音量和听声音分开画。手指指出要操作的位置，声波标记听声的一侧；图旁保留耳别和动作文字，即使没看到动效也知道下一步做什么。',
+      'Putting on earphones, adjusting the volume and listening each get their own image. A hand points to the control and sound waves mark the listening side. Written ear and action labels remain alongside the image, so motion is not needed to understand the next step.',
+    ],
+    items: [
+      [5, ['佩戴耳机', 'Earphones in place']],
+      [14, ['指向耳机', 'Pointing to the earphone']],
+      [17, ['调整耳机', 'Adjusting the earphone']],
+      [15, ['调节手机音量', 'Adjusting phone volume']],
+      [16, ['听声提示 · 男性', 'Listening cue · man']],
+      [18, ['听声提示 · 女性', 'Listening cue · woman']],
+    ],
+  },
+  {
+    title: ['科普与家人协助', 'Learning and family support'],
+    description: [
+      '把人物、对话和听觉符号收成更小的图标，延伸到科普和协助场景。图标帮助扫读，仍由文字说清每个入口的含义。',
+      'Smaller illustrations carry the same visual language into learning and support. People, speech bubbles and hearing symbols make entries easier to scan, while words still identify what each one does.',
+    ],
+    items: [
+      [6, ['听不清的疑问', 'Questions about hearing']],
+      [7, ['医生答疑', 'Clinician answering questions']],
+      [8, ['听声困扰', 'Difficulty hearing']],
+      [9, ['耳部检查', 'Ear examination']],
+      [10, ['听觉图示', 'Hearing illustration']],
+      [11, ['家人协助', 'Support from family']],
+    ],
+  },
+] as const satisfies readonly {
+  title: LocalCopy;
+  description: LocalCopy;
+  items: readonly (readonly [number, LocalCopy])[];
+}[];
+
 export const homeInterviewMethod: readonly (readonly [LocalCopy, LocalCopy])[] = [
   [
     ['样本', 'Participants'],
-    ['4 位受访者，57–62 岁', '4 participants, ages 57–62'],
+    ['共 40 位受访者', '40 participants in total'],
   ],
   [
     ['方式', 'Method'],
@@ -65,45 +117,106 @@ export const homeInterviewMethod: readonly (readonly [LocalCopy, LocalCopy])[] =
   [
     ['材料与问题', 'Materials and prompts'],
     [
-      '对照 6 套首页设计，询问理解、偏好与日常手机使用习惯',
-      'Compared 6 home concepts and discussed comprehension, preferences and everyday phone use',
+      '对照 6 版首页草稿，了解功能理解、界面偏好与日常手机使用习惯',
+      'Compared six rough home-screen concepts and discussed feature comprehension, preferences and everyday phone use',
     ],
   ],
 ];
 
-export const homeInterviewDecisions: readonly (readonly [LocalCopy, LocalCopy, LocalCopy])[] = [
+export const homeDesignSynthesis: readonly LocalCopy[] = [
   [
-    ['图文要让人想到同一个功能', 'Make the image and label point to the same feature'],
-    [
-      '方案 4 的书籍和模拟器图标难以从图形判断用途。方案 6 的直观大图更醒目，图文对应也更容易理解。',
-      'The book and simulator icons in concept 4 were hard to interpret. Concept 6 drew attention with larger, more recognizable images that matched their labels.',
-    ],
-    [
-      '首页用图形帮助扫读，每个测试同时写清名称、用途和动作。',
-      'Use images to help people scan, and state each test’s name, purpose and action in words.',
-    ],
+    '定稿不是从六版里选一张。我保留了方案 2 的统一图形、方案 3 和 5 的清楚文字层级、方案 4 的克制配色，以及方案 6 的图文对应和明确按钮。方案 1 用颜色吸引注意的做法也有价值，但我把活泼的色彩留在插画和分组里，不让所有入口都抢注意力。',
+    'The final home screen was not a single winning concept. I kept concept 2’s consistent icons, the clear text hierarchy of concepts 3 and 5, concept 4’s restrained palette, and concept 6’s image–text pairing and explicit buttons. Concept 1 showed how color could draw attention. I used that energy in the illustrations and groupings rather than making every entry compete for attention.',
   ],
   [
-    ['专业感来自统一，也要好读', 'Use consistency for a professional look and keep it readable'],
-    [
-      '方案 2 的统一图标被认为更正式，但小图标不易看清。温和色调可以被接受，受访者对颜色没有统一偏好。',
-      'Concept 2’s consistent icons felt more formal, but their small size made them hard to see. Muted colors were acceptable, and participants had no single color preference.',
-    ],
-    [
-      '统一图形语言，给关键图标足够的尺寸，对比度和字重单独检查。',
-      'Keep the visual language consistent, size key icons generously, and check contrast and type weight separately.',
-    ],
+    '最终首页先放听力评估，再排科普和训练。言语测听与纯音测试并列，沿用同一套顺序：先用插画帮助扫读，再用名称和短句说清「听得清」与「听得见」的区别，最后用「去测试」给出动作。听力自查单独成卡，让长者不必先懂专业术语，也能判断该从哪儿开始。',
+    'Hearing assessment comes first, ahead of learning and training. The speech and pure-tone tests sit side by side and use the same sequence: an illustration to scan, a name and short line distinguishing “how clearly” from “whether” someone can hear, and a “Go to test” button. Hearing self-check has its own card so older adults can choose where to start without knowing the technical terms.',
   ],
   [
-    ['把下一步写成看得见的动作', 'Make the next action explicit'],
+    '定稿前，我也集中查阅了适老化和无障碍设计资料，把参考落到首页的几个具体检查上：标题和说明要看得清，按钮要容易点，颜色可以帮忙分组，但不能是辨认功能的唯一线索。',
+    'Before finalizing the home screen, I reviewed age-friendly and accessible design guidance. I used it to check that headings and descriptions were legible, buttons were easy to tap, and color could help group features without being the only way to identify them.',
+  ],
+];
+
+export const homeAccessibilityReferences: readonly (readonly [LocalCopy, string | null])[] = [
+  [
     [
-      '方案 6 的「去测试」按钮让人更愿意尝试，但大图也可能抢走标题的注意力。',
-      'Concept 6’s “Go to test” button invited people to try it, although large images could draw attention away from headings.',
+      'W3C ·《Web 内容无障碍指南（WCAG）2.1》',
+      'W3C · Web Content Accessibility Guidelines (WCAG) 2.1',
     ],
+    'https://www.w3.org/TR/WCAG21/',
+  ],
+  [
+    ['Apple · 人机界面指南：无障碍', 'Apple · Human Interface Guidelines: Accessibility'],
+    'https://developer.apple.com/design/human-interface-guidelines/accessibility',
+  ],
+  [
+    ['Google · Material Design：无障碍', 'Google · Material Design: Accessibility'],
+    'https://m1.material.io/usability/accessibility.html',
+  ],
+  [
+    ['Microsoft · 包容性设计', 'Microsoft · Inclusive Design'],
+    'https://inclusive.microsoft.design/',
+  ],
+  [
     [
-      '测试入口保持明确的动作按钮，并让插画、测试名称和按钮各有清楚的层级。',
-      'Keep an explicit action on each test entry and give the illustration, test name and button a clear hierarchy.',
+      'Manasi Vaidya（IBM Design）· 信息架构、体验与视觉设计的无障碍指南',
+      'Manasi Vaidya (IBM Design) · Accessibility: Guidelines for Information Architecture, UX Design, and Visual Design',
     ],
+    'https://medium.com/design-ibm/accessibility-guidelines-for-information-architecture-ux-design-and-visual-design-5ae33ed1d52d',
+  ],
+  [
+    [
+      'Pablo Stanley · Designing for accessibility is not that hard',
+      'Pablo Stanley · Designing for accessibility is not that hard',
+    ],
+    'https://uxdesign.cc/designing-for-accessibility-is-not-that-hard-c04cc4779d94',
+  ],
+  [
+    ['英国内政部 · 无障碍设计海报', 'UK Home Office · Accessibility posters'],
+    'https://ukhomeoffice.github.io/accessibility-posters/',
+  ],
+  [
+    [
+      'GB/T 37668–2019 ·《信息技术 互联网内容无障碍可访问性技术要求与测试方法》',
+      'GB/T 37668–2019 · Technical requirements and testing methods for web content accessibility',
+    ],
+    'https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=35ECC696805C1A67C93B74FB6D0D8EFB',
+  ],
+  [
+    [
+      'YD/T 1822–2008 ·《信息无障碍 身体机能差异人群 网站无障碍评级测试方法》',
+      'YD/T 1822–2008 · Website accessibility rating and testing methods',
+    ],
+    null,
+  ],
+  [
+    [
+      '工业和信息化部 ·《互联网网站适老化通用设计规范》',
+      'MIIT · General design specification for age-friendly websites',
+    ],
+    'https://www.miit.gov.cn/jgsj/xgj/wjfb/art/2021/art_81e8b738d6b24ad6a04f7ecb3f4e0702.html',
+  ],
+  [
+    [
+      '《北京市互联网应用适老化和无障碍改造指导方案》（社会网站版）',
+      'Beijing guidelines for age-friendly and accessible internet application upgrades (public-facing website edition)',
+    ],
+    null,
+  ],
+  [
+    [
+      '《互联网网站适老化及无障碍服务水平评测评价报告》',
+      'Evaluation report on age-friendly and accessible website services',
+    ],
+    null,
+  ],
+  [
+    [
+      '刘康 ·《面向老年群体的手持移动设备交互设计研究》（江南大学硕士论文）',
+      'Liu Kang · Interaction design for handheld mobile devices for older adults (master’s thesis, Jiangnan University)',
+    ],
+    null,
   ],
 ];
 

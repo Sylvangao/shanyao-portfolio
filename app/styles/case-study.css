@@ -74,6 +74,12 @@
   font-size: min(140px, 7cqw);
   white-space: nowrap;
 }
+.project-case-title-single {
+  display: block;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .yunji-case[lang='zh-CN'] .yunji-title-row {
   font-size: min(156px, 10cqw);
 }
@@ -1111,17 +1117,6 @@
 }
 
 /* Launch presentation uses the same centered case-study canvas. */
-.launch-case .yunji-hero h1 {
-  font-size: clamp(44px, 6.8vw, 96px);
-  line-height: 1.14;
-  max-width: 1050px;
-  text-wrap: balance;
-}
-.launch-subtitle {
-  font-size: clamp(23px, 3vw, 40px);
-  line-height: 1.4;
-  margin: 24px 0 0;
-}
 .launch-stage {
   margin-block: 0 64px;
 }

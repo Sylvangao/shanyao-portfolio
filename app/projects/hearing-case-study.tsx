@@ -1,9 +1,19 @@
 'use client';
 
+import {
+  IconArrowUpRight,
+  IconCalendar,
+  IconChevronDown,
+  IconDeviceMobile,
+  IconTools,
+  IconUsers,
+} from '@tabler/icons-react';
+
 import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
-import { ProjectBack, ProjectDetailShell, ProjectMeta } from './project-chrome';
+import { TextReveal } from '../text-reveal';
+import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
 import { HearingCover } from './hearing-cover';
 import { HearingConceptScreen, HearingScreen } from './hearing-visuals';
 import {
@@ -11,13 +21,16 @@ import {
   hearingFacts,
   hearingPrincipleGroups,
   hearingSections,
+  hearingIllustrationGroups,
   homeStudies,
   reportLayers,
   homeInterviewMethod,
-  homeInterviewDecisions,
+  homeAccessibilityReferences,
+  homeDesignSynthesis,
   type LocalCopy,
 } from './hearing-content';
 
+const factIcons = [IconUsers, IconDeviceMobile, IconTools, IconCalendar] as const;
 const navigation = { triggerId: 'hearing-index', links: hearingSections };
 type Copy = (value: LocalCopy) => string;
 
@@ -79,41 +92,37 @@ export function HearingCaseStudy() {
         caseNavigation={navigation}
       />
       <div className="yunji-ambient hearing-ambient" aria-hidden="true" />
-      <header className="yunji-hero yunji-width hearing-hero">
-        <ProjectBack href={`../../work/?lang=${lang}`} className="yunji-back" zh={zh} />
-        <ProjectMeta company="Tencent SSV" period="2022" />
-        <h1>{copy(['银发听力健康', 'Hearing care for older adults'])}</h1>
-        <p className="launch-subtitle">
-          {copy([
-            '为长者设计的微信听力筛查体验',
-            'A WeChat hearing-screening experience designed for older adults',
-          ])}
-        </p>
+      <ProjectCaseHero
+        lang={lang}
+        company="Tencent SSV"
+        period="2022"
+        title={copy(['银发听力健康', 'Hearing care for older adults'])}
+        subtitle={copy([
+          '为长者设计的微信听力筛查体验',
+          'A WeChat hearing-screening experience designed for older adults',
+        ])}
+      >
         <div className="yunji-intro">
           <p>
-            {copy([
-              '听力筛查的门槛从按下「开始」之前就存在。我用亲和、易懂的提示帮助长者进入测试，让他们作答时专注于声音，测完后还能和家人一起理解结果。',
-              'The barriers to hearing screening begin before anyone taps Start. I used approachable, clear prompts to help older adults start the test, focus on listening while answering, and make sense of the results with their family afterward.',
-            ])}
+            <TextReveal delay={300} granularity="line">
+              {copy([
+                '听力筛查的门槛从按下「开始」之前就存在。我用亲和、易懂的提示帮助长者进入测试，让他们作答时专注于声音，测完后还能和家人一起理解结果。',
+                'The barriers to hearing screening begin before anyone taps Start. I used approachable, clear prompts to help older adults start the test, focus on listening while answering, and make sense of the results with their family afterward.',
+              ])}
+            </TextReveal>
           </p>
         </div>
         <dl className="yunji-facts">
-          {hearingFacts.map(([label, value]) => (
+          {hearingFacts.map(([label, value], index) => (
             <div key={label[1]}>
-              <dt>{copy(label)}</dt>
+              <ProjectFactLabel icon={factIcons[index]}>{copy(label)}</ProjectFactLabel>
               <dd>{copy(value)}</dd>
             </div>
           ))}
         </dl>
-      </header>
-      <figure className="yunji-width hearing-hero-figure">
+      </ProjectCaseHero>
+      <figure className="yunji-width hearing-hero-figure" aria-hidden="true">
         <HearingCover zh={zh} />
-        <figcaption>
-          {copy([
-            '小程序首页与测听原稿。保留真实界面；案例讲解和图注随语言切换。',
-            'Original Chinese-language home and listening screens. Case-study commentary and captions follow the selected language.',
-          ])}
-        </figcaption>
       </figure>
       <nav
         id="hearing-index"
@@ -132,12 +141,12 @@ export function HearingCaseStudy() {
           index={0}
           copy={copy}
           title={[
-            '看得见入口，也要认得出功能。',
+            '看得见入口，\n也要认得出功能。',
             'Seeing a control isn’t the same as knowing what it does.',
           ]}
           intro={[
-            '前期访谈想弄清楚，长者第一次打开小程序时，能否从首页认出功能并找到测试入口。我们让受访者对照六版界面，再结合他们平时怎么用手机，理解偏好背后的原因。',
-            'The interviews asked whether older adults could recognize features and find the test on their first visit. We compared six home concepts with participants and asked about their everyday phone use to understand what shaped their preferences.',
+            '我的审美和手机使用习惯与长者有明显差异。为了不凭自己的偏好做判断，我先做了六版首页草稿，请长者对照，并聊聊他们平时怎么用手机。我想知道，他们第一次打开小程序时，能不能认出功能、找到测试入口。',
+            'My visual preferences and the way I use my phone differ from those of older adults. Rather than rely on my own judgment, I made six rough home-screen concepts and asked older adults to compare them and talk about how they use their phones. I wanted to see whether they could recognize the features and find the hearing test on their first visit.',
           ]}
         >
           <section
@@ -158,8 +167,8 @@ export function HearingCaseStudy() {
             </dl>
             <p className="hearing-interview-summary">
               {copy([
-                '除方案 4 外，其余五版都有人喜欢。没有一版明显胜出，真正能指导设计的是不同方案在图文理解、阅读和测试入口上的表现。',
-                'Five concepts received positive feedback, with concept 4 the exception. No clear favorite emerged. The comparison helped identify what made images and labels understandable, text readable and test entry points clear.',
+                '访谈记录里，除方案 4 外，其余五版都有人喜欢，没有一版明显胜出。真正能指导设计的是：哪些图文容易理解、哪些文字看得清、测试入口好不好找。',
+                'The interview notes show that five concepts received positive feedback, with concept 4 the exception. There was no clear favorite. What mattered for the design was which images and labels people understood, which text they could read, and how easily they could find the test.',
               ])}
             </p>
             <section className="hearing-concept-review" aria-labelledby="hearing-concepts-title">
@@ -185,46 +194,85 @@ export function HearingCaseStudy() {
                 </p>
                 <p className="hearing-note">
                   {copy([
-                    '这轮小样本访谈用于发现首页理解问题。访谈以看设计图和讨论为主，未测量实际任务完成率。',
-                    'This small qualitative study identified comprehension issues. Participants reviewed and discussed design mockups, and task completion was not measured.',
+                    '这轮定性访谈用于发现首页理解问题。受访者主要看设计图并讨论，未测量实际任务完成率。',
+                    'The qualitative interviews helped identify comprehension issues. Participants reviewed and discussed mockups; the study did not measure task completion.',
                   ])}
                 </p>
               </footer>
             </section>
           </section>
-          <section aria-labelledby="hearing-interview-decisions">
-            <h3 id="hearing-interview-decisions">
-              {copy(['访谈发现如何落到首页', 'How the interviews informed the home screen'])}
-            </h3>
-            <ul className="hearing-principles">
-              {homeInterviewDecisions.map(([label, finding, decision]) => (
-                <TiltCard as="li" className="case-detail-card" key={label[1]}>
-                  <h4>{copy(label)}</h4>
-                  <p>{copy(finding)}</p>
-                  <p className="hearing-study-decision">
-                    <strong>{copy(['设计处理', 'Design response'])}</strong> · {copy(decision)}
-                  </p>
-                </TiltCard>
-              ))}
-            </ul>
-          </section>
-          <div className="hearing-split">
-            <div>
-              <h3>
-                {copy([
-                  '用图形吸引注意，用文字说明区别',
-                  'Use visuals to draw attention and words to clarify differences',
+          <section
+            className="hearing-home-layout"
+            id="hearing-interview-decisions"
+            aria-labelledby="hearing-home-layout-title"
+          >
+            <div className="hearing-home-illustration">
+              <img
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/projects/hearing-health/home-research-art.webp`}
+                width="1174"
+                height="1948"
+                alt={copy([
+                  '手机中的银发听力健康首页，展示听力检测、听力自查和科普入口。',
+                  'The Hearing Health home screen on a phone, showing screening, self-check and learning entry points.',
                 ])}
-              </h3>
-              <p>
-                {copy([
-                  '首页按评估、科普和训练分组。图标负责扫读，简短用途说明区分「听觉敏感度」和「言语识别度」，按钮写清具体动作。与其只选一种画风，先让长者知道哪个入口适合眼下的任务。',
-                  'The home screen groups assessment, learning and training. Icons help people scan, short descriptions distinguish auditory sensitivity from speech recognition, and buttons name the action. Getting people to the right task mattered more than picking a favorite visual style.',
-                ])}
-              </p>
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <HearingScreen screen="home" framing="home" copy={copy} />
-          </div>
+            <div className="hearing-home-copy">
+              <h3 id="hearing-home-layout-title">
+                {copy(['从六版草稿到最终首页', 'From six concepts to the final home screen'])}
+              </h3>
+              {homeDesignSynthesis.map((paragraph) => (
+                <p key={paragraph[1]}>{copy(paragraph)}</p>
+              ))}
+              <details className="hearing-home-references" id="hearing-home-references">
+                <summary>
+                  <span>
+                    {copy([
+                      '适老化与无障碍设计参考',
+                      'Age-friendly and accessible design references',
+                    ])}
+                    <span className="hearing-reference-count">
+                      {homeAccessibilityReferences.length}
+                      {copy([' 项', ' sources'])}
+                    </span>
+                  </span>
+                  <span className="hearing-reference-toggle" aria-hidden="true">
+                    <span className="hearing-reference-closed">
+                      {copy(['查看明细', 'View details'])}
+                    </span>
+                    <span className="hearing-reference-open">
+                      {copy(['收起明细', 'Hide details'])}
+                    </span>
+                    <IconChevronDown size={16} stroke={1.65} />
+                  </span>
+                </summary>
+                <div className="hearing-reference-panel">
+                  <p>
+                    {copy([
+                      '这些资料用于辅助设计判断，不代表产品通过无障碍认证。',
+                      'These sources informed the design; they do not indicate accessibility certification.',
+                    ])}
+                  </p>
+                  <ol>
+                    {homeAccessibilityReferences.map(([title, href]) => (
+                      <li key={title[1]}>
+                        {href ? (
+                          <a href={href} target="_blank" rel="noreferrer">
+                            <span>{copy(title)}</span>
+                            <IconArrowUpRight size={16} stroke={1.65} aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span>{copy(title)}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </section>
         </Chapter>
         <Chapter
           index={1}
@@ -240,7 +288,7 @@ export function HearingCaseStudy() {
         >
           <ol className="hearing-flow">
             {screeningSteps.map(([label, detail, action], i) => (
-              <TiltCard as="li" key={label[1]}>
+              <li key={label[1]}>
                 <p className="hearing-kicker">0{i + 1}</p>
                 <h3>{copy(label)}</h3>
                 <HearingScreen screen={(['intro', 'prepare', 'respond'] as const)[i]} copy={copy} />
@@ -248,17 +296,45 @@ export function HearingCaseStudy() {
                 <p className="hearing-step-action">
                   {copy(['界面主操作', 'Primary label'])} · {copy(action)}
                 </p>
-              </TiltCard>
+              </li>
             ))}
           </ol>
-          <section className="hearing-reading-note">
-            <h3>{copy(['画面只指向一个动作', 'Make the intended action unmistakable'])}</h3>
+          <section
+            className="hearing-illustration-library"
+            aria-labelledby="hearing-illustration-library"
+          >
+            <h3 id="hearing-illustration-library">
+              {copy(['用插画把流程讲清楚', 'Illustrations that explain the flow'])}
+            </h3>
             <p>
               {copy([
-                '我选择轮廓清楚、动作明确的画法，每张图只示范当前要做的一件事，并配同义的短句。音量页的箭头说明方向，生肖说明页的手势动画演示怎么选。即使没有看到动效，静态图和文字也要把下一步讲清楚。',
-                'I used clear outlines and recognizable gestures, pairing each illustration with a short line that names the same action. The arrow on the volume screen shows direction, and the hand animation in the zodiac guide demonstrates how to choose. The still illustration and label should communicate the next step on their own.',
+                '我把插画做成界面里的主要提示：先让人看懂场景，再让人看清下一步怎么做。下面是实际用在产品中的 18 张插画。',
+                'I made illustrations a primary cue in the interface: first show the situation, then make the next action clear. These 18 illustrations were used in the product.',
               ])}
             </p>
+            {hearingIllustrationGroups.map(({ title, description, items }) => (
+              <div className="hearing-illustration-group" key={title[1]}>
+                <h4>{copy(title)}</h4>
+                <p>{copy(description)}</p>
+                <ul className="hearing-illustration-grid">
+                  {items.map(([number, label]) => (
+                    <li key={number}>
+                      <figure>
+                        <div className="hearing-illustration-preview">
+                          <img
+                            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/projects/hearing-health/illustrations/${String(number).padStart(2, '0')}.svg`}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                        <figcaption>{copy(label)}</figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
         </Chapter>
         <Chapter

@@ -1,5 +1,6 @@
 'use client';
 
+import type { TablerIcon } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '../site-footer';
 import type { Language } from '../use-language';
@@ -86,5 +87,58 @@ export function ProjectMeta({
     <p className={className}>
       <TextReveal delay={80}>{text}</TextReveal>
     </p>
+  );
+}
+
+export function ProjectCaseHero({
+  lang,
+  company,
+  period,
+  title,
+  context,
+  subtitle,
+  children,
+}: {
+  lang: Language;
+  company: string;
+  period: string;
+  title: string;
+  context?: string;
+  subtitle: string;
+  children: ReactNode;
+}) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  return (
+    <header className="yunji-hero yunji-width">
+      <ProjectBack
+        href={`${basePath}/work/?lang=${lang}`}
+        className="yunji-back"
+        zh={lang === 'zh'}
+      />
+      <ProjectMeta company={company} period={period} className="yunji-eyebrow" />
+      <h1>
+        <span className={context ? 'yunji-title-row' : 'yunji-title-row project-case-title-single'}>
+          <TextReveal delay={140}>{title}</TextReveal>
+          {context && (
+            <span className="yunji-title-context">
+              <TextReveal delay={180}>{context}</TextReveal>
+            </span>
+          )}
+        </span>
+        <span>
+          <TextReveal delay={220}>{subtitle}</TextReveal>
+        </span>
+      </h1>
+      {children}
+    </header>
+  );
+}
+
+export function ProjectFactLabel({ icon: Icon, children }: { icon: TablerIcon; children: string }) {
+  return (
+    <dt data-reveal-surface>
+      <Icon className="yunji-fact-icon" size={19} stroke={1.5} aria-hidden="true" />
+      <TextReveal delay={350}>{children}</TextReveal>
+    </dt>
   );
 }

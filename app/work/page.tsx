@@ -13,7 +13,7 @@ import { SiteFooter } from '../site-footer';
 import { GlassSection } from '../glass-section';
 import { projects } from '../project-data';
 import { ProjectCard } from '../project-card';
-import { HearingCover } from '../projects/hearing-cover';
+import { HearingHomeCover } from '../projects/hearing-cover';
 import { YunjiHomeCover } from '../projects/yunji-home-cover';
 import { LaunchProjectStack } from '../launch-project-stack';
 
@@ -121,7 +121,7 @@ export default function WorkPage() {
             <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
               preview={project.slug === 'yunji' && project.cover ? (
                 <YunjiHomeCover basePath={basePath} cover={project.cover} />
-              ) : project.slug === 'hearing-health' ? <HearingCover zh={zh} card /> : undefined}
+              ) : project.slug === 'hearing-health' ? <HearingHomeCover basePath={basePath} /> : undefined}
             />
           ))}
         </div>
