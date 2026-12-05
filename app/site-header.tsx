@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useId, useEffect, useRef, useState } from 'react';
 import { TextReveal } from './text-reveal';
 import { observeScroll } from './motion/runtime';
 import { changePageLanguage, useLanguageHref } from './use-language';
@@ -24,6 +24,10 @@ export function SiteHeader({
   const headerRef = useRef<HTMLElement>(null);
   const [caseMode, setCaseMode] = useState(false);
   const [chapter, setChapter] = useState('');
+  const [chaptersOpen, setChaptersOpen] = useState(false);
+  const chapterListId = useId();
+  const chapterButton = useRef<HTMLButtonElement>(null);
+  const currentChapter = caseNavigation?.links.find((link) => link.id === chapter);
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -32,7 +36,9 @@ export function SiteHeader({
       if (!caseNavigation) return;
       const trigger = document.getElementById(caseNavigation.triggerId);
       const edge = header.getBoundingClientRect().bottom;
-      setCaseMode(!!trigger && trigger.getBoundingClientRect().top <= edge + 16);
+      const sticky = !!trigger && trigger.getBoundingClientRect().top <= edge + 16;
+      setCaseMode(sticky);
+      if (!sticky) setChaptersOpen(false);
       let current = caseNavigation.links[0]?.id ?? '';
       for (const link of caseNavigation.links) {
         const section = document.getElementById(link.id);
@@ -131,7 +137,7 @@ export function SiteHeader({
           aria-hidden={!caseMode || undefined}
           aria-label={lang === 'zh' ? '项目导航' : 'Project navigation'}
         >
-          <a className="header-case-back" href={`${basePath}/work/${suffix}`}>
+          <a className="header-case-back" href={`${basePath}/work/${suffix}#portfolio-title`}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path
                 d="M16 10H4m5-5-5 5 5 5"
@@ -143,17 +149,76 @@ export function SiteHeader({
             </svg>
             <span>{lang === 'zh' ? '全部作品' : 'All projects'}</span>
           </a>
-          <div className="header-case-links">
-            {caseNavigation.links.map((link, index) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                aria-current={chapter === link.id ? 'location' : undefined}
-              >
-                <span className="header-case-number">0{index + 1}</span>
-                {lang === 'zh' ? link.zh : link.en}
-              </a>
-            ))}
+          <div
+            className="header-case-chapters"
+            data-open={chaptersOpen}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setChaptersOpen(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape' || !chaptersOpen) return;
+              setChaptersOpen(false);
+              chapterButton.current?.focus();
+            }}
+          >
+            <button
+              ref={chapterButton}
+              className="header-case-toggle"
+              type="button"
+              aria-expanded={chaptersOpen}
+              aria-controls={chapterListId}
+              onClick={() => setChaptersOpen(!chaptersOpen)}
+            >
+              <span>
+                {currentChapter
+                  ? zh
+                    ? currentChapter.zh
+                    : currentChapter.en
+                  : zh
+                    ? '目录'
+                    : 'Chapters'}
+              </span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="m4 6 4 4 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <div className="header-case-links" id={chapterListId}>
+              {caseNavigation.links.map((link, index) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  aria-current={chapter === link.id ? 'location' : undefined}
+                  onClick={(event) => {
+                    if (
+                      !chaptersOpen ||
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    )
+                      return;
+                    setChaptersOpen(false);
+                    requestAnimationFrame(() => {
+                      const target = document.getElementById(link.id);
+                      if (!target) return;
+                      target.tabIndex = -1;
+                      target.focus({ preventScroll: true });
+                    });
+                  }}
+                >
+                  <span className="header-case-number" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  {zh ? link.zh : link.en}
+                </a>
+              ))}
+            </div>
           </div>
           <div
             className="header-case-language"

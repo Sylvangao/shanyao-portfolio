@@ -318,8 +318,7 @@ try {
       }
       assert.fail(name + ': stale page, content or selected language');
     };
-    const clickLanguage = async (target, scope) => {
-      const selector = scope + ' [data-site-lang=' + target + ']';
+    const clickVisible = async (selector) => {
       let point;
       for (let i = 0; i < 70 && !point; i++) {
         point = await evaluate(`(() => {
@@ -331,7 +330,7 @@ try {
         })()`);
         if (!point) await sleep(100);
       }
-      assert(point, 'Actual language button is clickable: ' + selector);
+      assert(point, 'Control is clickable: ' + selector);
       const [x, y] = point;
       await call('Input.dispatchMouseEvent', {
         type: 'mousePressed',
@@ -363,11 +362,11 @@ try {
         await call('Page.navigate', { url: url.href });
         const initial = await expectLang('zh', 'Direct Chinese entry');
         assert.equal(initial.path, url.pathname);
-        await clickLanguage('zh', scope);
+        await clickVisible(scope + ' [data-site-lang=zh]');
         const noOp = await expectLang('zh', 'Click selected Chinese language');
         assert.equal(noOp.timeOrigin, initial.timeOrigin);
         for (const lang of ['en', 'zh']) {
-          await clickLanguage(lang, scope);
+          await clickVisible(scope + ' [data-site-lang=' + lang + ']');
           const current = await expectLang(lang, 'Round-trip language switch ' + width);
           assert.equal(
             current.timeOrigin,
@@ -380,6 +379,47 @@ try {
         console.log(
           'Actual clicks: Chinese → English → Chinese at ' + width + 'px, ' + (anchor || 'top'),
         );
+        if (width === 390 && anchor) {
+          const toggle = '.header-case-toggle';
+          const chapter = '.header-case-links a';
+          assert(await evaluate(`document.querySelector('${toggle}').offsetHeight >= 44`));
+          await clickVisible(toggle);
+          assert(
+            await evaluate(
+              `document.querySelector('${chapter}[aria-current=location]').getClientRects().length > 0`,
+            ),
+          );
+          await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
+          await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape' });
+          assert(
+            await evaluate(`document.activeElement.matches('${toggle}[aria-expanded=false]')`),
+          );
+          await clickVisible(toggle);
+          const otherChapter = chapter + ':nth-last-child(2)';
+          const destination = await evaluate(`document.querySelector('${otherChapter}').hash`);
+          await clickVisible(otherChapter);
+          assert.equal(await evaluate('location.hash'), destination);
+          let focused;
+          for (let attempt = 0; attempt < 20 && !focused; attempt++) {
+            focused = await evaluate(`'#' + document.activeElement.id === location.hash &&
+              document.querySelector('${toggle}').getAttribute('aria-expanded') === 'false'`);
+            if (!focused) await sleep(50);
+          }
+          assert(focused, 'Chapter jump moves focus to the destination and closes the disclosure');
+          const back = '.header-case-back';
+          await clickVisible(back);
+          let ordered;
+          for (let attempt = 0; attempt < 70 && !ordered; attempt++) {
+            ordered = await evaluate(`location.hash === '#portfolio-title' &&
+              new URLSearchParams(location.search).get('lang') === 'zh' &&
+              document.querySelector('.portfolio-section')?.nextElementSibling?.matches('.value-section')`);
+            if (!ordered) await sleep(100);
+          }
+          assert(ordered, 'Return to the selected work, before Why me, in the same language');
+          console.log(
+            'Mobile chapter disclosure: Escape, jump, focus and return to projects passed.',
+          );
+        }
       }
     }
   }

@@ -136,11 +136,6 @@ main[lang='zh-CN'] .value-card p {
   overflow: hidden;
   background: #fff;
 }
-@media (min-width: 1025px) {
-  .value-section {
-    margin-top: -40px;
-  }
-}
 .value-section::before {
   display: none;
 }
@@ -292,7 +287,7 @@ main[lang='zh-CN'] .value-card p {
 .portfolio-section {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 118px 40px 150px;
+  padding: 56px 40px 96px;
 }
 .overlap-heading {
   position: relative;
@@ -300,8 +295,14 @@ main[lang='zh-CN'] .value-card p {
   margin: 0 28px calc(clamp(96px, 14vw, 204px) * -0.41);
   opacity: var(--overlap-progress, 0);
 }
-.overlap-heading.portfolio-heading {
-  margin-bottom: clamp(36px, 4vw, 60px);
+.portfolio-section.shared-glass-section .overlap-heading {
+  transform: none;
+  margin-bottom: clamp(20px, 3vw, 40px);
+}
+.portfolio-section .overlap-heading h2 {
+  scroll-margin-top: 100px;
+  font-size: clamp(38px, 6vw, 84px);
+  line-height: 1.05;
 }
 .overlap-heading h2 {
   margin: 0;
@@ -720,14 +721,11 @@ main[lang='zh-CN'] .value-card p {
 }
 @media (max-width: 760px) {
   .portfolio-section {
-    padding: 80px 14px 90px;
+    padding: 24px 14px 64px;
   }
   .overlap-heading {
     margin: 0 14px calc(clamp(54px, 16vw, 74px) * -0.41);
     top: 0;
-  }
-  .overlap-heading.portfolio-heading {
-    margin-bottom: 28px;
   }
   .overlap-heading h2 {
     font-size: clamp(54px, 16vw, 74px);
