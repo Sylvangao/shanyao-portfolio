@@ -93,17 +93,6 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
-      <GlassSection className="portfolio-section" id="portfolio-title" title={zh ? '精选项目' : 'Projects'}>
-        <div className="portfolio-grid">
-          {projects.map((project) => project.slug === 'robot-launch' ? (
-            <LaunchProjectStack key={project.slug} project={project} lang={lang} basePath={basePath} />
-          ) : (
-            <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
-              preview={project.slug === 'hearing-health' ? <HearingCover zh={zh} card /> : undefined}
-            />
-          ))}
-        </div>
-      </GlassSection>
       <GlassSection className="value-section" id="value-title" title={zh ? '为什么是我' : 'Why me'}>
         <div className="value-cards">
           {advantages.map((item) => (
@@ -120,6 +109,17 @@ export default function WorkPage() {
               <h3><TextReveal>{zh ? item.zh : item.en}</TextReveal></h3>
               <p><TextReveal delay={150}>{zh ? item.zhCopy : item.enCopy}</TextReveal></p>
             </TiltCard>
+          ))}
+        </div>
+      </GlassSection>
+      <GlassSection className="portfolio-section" id="portfolio-title" title={zh ? '精选项目' : 'Projects'}>
+        <div className="portfolio-grid">
+          {projects.map((project) => project.slug === 'robot-launch' ? (
+            <LaunchProjectStack key={project.slug} project={project} lang={lang} basePath={basePath} />
+          ) : (
+            <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
+              preview={project.slug === 'hearing-health' ? <HearingCover zh={zh} card /> : undefined}
+            />
           ))}
         </div>
       </GlassSection>

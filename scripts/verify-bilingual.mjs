@@ -412,10 +412,10 @@ try {
           for (let attempt = 0; attempt < 70 && !ordered; attempt++) {
             ordered = await evaluate(`location.hash === '#portfolio-title' &&
               new URLSearchParams(location.search).get('lang') === 'zh' &&
-              document.querySelector('.portfolio-section')?.nextElementSibling?.matches('.value-section')`);
+              document.querySelector('.value-section')?.nextElementSibling?.matches('.portfolio-section')`);
             if (!ordered) await sleep(100);
           }
-          assert(ordered, 'Return to the selected work, before Why me, in the same language');
+          assert(ordered, 'Return to the selected work, after Why me, in the same language');
           console.log(
             'Mobile chapter disclosure: Escape, jump, focus and return to projects passed.',
           );
