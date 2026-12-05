@@ -113,8 +113,8 @@ export function PatentDisclosure({
         <span>
           <TextReveal>
             {zh
-              ? `参与申请 ${records.length} 项专利`
-              : `Contributed to ${records.length} patent applications`}
+              ? `发明人 · ${records.length} 项专利申请`
+              : `Named inventor · ${records.length} patent applications`}
           </TextReveal>
         </span>
         <span className="patent-disclosure-hint">
@@ -133,8 +133,8 @@ export function PatentDisclosure({
             <p className="patent-note">
               <TextReveal active={contentReady} delay={0}>
                 {zh
-                  ? '按公开记录整理 · 包含发明与外观设计 · 名称沿用官方中文'
-                  : 'Public records · Invention & design patents · Official Chinese titles'}
+                  ? '以下为本人署名的公开记录，涵盖发明与外观设计。名称沿用官方中文。'
+                  : 'I’m named in each public record below. The list covers invention and design patents and uses the official Chinese titles.'}
               </TextReveal>
             </p>
             <ul>

@@ -187,10 +187,10 @@ const awards = [
         'Outstanding Individual in Team · Two S performance ratings',
         '知乎年度团队优秀个人 · 双 S 绩效',
       ],
-      ['2017–2018', '5 patent applications', '参与申请 5 项专利（知乎）'],
+      ['2017–2018', 'patents', 'zhihu'],
     ],
   ],
-  ['Meizu', '魅族', [['2015–2016', '13 patent applications', '参与申请 13 项专利（魅族）']]],
+  ['Meizu', '魅族', [['2015–2016', 'patents', 'meizu']]],
   [
     'Baidu',
     '百度',
@@ -398,11 +398,8 @@ export default function ResumePage() {
                       <span className="resume-award-year">
                         <TextReveal>{a[0]}</TextReveal>
                       </span>
-                      {a[1].includes('patent applications') ? (
-                        <PatentDisclosure
-                          company={group[0] === 'Zhihu' ? 'zhihu' : 'meizu'}
-                          lang={lang}
-                        />
+                      {a[1] === 'patents' ? (
+                        <PatentDisclosure company={a[2]} lang={lang} />
                       ) : (
                         <span>
                           <TextReveal>{a[zh ? 2 : 1]}</TextReveal>
