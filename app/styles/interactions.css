@@ -541,13 +541,52 @@ html[data-preview-theme='dark'] .project-tag {
   inset: 0;
   z-index: 1;
 }
-.launch-cover-logo {
+:is(.launch-cover-logo, .yunji-home-logo) {
   position: absolute;
   left: 15.3%;
   top: 16.1%;
   height: 4.5%;
   width: auto;
   pointer-events: none;
+}
+
+.yunji-home-cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.yunji-home-cover > img:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.yunji-document-mask {
+  position: absolute;
+}
+
+.yunji-document-mask span {
+  position: absolute;
+  inset-inline: 0;
+  background: #fff;
+  transform-origin: right;
+}
+
+.yunji-document-mask[data-playing='true'] span {
+  animation: yunji-reveal-line 100ms var(--yunji-line-delay) linear forwards;
+}
+
+@keyframes yunji-reveal-line {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .yunji-document-mask {
+    display: none;
+  }
 }
 
 .launch-cover-stack {

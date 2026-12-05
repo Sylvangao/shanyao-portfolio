@@ -17,7 +17,7 @@ export const projects: readonly Project[] = [
     company: 'TENCENT',
     companyZh: '腾讯',
     period: '2023—2026',
-    cover: '/projects/yunji/cover-v2.png',
+    cover: '/projects/yunji/cover-home.png',
     coverLayout: 'bleed',
     en: 'Yunji · Content collaboration',
     zh: '云迹 · 企业内容协作',

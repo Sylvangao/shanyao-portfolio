@@ -14,6 +14,7 @@ import { GlassSection } from '../glass-section';
 import { projects } from '../project-data';
 import { ProjectCard } from '../project-card';
 import { HearingCover } from '../projects/hearing-cover';
+import { YunjiHomeCover } from '../projects/yunji-home-cover';
 import { LaunchProjectStack } from '../launch-project-stack';
 
 const advantages = [
@@ -118,7 +119,9 @@ export default function WorkPage() {
             <LaunchProjectStack key={project.slug} project={project} lang={lang} basePath={basePath} />
           ) : (
             <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
-              preview={project.slug === 'hearing-health' ? <HearingCover zh={zh} card /> : undefined}
+              preview={project.slug === 'yunji' && project.cover ? (
+                <YunjiHomeCover lang={lang} basePath={basePath} cover={project.cover} />
+              ) : project.slug === 'hearing-health' ? <HearingCover zh={zh} card /> : undefined}
             />
           ))}
         </div>
