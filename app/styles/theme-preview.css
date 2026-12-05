@@ -24,8 +24,10 @@ html[data-preview-theme='dark'] .hero-note p {
 html[data-preview-theme='dark'] .shape-header .page-tabs a {
   color: #9395a2;
 }
-html[data-preview-theme='dark'] .shape-header .language-switch {
-  color: #9395a2;
+html[data-preview-theme='dark'] .site-header .language-switch {
+  --language-muted: #a0a1ad;
+  --language-active: #f5f5f7;
+  --language-dot: #727480;
 }
 html[data-preview-theme='dark'] .shape-header .page-tabs a.active {
   color: #f5f5f7;
@@ -33,16 +35,10 @@ html[data-preview-theme='dark'] .shape-header .page-tabs a.active {
 html[data-preview-theme='dark'] .shape-header .page-tabs a:hover {
   color: #f5f5f7;
 }
-html[data-preview-theme='dark'] .shape-header .language-switch .selected {
-  color: #f5f5f7;
-}
 html[data-preview-theme='dark'] .site-header.shape-header[data-compact='true'] {
   background: rgba(28, 29, 37, 0.76);
   border-color: transparent;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
-}
-html[data-preview-theme='dark'] .language-switch i {
-  background: rgba(255, 255, 255, 0.2);
 }
 html[data-preview-theme='dark'] .service-tags :is(li, .service-label) {
   color: #c7c8d2;
