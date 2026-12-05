@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
-import { observeEntrance } from '../motion/runtime';
 
 // Pixel bounds of the article panel and its 22 lines in the 4000 × 3000 cover.
 const documentBounds = { left: 1830, top: 1288, width: 760, height: 1114 };
@@ -36,6 +35,11 @@ const lines = [
   [2369, 2393],
 ] as const;
 
+const cycleDuration = 8200;
+const lineDuration = 200;
+const lineInterval = 235;
+const initialHold = 160;
+
 // Adjacent masks meet between baselines so downsampling cannot expose faint
 // edges of the covered text on narrow cards.
 const masks = lines.map(([top, bottom], index) => {
@@ -44,10 +48,13 @@ const masks = lines.map(([top, bottom], index) => {
     index === lines.length - 1
       ? documentBounds.top + documentBounds.height
       : (bottom + lines[index + 1][0]) / 2;
+  const revealStart = initialHold + index * lineInterval;
+  const revealEnd = revealStart + lineDuration;
+  const percentage = (time: number) => `${(time / cycleDuration) * 100}%`;
   return {
     top: `${((start - documentBounds.top) / documentBounds.height) * 100}%`,
     height: `calc(${((end - start) / documentBounds.height) * 100}% + 1px)`,
-    '--yunji-line-delay': `${index * 105 + 80}ms`,
+    '--yunji-line-progress': `linear(0 0% ${percentage(revealStart)}, 1 ${percentage(revealEnd)} 100%)`,
   };
 });
 
@@ -67,16 +74,26 @@ export function YunjiHomeCover({
     const target = documentMask.current;
     const image = coverImage.current;
     if (!target || !image) return;
-    const play = () => {
-      target.dataset.playing = 'true';
+    let inView = false;
+    const syncPlayback = () => {
+      const playing = inView && !document.hidden && image.complete && image.naturalWidth > 0;
+      if (playing) target.dataset.started = 'true';
+      target.dataset.playing = String(playing);
     };
-    const stopObserving = observeEntrance(target, () => {
-      if (image.complete) play();
-      else image.addEventListener('load', play, { once: true });
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+        syncPlayback();
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(target);
+    image.addEventListener('load', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
     return () => {
-      stopObserving();
-      image.removeEventListener('load', play);
+      observer.disconnect();
+      image.removeEventListener('load', syncPlayback);
+      document.removeEventListener('visibilitychange', syncPlayback);
     };
   }, []);
 
@@ -92,13 +109,19 @@ export function YunjiHomeCover({
       />
       <img
         className="yunji-home-logo"
-        src={`${basePath}/projects/yunji/cover-logo-${lang}.svg`}
+        src={`${basePath}/projects/yunji/cover-logo-${lang}.svg?v=2`}
         alt=""
-        width={lang === 'zh' ? 530 : 1026}
+        width={lang === 'zh' ? 542 : 1030}
         height="90"
         decoding="async"
       />
-      <div className="yunji-document-mask" ref={documentMask} style={documentPosition}>
+      <div
+        className="yunji-document-mask"
+        ref={documentMask}
+        style={
+          { ...documentPosition, '--yunji-cycle-duration': `${cycleDuration}ms` } as CSSProperties
+        }
+      >
         {masks.map((style) => (
           <span key={style.top} style={style as CSSProperties} />
         ))}

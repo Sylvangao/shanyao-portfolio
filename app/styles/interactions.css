@@ -573,8 +573,13 @@ html[data-preview-theme='dark'] .project-tag {
   transform-origin: right;
 }
 
+.yunji-document-mask[data-started='true'] span {
+  animation: yunji-reveal-line var(--yunji-cycle-duration) var(--yunji-line-progress) infinite;
+  animation-play-state: paused;
+}
+
 .yunji-document-mask[data-playing='true'] span {
-  animation: yunji-reveal-line 100ms var(--yunji-line-delay) linear forwards;
+  animation-play-state: running;
 }
 
 @keyframes yunji-reveal-line {
