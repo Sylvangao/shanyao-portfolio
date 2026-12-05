@@ -95,8 +95,8 @@ export function HearingCaseStudy() {
         <div className="yunji-intro">
           <p>
             {copy([
-              '测听已经需要集中注意力，界面不该再让人猜入口、记步骤或自己解读专业图表。我的设计工作是把这些判断拆开：先找到合适的测试，测听时专注于声音，测完能理解结果和下一步。',
-              'Listening takes concentration. The interface should not add guesswork about where to start, what to remember or how to read a chart. My design work separated those decisions: find the right test, focus on listening, then understand the result and what comes next.',
+              '听力筛查的门槛从按下「开始」之前就存在。我用亲和、易懂的提示帮助长者进入测试，让他们作答时专注于声音，测完后还能和家人一起理解结果。',
+              'The barriers to hearing screening begin before anyone taps Start. I used approachable, clear prompts to help older adults start the test, focus on listening while answering, and make sense of the results with their family afterward.',
             ])}
           </p>
         </div>
@@ -198,10 +198,13 @@ export function HearingCaseStudy() {
         <Chapter
           index={1}
           copy={copy}
-          title={['测听时，把注意力还给声音。', 'During the test, leave attention for listening.']}
+          title={[
+            '先让人愿意开始，再把每一步画清楚。',
+            'Make the test approachable, then show each step clearly.',
+          ]}
           intro={[
-            '一页说明可以少点几次，但第一次使用的人要边听边回想规则。把理解任务、调整音量和实际作答拆开，多几次点击，换来每一步更明确。',
-            'One page of instructions takes fewer taps, but first-time users must remember those rules while listening. Separating the introduction, volume setup and response adds a few taps and gives each screen one clear task.',
+            '我让插画占据说明和准备页面的主要位置。熟悉的人物、耳机和手机让筛查显得更亲近，减轻第一次测听的顾虑。每个阶段分别设计图示，只在需要示范动作时加提示动效，让长者用更少的阅读和推断就能完成操作。',
+            'I gave illustrations a prominent place in the instructions and setup. Familiar people, headphones and phones make a first screening feel less intimidating. I designed visuals for each stage and reserved motion for actions that benefit from a demonstration, so older adults have less to read and infer.',
           ]}
         >
           <ol className="hearing-flow">
@@ -217,19 +220,49 @@ export function HearingCaseStudy() {
               </li>
             ))}
           </ol>
+          <section className="hearing-panel">
+            <h3>{copy(['画面只指向一个动作', 'Make the intended action unmistakable'])}</h3>
+            <p>
+              {copy([
+                '我选择轮廓清楚、动作明确的画法，每张图只示范当前要做的一件事，并配同义的短句。音量页的箭头说明方向，生肖说明页的手势动画演示怎么选。即使没有看到动效，静态图和文字也要把下一步讲清楚。',
+                'I used clear outlines and recognizable gestures, pairing each illustration with a short line that names the same action. The arrow on the volume screen shows direction, and the hand animation in the zodiac guide demonstrates how to choose. The still illustration and label should communicate the next step on their own.',
+              ])}
+            </p>
+          </section>
+        </Chapter>
+        <Chapter
+          index={2}
+          copy={copy}
+          title={[
+            '生肖是提示，大字让答案一眼可辨。',
+            'Zodiac silhouettes are cues. Large labels identify the answers.',
+          ]}
+          intro={[
+            '言语测听要求长者按顺序选出听到的生肖。手机上要同时容纳 12 个大选项、已选顺序和底部操作，所以每个选项都要容易点、容易区分，也要让用户能直接核对听到的词。',
+            'The speech test asks older adults to select the zodiac names they heard, in order. On a phone, 12 large choices share space with the answer sequence and bottom controls. Each option had to be easy to tap, easy to distinguish and clear enough to verify against the word heard.',
+          ]}
+        >
           <div className="hearing-split hearing-split-reverse">
             <div>
-              <p className="hearing-kicker">{copy(['设计判断 02', 'Design decision 02'])}</p>
+              <p className="hearing-kicker">
+                {copy(['生肖选项的设计取舍', 'Design trade-offs for the zodiac choices'])}
+              </p>
               <h3>
                 {copy([
-                  '生肖可以辅助辨认，作答必须能核对',
-                  'Use illustrations as cues, not as the answer',
+                  '从完整动物插画，改成大字加剪影',
+                  'From full animal illustrations to large text and silhouettes',
                 ])}
               </h3>
               <p>
                 {copy([
-                  '言语识别测的是听到的词和顺序，不是认图。题面保留生肖名称，插画退为辅助；已选词按序留在顶部。「没听清」是独立动作，不要求用户用猜测完成。',
-                  'Speech recognition tests the words heard and their sequence, not image recognition. Keep the zodiac names as text and illustrations secondary, show selected words in order, and provide an explicit “I couldn’t hear clearly” action.',
+                  '早期我为每个生肖都画了完整的动物插画。考虑到长者在小屏和测听压力下可能难以辨别相近动物，我最终把大字作为主要识别依据，辅以区分度高的底色和淡色动物剪影。剪影保留了选项的设计感，文字用来确认答案。',
+                  'I originally drew a full illustration for each animal. Similar animals can be hard to tell apart on a small screen while concentrating on listening, so I made the large written names the primary cue. Distinct background colors and faint silhouettes keep the choices visually distinct, while the text makes the answer explicit.',
+                ])}
+              </p>
+              <p className="hearing-note">
+                {copy([
+                  '已选内容按顺序留在顶部，可核对和撤回。「没听清」单独保留，用户可以如实作答。',
+                  'Selections stay in order at the top for review or removal. A separate “I couldn’t hear clearly” action lets users report uncertainty directly.',
                 ])}
               </p>
             </div>
@@ -237,7 +270,7 @@ export function HearingCaseStudy() {
           </div>
         </Chapter>
         <Chapter
-          index={2}
+          index={3}
           copy={copy}
           title={[
             '先看懂结果，再决定下一步。',
@@ -265,17 +298,19 @@ export function HearingCaseStudy() {
           </div>
           <div className="hearing-split hearing-split-reverse">
             <div>
-              <p className="hearing-kicker">{copy(['报告之后', 'Beyond the report'])}</p>
+              <p className="hearing-kicker">
+                {copy(['给家属的听觉模拟', 'Hearing simulation for families'])}
+              </p>
               <h3>
                 {copy([
-                  '让家属先从熟悉的场景理解听损',
-                  'Give families a familiar way into the topic',
+                  '让家属听见同一个场景里的差异',
+                  'Let families hear how the same situation can sound different',
                 ])}
               </h3>
               <p>
                 {copy([
-                  '听损模拟室用买菜、做饭等日常情境解释抽象分级。把「生活场景」与「受损级别」做成两组选项，家属可以一次只改变一个条件。',
-                  'The simulator grounds abstract levels in recognizable situations, such as shopping or cooking. Separating the setting from the level of hearing loss lets families change one variable at a time.',
+                  '家属即使知道长者听不清，也很难想象在买菜、做饭时具体听到了什么。听觉模拟室把「生活场景」和「受损级别」分开，让家属固定同一个场景，切换级别亲耳比较，再和长者聊哪些日常交流最费力。',
+                  'Even when relatives know someone has trouble hearing, it can be hard to imagine what they hear while shopping or cooking. The simulator separates the setting from the level of hearing loss. Relatives can hold the setting constant, listen to the difference, and talk with the older adult about which everyday conversations take the most effort.',
                 ])}
               </p>
             </div>
@@ -283,7 +318,7 @@ export function HearingCaseStudy() {
           </div>
         </Chapter>
         <Chapter
-          index={3}
+          index={4}
           copy={copy}
           title={[
             '筛查也是人与人之间的交接。',
@@ -357,8 +392,8 @@ export function HearingCaseStudy() {
             </p>
             <h3 id="hearing-method-title">
               {copy([
-                '从完成筛查，到理解自己的听力状况',
-                'From completing a screening to understanding your hearing',
+                '从一个人完成筛查，到一家人理解听损',
+                'From individual screening to shared understanding at home',
               ])}
             </h3>
             <div className="hearing-method-limit" data-hearing-outcome>
@@ -373,11 +408,31 @@ export function HearingCaseStudy() {
               </p>
               <p>
                 {copy([
-                  '这印证了我在报告设计上的取舍：专业数据要保留，但先给通俗结论和明确的下一步，结果才能成为一次有效沟通。这也是我从项目中提炼出两组设计原则的出发点。',
-                  'That experience supported the decision behind the results screen: keep the technical data, but lead with a plain-language conclusion and a clear next step so the result can support a conversation. This is the starting point for the two sets of principles below.',
+                  '反馈让我更确定报告需要先给通俗结论和下一步。公开记录描述的是有工作人员协助的筛查，独立使用和家庭沟通的变化没有在这次活动中测量。',
+                  'That feedback supported leading with a plain-language conclusion and a next step. The public record describes assisted screening. Independent use and changes in communication at home were outside what the event measured.',
                 ])}
               </p>
             </div>
+            <section className="hearing-method-limit" aria-labelledby="hearing-family-reflection">
+              <h4 id="hearing-family-reflection">
+                {copy([
+                  '一起听，才有具体的体验可以讨论',
+                  'Shared listening gives families a starting point',
+                ])}
+              </h4>
+              <p>
+                {copy([
+                  '和长者接触时，我感受到有些人听不清，也未必愿意把自己归为「老人」，更不愿把一次测试当成对年龄的定义。家属则很难从「听力下降」四个字体会长者在日常交流中有多费力。这让我更重视用亲和的画面开启筛查，用明确的图文和可核对的选项把判断交还给长者。',
+                  'In conversations with older adults, I met people who struggled to hear but did not identify as old or want a test to define them by their age. Relatives, meanwhile, could struggle to imagine the effort everyday conversations took. That made it more important to invite people in with approachable visuals and leave decisions in their hands through clear prompts and answers they could review.',
+                ])}
+              </p>
+              <p>
+                {copy([
+                  '听觉模拟给了两边一个可以一起听、一起讨论的例子。对我来说，这是项目从个人筛查走向家庭理解的一步：长者可以说出具体哪里听得费力，家属也有了理解和回应的起点。',
+                  'The simulator gives both sides an example they can listen to and discuss together. For me, that extended the project from individual screening to shared understanding: older adults can describe when listening is difficult, and relatives have a starting point for understanding and responding.',
+                ])}
+              </p>
+            </section>
             {hearingPrincipleGroups.map(({ id, title, points }) => (
               <section className="hearing-principle-group" key={id} aria-labelledby={id}>
                 <h4 id={id}>{copy(title)}</h4>
@@ -394,8 +449,8 @@ export function HearingCaseStudy() {
             ))}
             <p className="hearing-note">
               {copy([
-                '案例素材：2022 年 AI 测听设计提案、首页访谈与产品工作稿、志愿者手册。设计检查参考 WCAG 2.1：普通文本对比度至少 4.5:1，相关操作不能只靠颜色传达状态。它是设计参照，不代表产品已做合规认证。',
-                'Case material: the 2022 hearing-test proposal, home interviews, product design files and volunteer guides. WCAG 2.1 informed checks such as 4.5:1 minimum contrast for normal text and not relying on color alone. This was a design reference, not a compliance certification.',
+                '案例素材：2022 年 AI 测听设计提案、首页访谈、Figma 界面总览与志愿者手册。设计检查参考 WCAG 2.1：普通文本对比度至少 4.5:1，相关操作不能只靠颜色传达状态。它是设计参照，不代表产品已做合规认证。',
+                'Case material: the 2022 hearing-test proposal, home-screen interviews, the Figma interface overview and the volunteer guide. WCAG 2.1 informed checks such as 4.5:1 minimum contrast for normal text and not relying on color alone. This was a design reference, not a compliance certification.',
               ])}{' '}
               <a href={sources[0][0]} target="_blank" rel="noreferrer">
                 {copy(sources[0][1])} ↗

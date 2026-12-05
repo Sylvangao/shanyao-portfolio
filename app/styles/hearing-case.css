@@ -112,6 +112,10 @@
   line-height: 1.6;
   color: var(--hearing-muted);
 }
+#hearing-index {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .hearing-chapter-body {
   grid-column: 1 / -1;
   display: grid;

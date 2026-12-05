@@ -1,8 +1,9 @@
 export type LocalCopy = readonly [zh: string, en: string];
 export const hearingSections = [
   { id: 'hearing-research', zh: '研究与首页', en: 'Research' },
-  { id: 'hearing-flow', zh: '筛查流程', en: 'Screening' },
-  { id: 'hearing-results', zh: '报告与科普', en: 'Results' },
+  { id: 'hearing-illustrations', zh: '插画与动效', en: 'Illustration' },
+  { id: 'hearing-flow', zh: '生肖辅助', en: 'Zodiac answers' },
+  { id: 'hearing-results', zh: '报告与听觉模拟', en: 'Results & simulation' },
   { id: 'hearing-impact', zh: '上线与复盘', en: 'Impact' },
 ];
 
@@ -29,24 +30,24 @@ export const screeningSteps = [
   [
     ['理解任务', 'Understand the task'],
     [
-      '先交代要测什么，再让用户决定开始。将测试依据与操作说明分层，避免在第一屏堆满规则。',
-      'Explain what is being screened before asking the user to start. Separate the test reference from operating instructions rather than leading with a wall of rules.',
+      '先用插画和短句说明要测什么，让长者知道接下来会发生什么，再决定是否开始。',
+      'Use an illustration and a short explanation to show what the test involves, so older adults know what to expect before choosing to start.',
     ],
     ['开始测试', 'Start test'],
   ],
   [
     ['完成准备', 'Set the volume'],
     [
-      '把音量准备单独放在作答前。通过图示提示用户当前操作，完成后再进入测听。',
-      'Put volume setup before the test on a dedicated screen. An illustration shows the current action; the user proceeds once ready.',
+      '把戴耳机、调音量放在正式作答前。用人物、耳机和手机画出当前动作，音量页再用箭头动效指明操作方向。',
+      'Before the test, illustrations show how to put on headphones and adjust the phone’s volume. An animated arrow on the volume screen reinforces the direction of the action.',
     ],
     ['下一步', 'Continue'],
   ],
   [
     ['听声作答', 'Listen and respond'],
     [
-      '用耳别和进度确认状态，突出「听到了」这一个主动作。文字负责定位当前步骤，声音只承担测听任务。',
-      'Show the ear and progress, with “I heard it” as the single primary action. Text orients the user; sound is reserved for the test itself.',
+      '进入正式测听后，画面收敛到当前耳别、进度和「听到了」按钮，把注意力留给声音。',
+      'During the test, the visual focus narrows to the current ear, progress and the “I heard it” button, leaving attention for listening.',
     ],
     ['听到了', 'I heard it'],
   ],
@@ -139,17 +140,17 @@ export const hearingPrincipleGroups = [
     ],
     points: [
       [
-        ['先让人看清，再让人选对', 'Make it readable, then make the choice clear'],
+        ['先让人愿意开始，再让人选对', 'Make it approachable, then make the choice clear'],
         [
-          '字号、字重、对比度和点击热区是底线。首页还要把专业名称、通俗用途和动作放在一起，让长者能分辨两种测试，而不只是看见大图标。',
-          'Type size, weight, contrast and tap targets are a baseline. Pair each test name with its plain-language purpose and a clear action so people can tell the two tests apart, not just see the icons.',
+          '亲和的画面可以让筛查更容易接近。图形负责引导注意，清楚的文字、对比度和大热区帮助长者认出并选对动作。',
+          'Approachable visuals can make screening easier to start. Illustrations direct attention, while clear labels, contrast and generous tap areas help people identify and select the right action.',
         ],
       ],
       [
         ['一屏一个主任务，不要求边做边记', 'Give each screen one job instead of relying on memory'],
         [
-          '把「理解测试、调整音量、听声作答」拆开。提示放在要操作的那一步，当前进度和主按钮给出明确预期。',
-          'Separate understanding the test, setting the volume and responding. Show each instruction at the point of use, and make the current step and next action clear.',
+          '将理解测试、调音量和听声作答拆开。提示放在需要它的那一步，动效只示范当前动作，文字与按钮始终说明下一步。',
+          'Separate understanding the test, setting the volume and responding. Show prompts at the point of use. Motion demonstrates the current action, and labels and controls make the next step clear.',
         ],
       ],
       [
@@ -184,8 +185,8 @@ export const hearingPrincipleGroups = [
           'Let users say “I couldn’t hear clearly” and review their answers',
         ],
         [
-          '言语识别要测听到的词，不要把认图或猜测变成额外要求。选过的词按顺序保留，不确定时可以明确说没听清。',
-          'Speech recognition should test the words heard, not picture recognition or guessing. Keep selected words in order and offer a direct way to report uncertainty.',
+          '言语识别中，大字明确选项，生肖剪影只作辅助。选过的词按顺序保留，不确定时可以明确说「没听清」。',
+          'In speech recognition, large labels identify the choices and zodiac silhouettes are secondary cues. Keep selected words in order and offer a direct way to say “I couldn’t hear clearly.”',
         ],
       ],
       [

@@ -547,6 +547,7 @@ try {
         if (path === 'projects/hearing-health/') {
           assert.deepEqual(state.chapterLinks, [
             '#hearing-research',
+            '#hearing-illustrations',
             '#hearing-flow',
             '#hearing-results',
             '#hearing-impact',
