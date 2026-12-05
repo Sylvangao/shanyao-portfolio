@@ -125,7 +125,10 @@ try {
         src: image?.getAttribute('src'), loaded: image?.naturalWidth, height: image?.clientHeight, width: image?.clientWidth,
         crop: image && getComputedStyle(image).objectFit,
         logo: logo && {
-          loaded: logo.naturalWidth === 327 && logo.naturalHeight === 70,
+          loaded: logo.complete && logo.naturalWidth > 0,
+          src: logo.currentSrc,
+          dimensions: [logo.naturalWidth, logo.naturalHeight],
+          ratio: parseFloat(getComputedStyle(logo).width) / parseFloat(getComputedStyle(logo).height),
           inset: [logo.offsetLeft / composition.clientWidth, logo.offsetTop / composition.clientHeight],
           height: logo.offsetHeight / composition.clientHeight,
           clearance: stack.offsetTop - stack.offsetHeight*.46 - logo.offsetTop - logo.offsetHeight,
@@ -157,6 +160,11 @@ try {
     assert(state.src.endsWith(`/cover-slides/${page}.jpeg`));
     assert.equal(state.crop, 'contain');
     assert(state.logo?.loaded, 'Launch logo loads as the original SVG');
+    const english = language === 'en';
+    const dimensions = english ? [545, 81] : [327, 70];
+    assert(state.logo.src.endsWith(english ? '/cover-logo-en.svg' : '/cover-logo.svg'));
+    assert.deepEqual(state.logo.dimensions, dimensions);
+    assert(Math.abs(state.logo.ratio - dimensions[0] / dimensions[1]) < 0.2);
     assert(state.logo.sharedComposition, 'Logo and slide deck zoom as one cover');
     assert(
       Math.abs(state.logo.inset[0] - 0.153) < 0.005 &&

@@ -29,6 +29,11 @@ const slides = [
   ['发布会场景：机器人在厨房洗碗', 'Launch illustration: a robot washing dishes'],
   ['让一个硅基智能体成为家庭的一员', 'Inviting a silicon-based intelligence into the family'],
 ] as const;
+const coverLogos = {
+  zh: { file: 'cover-logo.svg', width: 327, height: 70 },
+  en: { file: 'cover-logo-en.svg', width: 545, height: 81 },
+} as const;
+
 const total = slides.length;
 const slideId = (index: number) => String(index + 1).padStart(3, '0');
 
@@ -41,6 +46,7 @@ export function LaunchProjectStack({
   lang: 'zh' | 'en';
   basePath: string;
 }) {
+  const logo = coverLogos[lang];
   const stack = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set());
@@ -77,9 +83,9 @@ export function LaunchProjectStack({
         <div className="launch-cover-composition">
           <img
             className="launch-cover-logo"
-            src={`${basePath}/projects/robot-launch/cover-logo.svg`}
-            width="327"
-            height="70"
+            src={`${basePath}/projects/robot-launch/${logo.file}`}
+            width={logo.width}
+            height={logo.height}
             alt=""
             decoding="async"
             draggable={false}
