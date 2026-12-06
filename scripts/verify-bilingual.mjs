@@ -606,9 +606,12 @@ try {
             6,
           );
           assert.equal(await evaluate("document.querySelectorAll('.hearing-flow > li').length"), 3);
-          assert.equal(
-            await evaluate("document.querySelectorAll('.hearing-layers > li').length"),
-            3,
+          assert.deepEqual(
+            await evaluate(`['#hearing-flow', '#hearing-results'].map(id =>
+              [...document.querySelectorAll(id + ' > .hearing-paired-media [data-original-ui]')]
+                .map(screen => screen.dataset.originalUi))`),
+            [['speech'], ['report', 'simulator']],
+            label,
           );
           const takeaways = await evaluate(
             "Array.from(document.querySelectorAll('.hearing-evidence [data-takeaway]'), node => node.textContent)",

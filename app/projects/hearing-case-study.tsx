@@ -23,7 +23,6 @@ import {
   hearingSections,
   hearingIllustrationGroups,
   homeStudies,
-  reportLayers,
   homeInterviewMethod,
   homeAccessibilityReferences,
   homeDesignSynthesis,
@@ -39,31 +38,54 @@ function Chapter({
   title,
   intro,
   copy,
+  media,
   children,
 }: {
   index: number;
   title: LocalCopy;
   intro: LocalCopy;
   copy: Copy;
+  media?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const section = hearingSections[index];
+  const heading = (
+    <header className="yunji-chapter-heading">
+      <p className="yunji-eyebrow">
+        0{index + 1} / {copy([section.zh, section.en])}
+      </p>
+      <h2 id={`${section.id}-title`}>{copy(title)}</h2>
+    </header>
+  );
+  const introduction = <p>{copy(intro)}</p>;
   return (
     <section
       id={section.id}
-      className="yunji-chapter hearing-chapter"
+      className={
+        media
+          ? 'yunji-chapter hearing-chapter hearing-paired-chapter'
+          : 'yunji-chapter hearing-chapter'
+      }
       aria-labelledby={`${section.id}-title`}
     >
-      <header className="yunji-chapter-heading">
-        <p className="yunji-eyebrow">
-          0{index + 1} / {copy([section.zh, section.en])}
-        </p>
-        <h2 id={`${section.id}-title`}>{copy(title)}</h2>
-      </header>
-      <div className="yunji-copy">
-        <p>{copy(intro)}</p>
-      </div>
-      <div className="hearing-chapter-body">{children}</div>
+      {media ? (
+        <>
+          <div className="hearing-paired-copy">
+            {heading}
+            <div className="yunji-copy">
+              {introduction}
+              {children}
+            </div>
+          </div>
+          <div className="hearing-paired-media">{media}</div>
+        </>
+      ) : (
+        <>
+          {heading}
+          <div className="yunji-copy">{introduction}</div>
+          <div className="hearing-chapter-body">{children}</div>
+        </>
+      )}
     </section>
   );
 }
@@ -341,81 +363,70 @@ export function HearingCaseStudy() {
           index={2}
           copy={copy}
           title={[
-            '生肖是提示，大字让答案一眼可辨。',
-            'Zodiac silhouettes are cues. Large labels identify the answers.',
+            '大字确认答案，剪影辅助辨认',
+            'Large labels identify answers, with silhouettes as cues',
           ]}
           intro={[
-            '言语测听要求长者按顺序选出听到的生肖。手机上要同时容纳 12 个大选项、已选顺序和底部操作，所以每个选项都要容易点、容易区分，也要让用户能直接核对听到的词。',
-            'The speech test asks older adults to select the zodiac names they heard, in order. On a phone, 12 large choices share space with the answer sequence and bottom controls. Each option had to be easy to tap, easy to distinguish and clear enough to verify against the word heard.',
+            '长者需要按顺序选出听到的生肖。小屏上要放下 12 个易点的大选项，还要留出核对顺序和继续作答的空间。',
+            'Older adults choose the zodiac names they heard in order. A small screen has to fit 12 easy-to-tap options, with room to review the sequence and continue.',
           ]}
+          media={<HearingScreen screen="speech" copy={copy} />}
         >
-          <div className="hearing-split hearing-split-reverse">
-            <div>
-              <h3>
-                {copy([
-                  '从完整动物插画，改成大字加剪影',
-                  'From full animal illustrations to large text and silhouettes',
-                ])}
-              </h3>
-              <p>
-                {copy([
-                  '早期我为每个生肖都画了完整的动物插画。考虑到长者在小屏和测听压力下可能难以辨别相近动物，我最终把大字作为主要识别依据，辅以区分度高的底色和淡色动物剪影。剪影保留了选项的设计感，文字用来确认答案。',
-                  'I originally drew a full illustration for each animal. Similar animals can be hard to tell apart on a small screen while concentrating on listening, so I made the large written names the primary cue. Distinct background colors and faint silhouettes keep the choices visually distinct, while the text makes the answer explicit.',
-                ])}
-              </p>
-              <p className="hearing-note">
-                {copy([
-                  '已选内容按顺序留在顶部，可核对和撤回。「没听清」单独保留，用户可以如实作答。',
-                  'Selections stay in order at the top for review or removal. A separate “I couldn’t hear clearly” action lets users report uncertainty directly.',
-                ])}
-              </p>
-            </div>
-            <HearingScreen screen="speech" copy={copy} />
-          </div>
+          <p>
+            {copy([
+              '我把早期的完整动物插画简化成淡色剪影，配以容易区分的底色。长者可以用大字确认相近的生肖，把注意力留给正在听的词。',
+              'I simplified the original animal illustrations into faint silhouettes with distinct background colors. Large labels help older adults tell similar animals apart and stay focused on the words they hear.',
+            ])}
+          </p>
+          <p>
+            {copy([
+              '界面把作答分成三个区域：顶部保留已选顺序，中间集中排列 12 个生肖，底部处理「没听清」和「下一题」。每选一个词，答案就填进对应的位置，方便长者随时核对自己听到的先后。',
+              'The screen separates three jobs: review the answer sequence at the top, choose from the 12 zodiac names in the middle, and find “I couldn’t hear clearly” and “Next” at the bottom. Each selection fills its place in the sequence so users can check the order as they go.',
+            ])}
+          </p>
+          <p>
+            {copy([
+              '点错时，可以从上方撤回对应的一项。「没听清」也能占一个位置，长者可以保留不确定的答案，继续完成后面的题目。',
+              'If someone taps the wrong name, they can remove that choice from the sequence. “I couldn’t hear clearly” can occupy a slot too, so people can record uncertainty and continue with the rest of the test.',
+            ])}
+          </p>
         </Chapter>
         <Chapter
           index={3}
           copy={copy}
           title={[
-            '先看懂结果，再决定下一步。',
-            'Understand the result before deciding what to do next.',
+            '先看懂结果，再决定下一步',
+            'Understand the result before deciding what to do next',
           ]}
           intro={[
-            '听力图对需要细节的人有价值，但放大图表并不能替代解释。报告保留原始数据，把文字结论、日常例子和后续入口做成另一层信息，让长者与协助者都能使用。',
-            'A hearing chart is useful for people who need details, but making it bigger does not make it self-explanatory. The report keeps the underlying data and adds written results, everyday examples and follow-up options for both older adults and people helping them.',
+            '报告用文字和日常听声的例子解释左右耳的结果，也保留完整的双耳听力曲线，方便长者、家属和现场人员按需查看。',
+            'The report explains each ear’s result in plain language and uses everyday listening examples. The full hearing curves remain available to older adults, family members and facilitators who need more detail.',
           ]}
+          media={
+            <div className="hearing-result-screens">
+              <HearingScreen screen="report" framing="report" copy={copy} />
+              <HearingScreen screen="simulator" copy={copy} />
+            </div>
+          }
         >
-          <div className="hearing-split">
-            <div>
-              <h3>{copy(['同一份报告，分三层阅读', 'One report, three ways to read it'])}</h3>
-              <ol className="hearing-layers">
-                {reportLayers.map(([label, text]) => (
-                  <li key={label[1]}>
-                    <h4>{copy(label)}</h4>
-                    <p>{copy(text)}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <HearingScreen screen="report" framing="report" copy={copy} />
-          </div>
-          <div className="hearing-split hearing-split-reverse">
-            <div>
-              <h3>
-                {copy([
-                  '让家属听见同一个场景里的差异',
-                  'Let families hear how the same situation can sound different',
-                ])}
-              </h3>
-              <p>
-                {copy([
-                  '家属即使知道长者听不清，也很难想象在买菜、做饭时具体听到了什么。听觉模拟室把「生活场景」和「受损级别」分开，让家属固定同一个场景，切换级别亲耳比较，再和长者聊哪些日常交流最费力。',
-                  'Even when relatives know someone has trouble hearing, it can be hard to imagine what they hear while shopping or cooking. The simulator separates the setting from the level of hearing loss. Relatives can hold the setting constant, listen to the difference, and talk with the older adult about which everyday conversations take the most effort.',
-                ])}
-              </p>
-            </div>
-            <HearingScreen screen="simulator" copy={copy} />
-          </div>
+          <p>
+            {copy([
+              '同一份报告服务两种阅读需求。长者可以先找到「左耳正常、右耳轻度听损」这样的直白结论，再对照安静和嘈杂环境里的听声体验。家属或现场人员需要解释差异时，可以回到曲线查看左右耳在各频率的表现。',
+              'The same report supports two ways of reading. Older adults can start with a plain-language summary such as “left ear normal, mild hearing loss in the right ear” and relate it to listening in quiet and noisy places. Family members or facilitators can refer to the curves when they need to explain how the two ears differ across frequencies.',
+            ])}
+          </p>
+          <p>
+            {copy([
+              '结果旁边可以直接复测或保存。完整报告也保留了查找附近服务、继续了解听损的入口，方便长者离开筛查现场后再看，或和家人一起讨论。',
+              'Retesting and saving are available beside the result. The full report also links to nearby services and information about hearing loss, so people can revisit it after the screening or discuss it with family.',
+            ])}
+          </p>
+          <p>
+            {copy([
+              '听损模拟室把「生活场景」和「受损级别」分成两组选项。家属可以固定买菜做饭这样的场景，只切换听损级别，亲耳比较差异，再和长者聊哪些日常交流最费力。',
+              'The simulator separates the everyday setting from the level of hearing loss. Relatives can keep a setting such as shopping or cooking fixed and change just the level. Hearing the difference gives families a concrete example for talking about which conversations take the most effort.',
+            ])}
+          </p>
         </Chapter>
         <Chapter
           index={4}
@@ -425,16 +436,10 @@ export function HearingCaseStudy() {
             'Screening also means handing off to another person.',
           ]}
           intro={[
-            '志愿者手册展示了另一种使用方式：志愿者协助长者找到评估入口、完成筛查并查看结果。社区活动又多了一步，由工作人员当面解释，并为有需要的长者指引后续服务。',
-            'The volunteer guide shows an assisted use case: facilitators find the entry point, help complete the screening and review the results with older adults. Community sessions add a further step: staff explain results in person and direct people to follow-up services where appropriate.',
+            '2022 年 9 月，小程序上线，把听力筛查、科普和模拟放在同一个入口。志愿者手册记录了如何协助长者完成筛查、查看结果；在社区活动中，工作人员还会当面解释结果，并为有需要的长者指引后续服务。下面两条公开记录分别展示了服务触达和现场实践。',
+            'The Mini Program launched in September 2022, bringing hearing screening, education and simulation together. The volunteer guide shows how volunteers helped older adults complete screening and review their results. At community events, staff also explained results in person and directed people to follow-up services. The two public records below show the project’s reach and how it worked in practice.',
           ]}
         >
-          <p className="hearing-launch-note">
-            {copy([
-              '2022 年 9 月，小程序上线，把听力筛查、科普和模拟放进同一个产品。下面两条公开记录分别回答：服务触达了多少人，以及在社区现场怎么用。',
-              'The Mini Program launched in September 2022, bringing screening, education and simulation together. Two public records show how many people it reached and how it was used in a community setting.',
-            ])}
-          </p>
           <div className="hearing-evidence">
             <TiltCard as="section" className="case-detail-card">
               <span className="hearing-evidence-stat">80,000+</span>

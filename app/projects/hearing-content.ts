@@ -250,30 +250,6 @@ export const homeStudies: readonly (readonly [LocalCopy, LocalCopy])[] = [
   ],
 ];
 
-export const reportLayers: readonly (readonly [LocalCopy, LocalCopy])[] = [
-  [
-    ['先读文字结论', 'Start with the written result'],
-    [
-      '区分左右耳，用日常听声场景解释结果，而非让长者先学会读坐标和图例。',
-      'Separate left and right ear results and explain them through everyday listening situations instead of making users read axes and legends first.',
-    ],
-  ],
-  [
-    ['再看数据细节', 'Keep the data available'],
-    [
-      '双耳曲线和不同频率的信息都保留，便于长者、家属和现场人员共同查看。',
-      'Keep the curves and frequencies available for older adults, family members and facilitators to review together.',
-    ],
-  ],
-  [
-    ['接上后续行动', 'Make the next action visible'],
-    [
-      '把复测、保存结果、查找附近服务和了解听损放在报告里，降低完成筛查后重新寻找的成本。',
-      'Place retesting, saving, finding nearby services and learning about hearing loss in the report itself.',
-    ],
-  ],
-];
-
 export const hearingPrincipleGroups = [
   {
     id: 'aging-principles',

@@ -136,6 +136,9 @@
   line-height: 1.35;
 }
 
+html:has(.hearing-case) {
+  scrollbar-color: #92939b var(--paper);
+}
 .hearing-case {
   --hearing-border: #282b4619;
   --hearing-muted: #64646e;
@@ -157,18 +160,18 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-#hearing-research {
+:is(#hearing-research, #hearing-impact) {
   grid-template-columns: minmax(0, 1fr);
   row-gap: 0;
 }
-#hearing-research .yunji-chapter-heading h2 {
+:is(#hearing-research, #hearing-impact) .yunji-chapter-heading h2 {
   max-width: 36rem;
 }
-#hearing-research > .yunji-copy {
+:is(#hearing-research, #hearing-impact) > .yunji-copy {
   max-width: 48rem;
   margin-top: clamp(12px, 2vw, 24px);
 }
-#hearing-research > .hearing-chapter-body {
+:is(#hearing-research, #hearing-impact) > .hearing-chapter-body {
   margin-top: clamp(28px, 4vw, 48px);
 }
 
@@ -195,7 +198,6 @@
 .hearing-principles,
 .hearing-flow,
 .hearing-concepts,
-.hearing-layers,
 .hearing-entry ul {
   list-style: none;
   padding: 0;
@@ -278,8 +280,7 @@
   color: var(--hearing-accent);
   letter-spacing: 0.08em;
 }
-.hearing-concepts h4,
-.hearing-layers h4 {
+.hearing-concepts h4 {
   font-size: 16px;
   margin: 5px 0;
 }
@@ -470,41 +471,39 @@
   }
 }
 
-.hearing-split {
+.hearing-paired-chapter {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+.hearing-paired-copy .yunji-copy {
+  margin-top: clamp(16px, 2vw, 26px);
+}
+.hearing-paired-copy .yunji-copy p {
+  margin-bottom: 14px;
+}
+.hearing-paired-copy .yunji-copy p:last-child {
+  margin-bottom: 0;
+}
+.hearing-paired-media > .hearing-screen {
+  max-width: 224px;
+}
+.hearing-result-screens {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(28px, 7vw, 110px);
+  gap: clamp(10px, 2vw, 24px);
+  max-width: 464px;
+  margin-inline: auto;
 }
-.hearing-split > div {
-  max-width: 65ch;
-}
-.hearing-split + .hearing-split,
 .hearing-reflection {
   padding-top: clamp(20px, 3vw, 36px);
   border-top: 1px solid var(--hearing-border);
-}
-.hearing-split-reverse > :last-child {
-  grid-row: 1;
-  grid-column: 1;
-}
-.hearing-split-reverse > :first-child {
-  grid-column: 2;
-  grid-row: 1;
 }
 .hearing-flow .hearing-kicker,
 .hearing-reflection .hearing-kicker {
   margin-bottom: 8px;
   color: var(--hearing-accent);
-}
-.hearing-layers {
-  display: grid;
-  gap: 16px;
-  margin-top: 20px;
-}
-.hearing-layers li {
-  padding-left: 16px;
-  border-left: 2px solid #b7aecb;
 }
 .hearing-flow .hearing-step-action {
   margin-top: 12px;
@@ -583,12 +582,8 @@
   }
 }
 @media (max-width: 760px) {
-  .hearing-split {
+  .hearing-paired-chapter {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .hearing-split-reverse > :last-child,
-  .hearing-split-reverse > :first-child {
-    grid-area: auto;
   }
 }
 
@@ -597,9 +592,6 @@
   width: 100%;
   max-width: 292px;
   min-width: 0;
-}
-.hearing-split .hearing-screen {
-  max-width: 272px;
 }
 .hearing-screen-link {
   display: block;
@@ -622,7 +614,14 @@
   aspect-ratio: 375 / 925;
 }
 .hearing-screen-link[data-framing='report'] {
-  aspect-ratio: 282 / 690;
+  /* End after the two actions, before the next report section enters the crop. */
+  aspect-ratio: 280 / 632;
+}
+.hearing-screen-link[data-framing='report'] img {
+  /* Trim a capture-edge pixel on each side while keeping the linked original. */
+  width: calc(100% * 282 / 280);
+  max-width: none;
+  margin-inline-start: calc(-100% / 280);
 }
 .hearing-screen figcaption span {
   display: block;
@@ -688,8 +687,7 @@
   .hearing-concepts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hearing-screen,
-  .hearing-split .hearing-screen {
+  .hearing-screen {
     max-width: 245px;
   }
   .hearing-flow > li {
