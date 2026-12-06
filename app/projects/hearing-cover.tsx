@@ -11,8 +11,8 @@ function HearingArtwork({ basePath }: { basePath: string }) {
       <img
         className="hearing-cover-image"
         src={`${basePath}${coverAssets}/home-cover.webp`}
-        width="2048"
-        height="1536"
+        width="2400"
+        height="1899"
         alt=""
         decoding="async"
         draggable={false}
