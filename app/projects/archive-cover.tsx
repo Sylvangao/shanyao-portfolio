@@ -56,9 +56,10 @@ export function ArchiveCover({ slug, lang }: { slug: ArchiveSlug; lang: Language
         archiveSlug={slug}
         width={flymeArtwork.width}
         height={flymeArtwork.height}
-        slides={Object.values(flymeArtwork.sections).flatMap((images) =>
-          images.map(({ src, alt }) => ({ src, alt: alt[lang === 'zh' ? 0 : 1] })),
-        )}
+        slides={Object.values(flymeArtwork.sections).map(([{ src, alt }]) => ({
+          src,
+          alt: alt[lang === 'zh' ? 0 : 1],
+        }))}
       />
     );
   }

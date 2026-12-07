@@ -121,22 +121,6 @@ export function ContactPopover({
             setPopoverSeen(true);
             setMode((current) => (current === 'pinned' ? 'closed' : 'pinned'));
           }}
-          onPointerMove={(event) => {
-            if (variant !== 'footer' || event.pointerType === 'touch') return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            const x = ((event.clientX - rect.left) / rect.width - 0.5) * 22;
-            const y = ((event.clientY - rect.top) / rect.height - 0.5) * 22;
-            event.currentTarget.style.setProperty('--contact-x', `${x}px`);
-            event.currentTarget.style.setProperty('--contact-y', `${y}px`);
-            event.currentTarget.style.setProperty('--contact-label-x', `${x * 0.42}px`);
-            event.currentTarget.style.setProperty('--contact-label-y', `${y * 0.42}px`);
-          }}
-          onPointerLeave={(event) => {
-            event.currentTarget.style.setProperty('--contact-x', '0px');
-            event.currentTarget.style.setProperty('--contact-y', '0px');
-            event.currentTarget.style.setProperty('--contact-label-x', '0px');
-            event.currentTarget.style.setProperty('--contact-label-y', '0px');
-          }}
         >
           {variant !== 'footer' && (
             <img src={`${basePath}/icons/wechat.svg`} alt="" aria-hidden="true" />
@@ -149,9 +133,7 @@ export function ContactPopover({
               delay={variant === 'hero' ? 1100 : variant === 'footer' ? 150 : 0}
             >
               {variant === 'footer'
-                ? zh
-                  ? '联系我'
-                  : 'Get in touch'
+                ? 'WeChat: nealgao'
                 : variant === 'resume'
                   ? zh
                     ? '加我微信'
@@ -160,25 +142,6 @@ export function ContactPopover({
                     ? '聊一聊'
                     : 'Let’s talk'}
             </TextReveal>
-            {variant === 'footer' && (
-              <svg
-                data-reveal-media
-                className="footer-contact-arrow"
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4.5 15.5l11-11M5.5 4.5h10v10"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
           </span>
         </button>
         <div

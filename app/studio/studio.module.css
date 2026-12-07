@@ -558,25 +558,6 @@
   font-size: 13px;
   color: var(--muted);
 }
-.footerButton {
-  margin-left: auto;
-  align-self: center;
-  border-radius: 50%;
-  width: 126px;
-  height: 126px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: #edf3f9;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.footerButton:hover {
-  background: var(--blue);
-  color: white;
-}
 .footerBottom {
   margin-top: 70px;
   display: flex;
@@ -767,14 +748,6 @@
   }
   .footerTop p {
     font-size: 11px;
-  }
-  .footerButton {
-    width: auto;
-    height: auto;
-    border-radius: 7px;
-    padding: 13px 20px;
-    margin: 10px 0 0 60px;
-    font-size: 14px;
   }
   .footerBottom {
     margin-top: 40px;

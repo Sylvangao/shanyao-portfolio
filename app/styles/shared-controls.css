@@ -179,7 +179,7 @@
     .contact-trigger:not(.footer-contact-trigger),
     .value-card,
     .portfolio-thumb.portfolio-glass,
-    .footer-contacts a
+    .footer-contact-root .footer-contact-trigger
   ) {
   background: var(--surface-frost);
   border-color: transparent;
@@ -194,7 +194,7 @@
     .contact-trigger:not(.footer-contact-trigger):hover,
     .contact-action[data-open='true'] .contact-trigger:not(.footer-contact-trigger),
     .portfolio-card:hover .portfolio-glass,
-    .footer-contacts a:hover
+    .footer-contact-root .footer-contact-trigger:hover
   ) {
   background: rgba(248, 249, 251, 0.8);
   border-color: transparent;

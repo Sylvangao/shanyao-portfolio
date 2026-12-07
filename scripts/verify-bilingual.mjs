@@ -367,7 +367,7 @@ try {
     await evaluate(
       `document.querySelector(${JSON.stringify(selector)})?.closest('a')?.scrollIntoView({block:'center',behavior:'instant'})`,
     );
-    const expected = ['lifekit', 'lifekit-screens', 'weather', 'notes', 'maps', 'lifekit'].map(
+    const expected = ['lifekit', 'weather', 'notes', 'maps', 'lifekit'].map(
       (name) => name + '.webp',
     );
     const observed = [];
@@ -388,7 +388,7 @@ try {
     assert.deepEqual(
       observed,
       expected,
-      'Flyme starts on LifeKit and loops through all five supplied slides',
+      'Flyme starts on LifeKit and loops through the four selected slides',
     );
     assertCadence(times, 'Flyme continues its autoplay across hover and mouseout');
   }
@@ -556,6 +556,7 @@ try {
     const main = document.querySelector('main');
     if (!main) return null;
     const visibleCopy = (node) => node?.innerText?.replace(/\\s+/g, ' ').trim() || '';
+    const footer = main.querySelector(':scope > footer');
     const endNav = main.querySelector(':scope > .project-detail-return');
     const endLinks = [...(endNav?.querySelectorAll(':scope > a') || [])];
     const opposite = main.lang === 'en' ? 'zh' : 'en';
@@ -571,6 +572,11 @@ try {
           path: a.pathname, search: a.search, hash: a.hash,
           visible: a.getBoundingClientRect().height >= 44 && getComputedStyle(a).visibility === 'visible',
         })),
+      },
+      footer: footer && {
+        labels: [...footer.querySelectorAll('.footer-contact-trigger')].map(visibleCopy),
+        personalLinks: footer.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').length,
+        qr: [...footer.querySelectorAll('.wechat-qr')].map(img => img.getAttribute('src')),
       },
       hash: location.hash, body: visibleCopy(main), title: visibleCopy(main.querySelector('h1')),
       overflow: document.documentElement.scrollWidth - innerWidth,
@@ -644,6 +650,15 @@ try {
           state = await evaluate(observe);
         }
         assert(state.overflow <= 1, `${label} overflows by ${state.overflow}px`);
+        assert.deepEqual(
+          state.footer,
+          {
+            labels: ['WeChat: nealgao'],
+            personalLinks: 0,
+            qr: [prefix + 'profile/shanyao-wechat-qr.svg'],
+          },
+          `${label} footer contact`,
+        );
         if (sections[path]) {
           assert.equal(state.hash, sections[path], label);
           await evaluate(
