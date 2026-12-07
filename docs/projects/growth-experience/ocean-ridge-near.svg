@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1500" viewBox="0 0 2000 1500" fill="none"><g clip-path="url(#clip0_139_81685)"><g clip-path="url(#clip1_139_81685)"><g filter="url(#filter1_f_139_81685)">
+<path d="M605.75 536.047C649.823 502.993 674.063 450.105 702.71 443.495C744.579 434.68 762.208 476.549 782.041 450.105C817.299 408.236 843.743 372.978 876.797 388.404C905.445 399.422 923.074 432.476 949.517 425.865C978.165 417.051 1000.2 439.087 1031.05 443.495C1070.72 452.309 1105.98 419.255 1128.01 408.236C1161.07 392.811 1176.49 428.069 1196.32 428.069C1227.18 417.051 1251.42 450.105 1275.66 485.364C1297.69 516.215 1310.91 529.436 1330.75 536.047H605.75Z" fill="url(#paint1_linear_139_81685)" />
+</g>
+</g></g><defs>
+<filter id="filter1_f_139_81685" x="-171.6" y="261.4" width="2343.6" height="976.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="1.8" result="effect1_foregroundBlur_139_81685" />
+</filter>
+<linearGradient id="paint1_linear_139_81685" x1="605.75" y1="384.709" x2="605.75" y2="536.047" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CFA46B" stop-opacity="0.42" />
+<stop offset="1" stop-color="#EAD1AA" stop-opacity="0.24" />
+</linearGradient>
+<clipPath id="clip0_139_81685">
+<rect width="2000" height="1500" fill="white" />
+</clipPath>
+<clipPath id="clip1_139_81685">
+<rect width="2336.4" height="969.6" fill="white" transform="translate(-168 265)" />
+</clipPath>
+</defs>
+</svg>
