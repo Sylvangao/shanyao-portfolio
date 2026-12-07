@@ -13,8 +13,9 @@ import { SiteFooter } from '../site-footer';
 import { GlassSection } from '../glass-section';
 import { projects } from '../project-data';
 import { ProjectCard } from '../project-card';
-import { HearingHomeCover } from '../projects/hearing-cover';
-import { YunjiHomeCover } from '../projects/yunji-home-cover';
+import { ArchiveCover, ArchiveCoverBrand, isArchiveSlug } from '../projects/archive-cover';
+import { HearingHomeBrand, HearingHomeCover } from '../projects/hearing-cover';
+import { YunjiHomeBrand, YunjiHomeCover } from '../projects/yunji-home-cover';
 import { LaunchProjectStack } from '../launch-project-stack';
 
 const advantages = [
@@ -119,9 +120,12 @@ export default function WorkPage() {
             <LaunchProjectStack key={project.slug} project={project} lang={lang} basePath={basePath} />
           ) : (
             <ProjectCard key={project.slug} project={project} lang={lang} basePath={basePath}
+              brand={project.slug === 'yunji' ? <YunjiHomeBrand basePath={basePath} />
+                : project.slug === 'hearing-health' ? <HearingHomeBrand basePath={basePath} />
+                : isArchiveSlug(project.slug) ? <ArchiveCoverBrand slug={project.slug} lang={lang} /> : undefined}
               preview={project.slug === 'yunji' && project.cover ? (
                 <YunjiHomeCover basePath={basePath} cover={project.cover} />
-              ) : project.slug === 'hearing-health' ? <HearingHomeCover basePath={basePath} /> : undefined}
+              ) : project.slug === 'hearing-health' ? <HearingHomeCover basePath={basePath} /> : isArchiveSlug(project.slug) ? <ArchiveCover slug={project.slug} /> : undefined}
             />
           ))}
         </div>

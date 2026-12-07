@@ -46,16 +46,18 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  --ripple-origin-x: 52%;
+  --ripple-origin-x: 55%;
+  --ripple-origin-y: 51.5%;
   --ripple-size: 85%;
 }
 .hearing-cover-card .hearing-cover-ripples {
-  --ripple-origin-x: 58%;
+  --ripple-origin-x: 60%;
+  --ripple-origin-y: 51%;
   --ripple-size: 57%;
 }
 .hearing-cover-ripples > span {
   position: absolute;
-  top: 50%;
+  top: var(--ripple-origin-y);
   left: var(--ripple-origin-x);
   width: var(--ripple-size);
   aspect-ratio: 1;

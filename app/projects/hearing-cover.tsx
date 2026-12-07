@@ -25,24 +25,29 @@ export function HearingHomeCover({ basePath }: { basePath: string }) {
   return (
     <div className="hearing-cover-card portfolio-cover-bleed" aria-hidden="true">
       <HearingArtwork basePath={basePath} />
-      <div className="project-cover-brand hearing-home-brand">
-        <img
-          className="hearing-home-product-logo"
-          src={`${basePath}${coverAssets}/hearing-health-logo.svg`}
-          width="820"
-          height="135"
-          alt=""
-          decoding="async"
-        />
-        <img
-          className="hearing-home-ssv-logo"
-          src={`${basePath}${coverAssets}/tencent-ssv-logo.svg`}
-          width="304"
-          height="75"
-          alt=""
-          decoding="async"
-        />
-      </div>
+    </div>
+  );
+}
+
+export function HearingHomeBrand({ basePath }: { basePath: string }) {
+  return (
+    <div className="project-cover-brand hearing-home-brand">
+      <img
+        className="hearing-home-product-logo"
+        src={`${basePath}${coverAssets}/hearing-health-logo.svg`}
+        width="820"
+        height="135"
+        alt=""
+        decoding="async"
+      />
+      <img
+        className="hearing-home-ssv-logo"
+        src={`${basePath}${coverAssets}/tencent-ssv-logo.svg`}
+        width="304"
+        height="75"
+        alt=""
+        decoding="async"
+      />
     </div>
   );
 }

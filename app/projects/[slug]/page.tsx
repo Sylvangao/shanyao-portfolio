@@ -1,3 +1,5 @@
+import { ArchiveCaseStudy } from '../archive-case-study';
+import { isArchiveSlug } from '../archive-cover';
 import { HearingCaseStudy } from '../hearing-case-study';
 import { RobotLaunchCaseStudy } from '../robot-launch-case-study';
 import type { Metadata } from 'next';
@@ -15,6 +17,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (slug === 'yunji' || slug === 'product-experience') return <YunjiCaseStudy />;
   if (slug === 'robot-launch') return <RobotLaunchCaseStudy />;
   if (slug === 'hearing-health') return <HearingCaseStudy />;
+  if (isArchiveSlug(slug)) return <ArchiveCaseStudy slug={slug} />;
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
   return <ProjectDetailClient project={project} />;

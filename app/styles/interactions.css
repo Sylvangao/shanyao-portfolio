@@ -548,6 +548,23 @@ html[data-preview-theme='dark'] .project-tag {
   pointer-events: none;
 }
 
+.project-fixed-brand {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-fixed-brand > :is(.launch-cover-logo, .project-cover-brand) {
+    /* Match the resting 1.25× composition without inheriting its transforms. */
+    left: 6.625%;
+    top: 7.625%;
+    height: 5.625%;
+  }
+}
+
 .project-cover-brand {
   z-index: 2;
   display: flex;

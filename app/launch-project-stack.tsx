@@ -79,17 +79,19 @@ export function LaunchProjectStack({
       project={project}
       lang={lang}
       basePath={basePath}
+      brand={
+        <img
+          className="launch-cover-logo"
+          src={`${basePath}/projects/robot-launch/${logo.file}`}
+          width={logo.width}
+          height={logo.height}
+          alt=""
+          decoding="async"
+          draggable={false}
+        />
+      }
       preview={
         <div className="launch-cover-composition">
-          <img
-            className="launch-cover-logo"
-            src={`${basePath}/projects/robot-launch/${logo.file}`}
-            width={logo.width}
-            height={logo.height}
-            alt=""
-            decoding="async"
-            draggable={false}
-          />
           <div
             className="launch-cover-stack"
             ref={stack}

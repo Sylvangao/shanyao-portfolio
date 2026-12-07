@@ -1,3 +1,5 @@
+import { archiveCases } from './projects/archive-content';
+
 export type Project = {
   slug: string;
   en: string;
@@ -57,46 +59,14 @@ export const projects: readonly Project[] = [
     ],
     tone: 'green',
   },
-  {
-    slug: 'digital-service',
-    en: 'Digital service',
-    zh: '数字化服务',
-    labels: [
-      ['Website', '网站'],
-      ['Product', '产品设计'],
-    ],
-    tone: 'green',
-  },
-  {
-    slug: 'enterprise-product',
-    en: 'Enterprise product',
-    zh: '企业产品',
-    labels: [
-      ['SaaS', 'SaaS'],
-      ['Enterprise', '企业服务'],
-      ['Design system', '设计系统'],
-    ],
-    tone: 'violet',
-  },
-  {
-    slug: 'growth-experience',
-    en: 'Growth experience',
-    zh: '增长体验',
-    labels: [
-      ['Product', '产品设计'],
-      ['Growth', '增长'],
-    ],
-    tone: 'amber',
-  },
-  {
-    slug: 'ai-product',
-    en: 'AI product',
-    zh: 'AI 产品',
-    labels: [
-      ['AI', 'AI'],
-      ['Product', '产品设计'],
-      ['SaaS', 'SaaS'],
-    ],
-    tone: 'cyan',
-  },
+  ...archiveCases.map(({ slug, title, company, period, labels, tone }): Project => ({
+    slug,
+    en: title[1],
+    zh: title[0],
+    company: company[1],
+    companyZh: company[0],
+    period,
+    tone,
+    labels: labels.map(([zh, en]) => [en, zh]),
+  })),
 ] as const;

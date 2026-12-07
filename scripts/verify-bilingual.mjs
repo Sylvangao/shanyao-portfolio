@@ -15,12 +15,14 @@ const paths = [
   ['projects/product-experience/', 'Key decision', '关键决策'],
   ['projects/robot-launch/', 'Design decisions', '关键设计判断'],
   ['projects/hearing-health/', 'Research', '研究与首页'],
-  ['projects/digital-service/', 'Digital service', '数字化服务'],
-  ['projects/enterprise-product/', 'Enterprise product', '企业产品'],
-  ['projects/growth-experience/', 'Growth experience', '增长体验'],
-  ['projects/ai-product/', 'AI product', 'AI 产品'],
+  ['projects/growth-experience/', 'Zhihu Yanxuan Membership', '知乎盐选会员'],
+  ['projects/zhihu-7-8/', 'Zhihu 7.0 / 8.0', '知乎 7.0 / 8.0'],
+  ['projects/flyme-archive/', 'Early Flyme Work', '魅族 Flyme 早期作品'],
 ];
 const sections = {
+  'projects/growth-experience/': '#bookshelf',
+  'projects/zhihu-7-8/': '#onboarding',
+  'projects/flyme-archive/': '#retrospective',
   'projects/robot-launch/': '#launch-expression',
   'projects/hearing-health/': '#hearing-flow',
   'projects/yunji/': '#navigation',
@@ -114,7 +116,7 @@ try {
     evaluate(`(() => {
       const stack = document.querySelector('.launch-cover-stack');
       if (!stack) return null;
-      const logo = stack.parentElement.querySelector('.launch-cover-logo');
+      const logo = stack.closest('a').querySelector('.launch-cover-logo');
       const composition = stack.parentElement;
       const image = stack.querySelector('.stack-card[data-top] img');
       const backs = [...stack.querySelectorAll('.stack-card:not([data-top], [data-departing]) .stack-card-content')];
@@ -132,7 +134,7 @@ try {
           inset: [logo.offsetLeft / composition.clientWidth, logo.offsetTop / composition.clientHeight],
           height: logo.offsetHeight / composition.clientHeight,
           clearance: stack.offsetTop - stack.offsetHeight*.46 - logo.offsetTop - logo.offsetHeight,
-          sharedComposition: composition.classList.contains('launch-cover-composition'),
+          fixed: logo.parentElement.parentElement === card && !composition.contains(logo),
         },
         backs: backs.map(el => getComputedStyle(el).backgroundColor),
         rearOpacity: backs.map(el => el.querySelector('img') ? Number(getComputedStyle(el.querySelector('img')).opacity) : 0),
@@ -165,13 +167,13 @@ try {
     assert(state.logo.src.endsWith(english ? '/cover-logo-en.svg' : '/cover-logo.svg'));
     assert.deepEqual(state.logo.dimensions, dimensions);
     assert(Math.abs(state.logo.ratio - dimensions[0] / dimensions[1]) < 0.2);
-    assert(state.logo.sharedComposition, 'Logo and slide deck zoom as one cover');
+    assert(state.logo.fixed, 'Logo is outside the slide and tilt layers');
     assert(
-      Math.abs(state.logo.inset[0] - 0.153) < 0.005 &&
-        Math.abs(state.logo.inset[1] - 0.161) < 0.005,
+      Math.abs(state.logo.inset[0] - 0.06625) < 0.005 &&
+        Math.abs(state.logo.inset[1] - 0.07625) < 0.005,
       'Logo in matching upper-left position',
     );
-    assert(Math.abs(state.logo.height - 0.045) < 0.006, 'Logo matches Yunji visual height');
+    assert(Math.abs(state.logo.height - 0.05625) < 0.006, 'Logo matches Yunji visual height');
     assert(state.logo.clearance > 12, 'Logo does not overlap the slide stack');
     assert.equal(state.controls, 0, 'No manual carousel controls');
     const link = new URL(state.link);
@@ -739,7 +741,10 @@ try {
     if (!el || !card) return null;
     const { transform, transitionDuration, transitionTimingFunction } = getComputedStyle(el);
     const { x, y, width, height } = card.getBoundingClientRect();
+    const logo = card.querySelector(':scope > .project-fixed-brand > *');
+    const box = logo?.getBoundingClientRect();
     return {
+      mark: box && [box.x, box.y, box.width, box.height],
       scale: new DOMMatrixReadOnly(transform === 'none' ? '' : transform).a,
       duration: transitionDuration, easing: transitionTimingFunction,
       mouse: [x + width / 2, y + height / 2],
@@ -751,6 +756,9 @@ try {
     '.yunji-home-cover',
     '.launch-cover-composition',
     '.hearing-cover-card',
+    '[data-archive-cover="growth-experience"]',
+    '[data-archive-cover="zhihu-7-8"]',
+    '[data-archive-cover="flyme-archive"]',
   ]) {
     await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
     for (let attempt = 0; attempt < 45 && !(await zoomState(selector)); attempt++) await sleep(100);
@@ -769,6 +777,10 @@ try {
     const hover = await zoomState(selector);
     assert(Math.abs(hover.scale - 1) < 0.01, selector + ' hover zoom');
     assert(Math.abs(hover.outer - 1.015) < 0.003, selector + ' outer spring zoom');
+    assert(
+      rest.mark?.every((value, index) => Math.abs(value - hover.mark[index]) < 0.5),
+      selector + ' logo stays fixed during hover',
+    );
     const signature = [rest.duration, rest.easing];
     if (reference) assert.deepEqual(signature, reference, 'Identical timing and easing');
     reference = signature;

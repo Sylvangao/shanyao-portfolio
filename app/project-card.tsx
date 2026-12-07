@@ -12,11 +12,13 @@ export function ProjectCard({
   lang,
   basePath,
   preview,
+  brand,
 }: {
   project: Project;
   lang: 'en' | 'zh';
   basePath: string;
   preview?: ReactNode;
+  brand?: ReactNode;
 }) {
   const shadowId = `project-shadow-${useId().replace(/:/g, '')}`;
   const root = useRef<HTMLAnchorElement>(null);
@@ -119,6 +121,11 @@ export function ProjectCard({
           ))}
         </div>
       </div>
+      {brand && (
+        <div className="project-fixed-brand" aria-hidden="true">
+          {brand}
+        </div>
+      )}
     </a>
   );
 }
