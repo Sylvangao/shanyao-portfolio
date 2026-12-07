@@ -114,9 +114,9 @@ export function RobotLaunchCaseStudy() {
       </ProjectCaseHero>
       <figure className="yunji-width launch-stage">
         <img
-          src={`${basePath}/projects/robot-launch/launch-stage.webp`}
-          width="2160"
-          height="1440"
+          src={`${basePath}/projects/robot-launch/launch-stage-retouched.webp`}
+          width="1536"
+          height="1024"
           alt={
             zh
               ? '一个家庭成员的诞生发布会现场，演讲者与主屏幕'

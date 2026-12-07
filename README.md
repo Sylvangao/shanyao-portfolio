@@ -17,7 +17,8 @@ A static Next.js portfolio published to GitHub Pages from `main:/docs`.
 Commit source changes, then run `npm run deploy`. This checks the source, builds,
 verifies exported local assets and links, backs up the previous `docs/` under ignored `work/deploy-backups/`, copies the
 export, commits only generated `docs/`, pushes `main`, and waits for the matching
-GitHub Pages deployment. Git authentication and GitHub CLI authentication must
+GitHub Pages deployment for that commit. It then checks bilingual routes and key cover images
+on the public site before reporting success. Git authentication and GitHub CLI authentication must
 already be available. Source changes are never automatically staged by the deploy
 command. A failed check/build does not replace the currently published files.
 
@@ -33,7 +34,9 @@ For preparing output without publishing, use `npm run build && npm run prepare:p
 
 - Edit English and Chinese copy together, including titles, chapter labels, captions, links, and dates. Keep one shared structure and the same source artwork in both languages.
 - After a build, run `npm run check:bilingual`. It opens every public route in both languages at desktop and mobile widths, compares section and media order, and checks that the language control keeps the current case and section. Set `CHROME_BIN` if Chrome or Chromium is not installed at its standard location.
-- The deployment script runs that browser check before publishing. A final editorial pass still needs to compare the meaning of both versions; matching page structure cannot prove translation accuracy.
+- For quick iteration after a build, run `npm run check:bilingual -- --route projects/hearing-health/`. Repeat `--route` to select multiple pages. Scoped runs check both languages and widths for those pages. Run the full suite for release and for the separate cover-hover, playback, and language-switch interaction checks.
+- To retry public verification after Pages has deployed, run `PORTFOLIO_URL=https://sylvangao.github.io/shanyao-portfolio/ npm run check:bilingual`. Public verification checks pages and key images. Timing-sensitive interaction checks run on the local export before deployment.
+- A final editorial pass still needs to compare the meaning of both versions. The browser check compares structure and checks selected copy.
 
 ## Code ownership
 

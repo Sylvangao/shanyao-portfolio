@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 
 const paths = [
   ['', 'Why me', '为什么是我'],
@@ -19,6 +20,19 @@ const paths = [
   ['projects/zhihu-7-8/', 'Zhihu 7.0 / 8.0', '知乎 7.0 / 8.0'],
   ['projects/flyme-archive/', 'Early Flyme Work', '魅族 Flyme 早期作品'],
 ];
+const { values } = parseArgs({
+  options: { route: { type: 'string', multiple: true } },
+});
+const requestedRoutes = (values.route ?? []).map((route) => route.replace(/^\/+|\/+$/g, ''));
+for (const route of requestedRoutes) {
+  assert(
+    paths.some(([path]) => path.replace(/\/$/, '') === route),
+    `Unknown route: /${route}`,
+  );
+}
+const selectedPaths = requestedRoutes.length
+  ? paths.filter(([path]) => requestedRoutes.includes(path.replace(/\/$/, '')))
+  : paths;
 const sections = {
   'projects/growth-experience/': '#bookshelf',
   'projects/zhihu-7-8/': '#onboarding',
@@ -46,22 +60,37 @@ const mime = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
 };
-const server = createServer(async (req, res) => {
-  try {
-    const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    if (!path.startsWith(prefix)) throw new Error('Unexpected base path');
-    const local = path.slice(prefix.length);
-    const file = resolve(output, local + (path.endsWith('/') ? 'index.html' : ''));
-    if (!file.startsWith(output + '/')) throw new Error('Unexpected path');
-    const content = await readFile(file);
-    res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
-    res.end(content);
-  } catch {
-    res.writeHead(404).end();
-  }
-});
-await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
-const root = process.env.PORTFOLIO_URL || `http://127.0.0.1:${server.address().port}${prefix}`;
+const liveUrl = process.env.PORTFOLIO_URL;
+const liveRoot = liveUrl ? new URL(liveUrl) : null;
+if (liveRoot) {
+  assert(['http:', 'https:'].includes(liveRoot.protocol), 'PORTFOLIO_URL must use HTTP(S).');
+  liveRoot.pathname = liveRoot.pathname.replace(/\/*$/, '/');
+  liveRoot.search = '';
+  liveRoot.hash = '';
+} else {
+  assert(
+    existsSync(join(output, 'work', 'index.html')),
+    'Run npm run build before local verification.',
+  );
+}
+const server = liveRoot
+  ? null
+  : createServer(async (req, res) => {
+      try {
+        const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+        if (!path.startsWith(prefix)) throw new Error('Unexpected base path');
+        const local = path.slice(prefix.length);
+        const file = resolve(output, local + (path.endsWith('/') ? 'index.html' : ''));
+        if (!file.startsWith(output + '/')) throw new Error('Unexpected path');
+        const content = await readFile(file);
+        res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
+        res.end(content);
+      } catch {
+        res.writeHead(404).end();
+      }
+    });
+if (server) await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
+const root = liveRoot?.href ?? `http://127.0.0.1:${server.address().port}${prefix}`;
 const profile = await mkdtemp(join(tmpdir(), 'portfolio-bilingual-'));
 const chrome = spawn(
   chromePath,
@@ -77,6 +106,7 @@ const chrome = spawn(
 );
 const sleep = (ms) => new Promise((ready) => setTimeout(ready, ms));
 let ws;
+let context = 'starting Chrome';
 try {
   let port;
   for (let i = 0; i < 60 && !port; i++) {
@@ -103,14 +133,30 @@ try {
   };
   async function call(method, params = {}) {
     const id = ++sequence;
-    const reply = new Promise((done) => pending.set(id, done));
-    ws.send(JSON.stringify({ id, method, params }));
-    const response = await reply;
-    if (response.error) throw new Error(JSON.stringify(response.error));
-    return response.result;
+    let timer;
+    try {
+      const reply = new Promise((done, reject) => {
+        pending.set(id, done);
+        timer = setTimeout(() => reject(new Error(`${method} timed out after 15 seconds`)), 15000);
+      });
+      ws.send(JSON.stringify({ id, method, params }));
+      const response = await reply;
+      if (response.error) throw new Error(`${method}: ${response.error.message}`);
+      return response.result;
+    } finally {
+      clearTimeout(timer);
+      pending.delete(id);
+    }
   }
   async function evaluate(expression) {
-    return (await call('Runtime.evaluate', { expression, returnByValue: true })).result?.value;
+    const { result, exceptionDetails } = await call('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+    });
+    if (exceptionDetails)
+      throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result?.value;
   }
   const coverState = () =>
     evaluate(`(() => {
@@ -502,10 +548,11 @@ try {
     await call('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
     });
-    for (const [path, en, zh] of paths) {
+    for (const [path, en, zh] of selectedPaths) {
       const snapshots = [];
       for (const language of ['en', 'zh']) {
         const target = new URL(`${path}?lang=${language}${sections[path] || ''}`, root);
+        context = `${target.href} at ${width}px`;
         if (language === 'zh' && sections[path]) {
           await evaluate(
             `document.querySelector('.header-case-language [data-site-lang=zh]')?.click()`,
@@ -582,6 +629,28 @@ try {
           );
         }
         if (path === 'work/') {
+          if (liveRoot && width === 1440) {
+            const covers = await evaluate(`(async () => {
+              const images = [...document.querySelectorAll(
+                '.hearing-cover-card .hearing-cover-image, [data-archive-cover] img'
+              )];
+              const sources = [...new Map(images.map((image) => [image.src, image])).values()];
+              return Promise.all(sources.map(async (image) => {
+                image.loading = 'eager';
+                return { url: image.src, loaded: await image.decode().then(() => true, () => false) };
+              }));
+            })()`);
+            assert.equal(
+              covers.length,
+              4,
+              `${label} expected the hearing and three archive covers`,
+            );
+            assert.deepEqual(
+              covers.filter(({ loaded }) => !loaded),
+              [],
+              `${label} broken covers`,
+            );
+          }
           const casePaths = await evaluate(
             "Array.from(document.querySelectorAll('.portfolio-grid > a'), a => a.pathname)",
           );
@@ -724,18 +793,20 @@ try {
       console.log(`Bilingual: ${path || '/ → work/'} at ${width}px`);
     }
   }
-  await call('Emulation.setDeviceMetricsOverride', {
-    width: 1440,
-    height: 900,
-    deviceScaleFactor: 1,
-    mobile: false,
-  });
-  await call('Emulation.setEmulatedMedia', {
-    features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
-  });
-  await call('Page.navigate', { url: new URL('work/?lang=en', root).href });
-  const zoomState = (selector) =>
-    evaluate(`(() => {
+  async function verifyInteractions() {
+    context = `${new URL('work/?lang=en', root).href} at 1440px — cover hover and playback`;
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    });
+    await call('Page.navigate', { url: new URL('work/?lang=en', root).href });
+    const zoomState = (selector) =>
+      evaluate(`(() => {
     const el = document.querySelector(${JSON.stringify(selector)});
     const card = el?.closest('a');
     if (!el || !card) return null;
@@ -749,52 +820,96 @@ try {
       duration: transitionDuration, easing: transitionTimingFunction,
       mouse: [x + width / 2, y + height / 2],
       outer: Number(card.style.getPropertyValue('--project-hover-scale')) || 1,
+      motionReady: card.style.getPropertyValue('--card-shift') !== '',
     };
   })()`);
-  let reference;
-  for (const selector of [
-    '.yunji-home-cover',
-    '.launch-cover-composition',
-    '.hearing-cover-card',
-    '[data-archive-cover="growth-experience"]',
-    '[data-archive-cover="zhihu-7-8"]',
-    '[data-archive-cover="flyme-archive"]',
-  ]) {
-    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
-    for (let attempt = 0; attempt < 45 && !(await zoomState(selector)); attempt++) await sleep(100);
-    await evaluate(
-      `document.querySelector(${JSON.stringify(selector)})?.closest('a')?.scrollIntoView({block:'center',behavior:'instant'})`,
-    );
-    await sleep(760);
-    const rest = await zoomState(selector);
-    assert(
-      rest && Math.abs(rest.scale - 1.25) < 0.01,
-      selector + ' resting zoom: ' + JSON.stringify(rest),
-    );
-    const [x, y] = rest.mouse;
-    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
-    await sleep(900);
-    const hover = await zoomState(selector);
-    assert(Math.abs(hover.scale - 1) < 0.01, selector + ' hover zoom');
-    assert(Math.abs(hover.outer - 1.015) < 0.003, selector + ' outer spring zoom');
-    assert(
-      rest.mark?.every((value, index) => Math.abs(value - hover.mark[index]) < 0.5),
-      selector + ' logo stays fixed during hover',
-    );
-    const signature = [rest.duration, rest.easing];
-    if (reference) assert.deepEqual(signature, reference, 'Identical timing and easing');
-    reference = signature;
+    async function waitForZoom(selector, matches, label) {
+      let state;
+      for (let attempt = 0; attempt < 55; attempt++) {
+        state = await zoomState(selector);
+        if (state && matches(state)) return state;
+        await sleep(80);
+      }
+      assert.fail(`${selector} ${label}, last state: ${JSON.stringify(state)}`);
+    }
+    let reference;
+    for (const selector of [
+      '.yunji-home-cover',
+      '.launch-cover-composition',
+      '.hearing-cover-card',
+      '[data-archive-cover="growth-experience"]',
+      '[data-archive-cover="zhihu-7-8"]',
+      '[data-archive-cover="flyme-archive"]',
+    ]) {
+      await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
+      await waitForZoom(selector, (state) => state.mark, 'cover and mark ready');
+      await evaluate('document.fonts.ready.then(() => true)');
+      await evaluate(
+        `document.querySelector(${JSON.stringify(selector)})?.closest('a')?.scrollIntoView({block:'center',behavior:'instant'})`,
+      );
+      // Scrolling updates the card's parallax position and resets pointer tilt.
+      let previousMark;
+      let steadySamples = 0;
+      const rest = await waitForZoom(
+        selector,
+        (state) => {
+          if (
+            !state.motionReady ||
+            !state.mark ||
+            Math.abs(state.scale - 1.25) >= 0.01 ||
+            Math.abs(state.outer - 1) >= 0.003
+          ) {
+            steadySamples = 0;
+            previousMark = undefined;
+            return false;
+          }
+          const stable = previousMark?.every(
+            (value, index) => Math.abs(value - state.mark[index]) < 0.1,
+          );
+          steadySamples = stable ? steadySamples + 1 : 0;
+          previousMark = state.mark;
+          return steadySamples >= 2;
+        },
+        'expected resting scale 1.25, outer scale 1 and settled scroll position',
+      );
+      const [x, y] = rest.mouse;
+      await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      await waitForZoom(
+        selector,
+        (state) =>
+          state.mark &&
+          Math.abs(state.scale - 1) < 0.01 &&
+          Math.abs(state.outer - 1.015) < 0.003 &&
+          rest.mark.every((value, index) => Math.abs(value - state.mark[index]) < 0.5),
+        `expected hovered scale 1, outer scale 1.015 and fixed mark ${JSON.stringify(rest.mark)}`,
+      );
+      const signature = [rest.duration, rest.easing];
+      if (reference) assert.deepEqual(signature, reference, 'Identical timing and easing');
+      reference = signature;
+    }
+    console.log('Home project cards: matched the Yunji cover zoom and outer-card spring.');
+    await measureDribbble();
+    await checkContinuousPlayback();
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    });
+    await checkContinuousPlayback('zh', 5);
+    console.log('Launch preview still changes slides in reduced-motion mode.');
+    context = 'Hearing Health in-page language switch';
+    await verifyCaseLanguageSwitch();
+    context = 'Robot Launch in-page language switch';
+    await verifyCaseLanguageSwitch('robot-launch', '#launch-reflection');
   }
-  console.log('Home project cards: matched the Yunji cover zoom and outer-card spring.');
-  await measureDribbble();
-  await checkContinuousPlayback();
-  await call('Emulation.setEmulatedMedia', {
-    features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
-  });
-  await checkContinuousPlayback('zh', 5);
-  console.log('Launch preview still changes slides in reduced-motion mode.');
-  await verifyCaseLanguageSwitch();
-  await verifyCaseLanguageSwitch('robot-launch', '#launch-reflection');
+  if (liveRoot) {
+    console.log(
+      'Public route and asset checks passed. Animation timing is checked on the local export.',
+    );
+  } else if (requestedRoutes.length === 0) {
+    await verifyInteractions();
+  }
+} catch (error) {
+  console.error(`Browser verification failed: ${context}`);
+  throw error;
 } finally {
   ws?.close();
   chrome.kill();
@@ -802,7 +917,7 @@ try {
     if (chrome.exitCode !== null || chrome.signalCode !== null) done();
     else chrome.once('exit', done);
   });
-  server.closeAllConnections();
-  server.close();
+  server?.closeAllConnections();
+  server?.close();
   await rm(profile, { recursive: true, force: true });
 }
