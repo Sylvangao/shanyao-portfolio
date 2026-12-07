@@ -14,8 +14,14 @@ for (const page of ['work', 'resume']) {
 }
 let checked = 0;
 for (const file of walk(root).filter((path) => path.endsWith('.html'))) {
-  for (const match of readFileSync(file, 'utf8').matchAll(/(?:src|href)="([^"]+)"/g)) {
-    const reference = match[1];
+  const html = readFileSync(file, 'utf8');
+  const references = [
+    ...Array.from(html.matchAll(/(?:src|href)="([^"]+)"/g), (match) => match[1]),
+    ...Array.from(html.matchAll(/srcset="([^"]+)"/gi), (match) =>
+      match[1].split(',').map((candidate) => candidate.trim().split(/\s+/)[0]),
+    ).flat(),
+  ];
+  for (const reference of references) {
     if (/^(?:[a-z]+:|\/\/|#)/i.test(reference)) continue;
     const pathname = decodeURIComponent(reference.split(/[?#]/)[0]);
     if (!pathname) continue;

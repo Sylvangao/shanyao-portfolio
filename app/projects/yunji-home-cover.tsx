@@ -1,7 +1,16 @@
+import { imageSizes, responsiveImage } from '../responsive-image';
 export function YunjiHomeCover({ cover, basePath }: { cover: string; basePath: string }) {
   return (
     <div className="yunji-home-cover portfolio-cover-bleed" aria-hidden="true">
-      <img src={`${basePath}${cover}`} alt="" width="4000" height="3000" loading="lazy" />
+      <img
+        src={`${basePath}${cover}`}
+        {...responsiveImage(`${basePath}${cover}`, imageSizes.card)}
+        alt=""
+        width="4000"
+        height="3000"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   );
 }

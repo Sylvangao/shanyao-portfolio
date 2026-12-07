@@ -170,7 +170,7 @@ try {
       const rect = card.getBoundingClientRect();
       return {
         page: stack.dataset.slide, rotating: stack.dataset.rotating, debug: {...stack.dataset}, target: document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)?.className, nativeHover: card.matches(':hover'), next: [...stack.querySelectorAll('img')].map(img=>[img.getAttribute('src'),img.complete,img.naturalWidth]),
-        src: image?.getAttribute('src'), loaded: image?.naturalWidth, height: image?.clientHeight, width: image?.clientWidth,
+        src: image?.getAttribute('src'), currentSrc: image?.currentSrc, loaded: image?.naturalWidth, height: image?.clientHeight, width: image?.clientWidth,
         crop: image && getComputedStyle(image).objectFit,
         logo: logo && {
           loaded: logo.complete && logo.naturalWidth > 0,
@@ -199,7 +199,10 @@ try {
   }
   function assertCover(state, language, page) {
     assert.equal(state.page, page);
-    assert.equal(state.loaded, 2048);
+    assert(
+      state.loaded > 0 && state.currentSrc.includes('/responsive/'),
+      'Launch cover uses the loaded CDN-sized WebP',
+    );
     assert(state.height > 45, 'The slide has a visible rendered height');
     assert(
       Math.abs(state.width - (state.height * 2048) / 871) <= 2,
@@ -236,7 +239,7 @@ try {
       `document.querySelector('.launch-cover-stack')?.closest('a')?.scrollIntoView({ block: 'center' })`,
     );
     const state = await waitForCover(
-      (cover) => cover.loaded === 2048 && cover.logo?.loaded,
+      (cover) => cover.loaded > 0 && cover.logo?.loaded,
       'First slide loaded',
     );
     assertCover(state, language, state.page);
@@ -298,7 +301,7 @@ try {
       `document.querySelector('.launch-cover-stack')?.closest('a')?.scrollIntoView({block:'center',behavior:'instant'})`,
     );
     const initial = await waitForCover(
-      (cover) => cover.rotating === 'true' && cover.loaded === 2048 && cover.logo?.loaded,
+      (cover) => cover.rotating === 'true' && cover.loaded > 0 && cover.logo?.loaded,
       'Playback starts without hover',
     );
     assert(!initial.nativeHover, 'Pointer starts outside the cover');
@@ -357,8 +360,8 @@ try {
       const { x, y, width, height } = card.getBoundingClientRect();
       return {
         active: stack.dataset.rotating === 'true',
-        slide: slide?.currentSrc.split('/').at(-1),
-        ready: slide?.complete && slide.naturalWidth === 2880 && logo?.naturalWidth === 440,
+        slide: slide?.getAttribute('src')?.split('/').at(-1),
+        ready: slide?.complete && slide.naturalWidth > 0 && logo?.naturalWidth === 440,
         fitted: slide && Math.abs(slide.clientWidth - slide.clientHeight * 1.6) < 2,
         pointer: [x + width / 2, y + height / 2],
       };
@@ -825,6 +828,16 @@ try {
               `${label}: equal phone margins ${checkoutMargins}`,
             );
           }
+          const storeArtwork = await evaluate(`(() => {
+            const images=[...document.querySelectorAll('.yanxuan-store-art figure:nth-child(n+2) img')];
+            return images.map(img=>{const box=img.getBoundingClientRect();return [box.width,box.height]});
+          })()`);
+          assert(
+            storeArtwork.length === 2 &&
+              Math.abs(storeArtwork[0][1] - storeArtwork[1][1]) < 1.5 &&
+              storeArtwork[0][0] < storeArtwork[1][0],
+            `${label}: store art matches height, not width: ${JSON.stringify(storeArtwork)}`,
+          );
           assert.deepEqual(
             yanxuan,
             {

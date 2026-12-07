@@ -1,3 +1,4 @@
+import { imageSizes, responsiveImage } from '../responsive-image';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { OverlayScrollArea } from '../components/overlay-scroll-area';
 import { TiltCard } from '../components/tilt-card';
@@ -29,9 +30,16 @@ function Figure({
   className?: string;
   showCaption?: boolean;
 }) {
+  const source = src ?? `${media}/figma-${name}.webp`;
   return (
     <figure className={`yanxuan-figure ${className}`}>
-      <img src={src ?? `${media}/figma-${name}.webp`} loading="lazy" decoding="async" alt={alt} />
+      <img
+        src={source}
+        {...responsiveImage(source, imageSizes.column)}
+        loading="lazy"
+        decoding="async"
+        alt={alt}
+      />
       {showCaption && <figcaption>{alt}</figcaption>}
     </figure>
   );

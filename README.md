@@ -12,6 +12,14 @@ A static Next.js portfolio published to GitHub Pages from `main:/docs`.
 - `npm test` checks shared entrance observation, font readiness, reduced motion and scroll batching.
 - `npm run format` formats maintained source files.
 
+## Image delivery
+
+Run `node scripts/prepare-responsive-images.mjs` after updating a supported
+cover or case image. It audits public images and generates smaller WebP
+variants under `public/responsive/` plus a shared size manifest. Keep the
+full-resolution source for images that open in a separate tab. The static
+export validator checks every `srcset` link.
+
 ## Publishing
 
 Commit source changes, then run `npm run deploy`. This checks the source, builds,

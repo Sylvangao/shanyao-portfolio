@@ -1,5 +1,6 @@
 'use client';
 
+import { imageSizes, responsiveImage } from './responsive-image';
 import { useEffect, useRef, useState } from 'react';
 import Stack from './components/react-bits/stack';
 import { PREVIEW_STACK_INTERVAL_MS } from './preview-stack-timing';
@@ -70,13 +71,12 @@ export function ProjectCoverStack({
               <img
                 key={i}
                 src={src}
+                {...responsiveImage(src, imageSizes.card)}
                 width={width}
                 height={height}
                 alt={alt}
                 decoding="async"
-                loading={
-                  i === index || (inView && (i === next || i === upcoming)) ? 'eager' : 'lazy'
-                }
+                loading={inView && (i === index || i === next || i === upcoming) ? 'eager' : 'lazy'}
                 draggable={false}
                 onLoad={() => recordLoad(i)}
                 ref={(image) => {

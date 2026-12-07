@@ -1,5 +1,6 @@
 'use client';
 
+import { imageSizes, responsiveImage } from './responsive-image';
 import Stack from './components/react-bits/stack';
 import { dribbbleShots } from './dribbble-shots';
 import { attachProjectTilt } from './motion/project-tilt';
@@ -25,15 +26,27 @@ function DribbbleDeck() {
         autoplay={ready && loadedShots.has(nextIndex)}
         autoplayDelay={PREVIEW_STACK_INTERVAL_MS}
         onChange={setCurrentIndex}
-        cards={dribbbleShots.map((shot, index) => (
-          <img
-            key={shot.id}
-            src={`${basePath}${shot.src}`}
-            alt={shot.title}
-            draggable={false}
-            onLoad={() => setLoadedShots((loaded) => new Set(loaded).add(index))}
-          />
-        ))}
+        cards={dribbbleShots.map((shot, index) =>
+          (index - currentIndex + dribbbleShots.length) % dribbbleShots.length < 3 ||
+          loadedShots.has(index) ? (
+            <img
+              key={shot.id}
+              src={`${basePath}${shot.src}`}
+              {...responsiveImage(`${basePath}${shot.src}`, imageSizes.popover)}
+              alt={shot.title}
+              decoding="async"
+              draggable={false}
+              onLoad={() => setLoadedShots((loaded) => new Set(loaded).add(index))}
+              ref={(image) => {
+                if (image?.complete && image.naturalWidth) {
+                  setLoadedShots((loaded) =>
+                    loaded.has(index) ? loaded : new Set(loaded).add(index),
+                  );
+                }
+              }}
+            />
+          ) : null,
+        )}
       />
     </div>
   );
@@ -116,12 +129,6 @@ export function DribbblePreview({ zh }: { zh: boolean }) {
         }
       }}
     >
-      <link
-        rel="preload"
-        as="image"
-        href={`${basePath}${dribbbleShots[0].src}`}
-        fetchPriority="low"
-      />
       <a
         className="social-trigger"
         ref={trigger}

@@ -1,4 +1,5 @@
 'use client';
+import { imageSizes, responsiveImage } from '../responsive-image';
 import { useLanguage } from '../use-language';
 import { RevealImage } from '../reveal-image';
 import { TextReveal } from '../text-reveal';
@@ -370,6 +371,10 @@ export default function ResumePage() {
             <figure className="resume-awards-gallery">
               <RevealImage
                 src={`${base}/profile/awards-collage-optimized.png`}
+                {...responsiveImage(
+                  `${base}/profile/awards-collage-optimized.png`,
+                  imageSizes.full,
+                )}
                 alt={
                   zh
                     ? '设计分享、奖项与团队荣誉照片合集'

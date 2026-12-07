@@ -1,5 +1,6 @@
 'use client';
 
+import { imageSizes, responsiveImage } from '../responsive-image';
 import type { CSSProperties } from 'react';
 import { IconBuilding, IconCalendar, IconTools, IconUserCircle } from '@tabler/icons-react';
 import { TiltCard } from '../components/tilt-card';
@@ -71,6 +72,7 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
             <img
               key={src}
               src={src}
+              {...responsiveImage(src, artwork.length === 1 ? imageSizes.full : imageSizes.column)}
               alt={copy(alt)}
               width={flymeArtwork.width}
               height={flymeArtwork.height}
@@ -87,7 +89,13 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
             return (
               <figure className="yunji-figure" key={name}>
                 <a href={src} target="_blank" rel="noreferrer">
-                  <img src={src} alt={copy(caption)} loading="lazy" decoding="async" />
+                  <img
+                    src={src}
+                    {...responsiveImage(src, imageSizes.column)}
+                    alt={copy(caption)}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </a>
                 <figcaption>{copy(caption)}</figcaption>
               </figure>
@@ -183,6 +191,7 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
         <div className="yunji-width archive-hero-art flyme-hero-art">
           <img
             src={flymeArtwork.hero}
+            {...responsiveImage(flymeArtwork.hero, imageSizes.full)}
             alt={copy(project.coverAlt)}
             width={flymeArtwork.width}
             height={flymeArtwork.height}

@@ -1,5 +1,6 @@
 'use client';
 
+import { imageSizes, responsiveImage } from '../responsive-image';
 import { IconUser, IconTools, IconUsers, IconCalendar } from '@tabler/icons-react';
 import { OverlayScrollArea } from '../components/overlay-scroll-area';
 import { TiltCard } from '../components/tilt-card';
@@ -92,6 +93,7 @@ function Figure({
         )}
         <img
           src={source}
+          {...responsiveImage(source, imageSizes.full)}
           alt={caption[zh ? 0 : 1]}
           loading={hero ? 'eager' : 'lazy'}
           decoding="async"

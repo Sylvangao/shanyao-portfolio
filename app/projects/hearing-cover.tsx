@@ -1,3 +1,4 @@
+import { imageSizes, responsiveImage } from '../responsive-image';
 const coverAssets = '/projects/hearing-health';
 
 function HearingArtwork({ basePath }: { basePath: string }) {
@@ -11,6 +12,8 @@ function HearingArtwork({ basePath }: { basePath: string }) {
       <img
         className="hearing-cover-image"
         src={`${basePath}${coverAssets}/home-cover.webp`}
+        {...responsiveImage(`${basePath}${coverAssets}/home-cover.webp`, imageSizes.card)}
+        loading="lazy"
         width="2400"
         height="1899"
         alt=""

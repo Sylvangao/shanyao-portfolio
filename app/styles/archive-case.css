@@ -704,7 +704,7 @@
   display: grid;
   gap: clamp(16px, 3vw, 26px);
   margin-top: 18px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 553fr) minmax(0, 596fr);
 }
 .yanxuan-store-art figure:first-child {
   grid-column: 1 / -1;
@@ -2689,4 +2689,12 @@
 
 .yanxuan-red-star-mark {
   flex: none;
+}
+
+/* Match the two artwork heights while preserving their different widths. */
+@media (max-width: 520px) {
+  .yanxuan-store-art > figure:nth-child(2) {
+    width: calc(553 / 596 * 100%);
+    justify-self: center;
+  }
 }

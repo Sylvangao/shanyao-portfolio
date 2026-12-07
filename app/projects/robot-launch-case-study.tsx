@@ -1,5 +1,6 @@
 'use client';
 
+import { imageSizes, responsiveImage } from '../responsive-image';
 import { IconUser, IconTools, IconCalendar, IconPresentation } from '@tabler/icons-react';
 import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
@@ -42,7 +43,15 @@ function LaunchSlideFigure({ number, zh }: { number: LaunchSlide; zh: boolean })
           zh ? `查看成稿第 ${number} 页：${caption}` : `Open Keynote slide ${number}: ${caption}`
         }
       >
-        <img src={source} alt="" loading="lazy" decoding="async" width="1600" height="680" />
+        <img
+          src={source}
+          {...responsiveImage(source, imageSizes.column)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width="1600"
+          height="680"
+        />
       </a>
       <figcaption>
         <span>{zh ? `成稿 ${number}` : `Slide ${number}`}</span>
@@ -115,6 +124,11 @@ export function RobotLaunchCaseStudy() {
       <figure className="yunji-width launch-stage">
         <img
           src={`${basePath}/projects/robot-launch/launch-stage-retouched.webp`}
+          {...responsiveImage(
+            `${basePath}/projects/robot-launch/launch-stage-retouched.webp`,
+            imageSizes.full,
+          )}
+          decoding="async"
           width="1536"
           height="1024"
           alt={
@@ -186,6 +200,10 @@ export function RobotLaunchCaseStudy() {
                 >
                   <img
                     src={`${basePath}/projects/robot-launch/deck-overview.png`}
+                    {...responsiveImage(
+                      `${basePath}/projects/robot-launch/deck-overview.png`,
+                      imageSizes.full,
+                    )}
                     width="2317"
                     height="1452"
                     loading="lazy"
