@@ -803,6 +803,28 @@ try {
               `${label}: the milestone values align even when descriptions wrap`,
             );
           }
+          if (width === 1440) {
+            const checkoutMargins = await evaluate(`(() => {
+              const img=document.querySelector('.yanxuan-store-art img[src$="figma-store-checkout-centered.webp"]');
+              const c=document.createElement('canvas'); c.width=img.naturalWidth;c.height=img.naturalHeight;
+              const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+              const {data}=ctx.getImageData(0,0,c.width,c.height);
+              let top=-1,bottom=-1;
+              for(let y=0;y<c.height;y++){
+                let dark=0;
+                for(let x=24;x<c.width-24;x++){
+                  const i=4*(y*c.width+x);
+                  if(Math.max(data[i],data[i+1],data[i+2])<100)dark++;
+                }
+                if(dark>10){if(top<0)top=y;bottom=y;}
+              }
+              return [top,c.height-1-bottom];
+            })()`);
+            assert(
+              checkoutMargins[0] >= 25 && Math.abs(checkoutMargins[0] - checkoutMargins[1]) <= 2,
+              `${label}: equal phone margins ${checkoutMargins}`,
+            );
+          }
           assert.deepEqual(
             yanxuan,
             {

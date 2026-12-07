@@ -228,7 +228,7 @@ export const yanxuanSections: ArchiveSection[] = [
         ],
       },
       {
-        name: 'store-checkout',
+        name: 'store-checkout-centered',
         caption: [
           '从商品详情到下单：改版前后流程对照',
           'From product detail to checkout: the original and revised flows',
