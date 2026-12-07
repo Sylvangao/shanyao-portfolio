@@ -771,6 +771,9 @@ try {
               stages: story.querySelectorAll('#context .yanxuan-context-cards > .tilt-card').length,
               versions: story.querySelectorAll('.yanxuan-iteration-grid img').length,
               appLogos: story.querySelectorAll('.yanxuan-app-logo').length,
+              shelfScreens: [...story.querySelectorAll('.yanxuan-shelf-art img')].map(img=>{
+                const r=img.getBoundingClientRect(); return img.naturalHeight >= 650 && getComputedStyle(img).objectFit==='contain' && Math.abs(r.height/r.width-img.naturalHeight/img.naturalWidth)<.02;
+              }),
               individualScreens: story.querySelectorAll('.yanxuan-standalone-screens img').length,
               vi: story.querySelectorAll('.yanxuan-brand-gallery img').length,
               productEvidence: story.querySelectorAll('.yanxuan-yanyan-visuals img').length,
@@ -803,7 +806,7 @@ try {
           assert.deepEqual(
             yanxuan,
             {
-              images: 24,
+              images: 25,
               links: 0,
               logo: false,
               hero: true,
@@ -814,6 +817,7 @@ try {
               stages: 3,
               versions: 4,
               appLogos: 1,
+              shelfScreens: [true, true, true, true],
               individualScreens: 5,
               vi: 2,
               productEvidence: 2,
@@ -1200,6 +1204,8 @@ try {
     );
     await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 3, y: 3 });
     await save('02c-redesign-cards');
+    await jump('#reading-research', 'center');
+    await save('02d-full-shelf-screens');
 
     await jump('#red-star-title');
     await save('02a-certificate');

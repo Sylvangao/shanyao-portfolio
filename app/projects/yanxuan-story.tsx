@@ -907,12 +907,12 @@ export function YanxuanStory({ zh }: Props) {
           </div>
           <div className="yanxuan-shelf-art">
             <Figure
-              name="shelf-path"
-              alt={
-                zh
-                  ? '旧版二级入口与首页前置对照'
-                  : 'Secondary shelf entry and shelf brought onto the tab'
-              }
+              src={`${asset}/shelf-original-entry.webp`}
+              alt={zh ? '旧版二级书架' : 'Bookshelf on a secondary screen'}
+            />
+            <Figure
+              src={`${asset}/shelf-home-entry.webp`}
+              alt={zh ? '首页书架入口' : 'Bookshelf on the home tab'}
             />
             <Figure name="bookshelf" alt={zh ? '双行书架' : 'Two-row shelf'} />
             <Figure name="story" alt={zh ? '续读进度与热榜' : 'Progress and rankings'} />

@@ -499,7 +499,6 @@
 .yanxuan-benefits {
   grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
 }
-.yanxuan-shelf-art,
 .yanxuan-phone-pair {
   min-width: 0;
   display: grid;
@@ -511,20 +510,21 @@
   color: #332a20;
 }
 .yanxuan-shelf-art {
-  grid-template-columns: 2fr 1fr 1fr;
-}
-.yanxuan-shelf-art figcaption,
-.yanxuan-phone-pair figcaption {
-  color: #645344;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.5vw, 20px);
 }
 .yanxuan-shelf-art img {
-  aspect-ratio: 1 / 2.05;
-  object-fit: cover;
-  object-position: top;
-  box-shadow: 0 8px 24px #39240817;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: clamp(8px, 1.1vw, 15px);
+  box-shadow: 0 8px 22px #39240813;
 }
-.yanxuan-shelf-art figure:first-child img {
-  aspect-ratio: 2 / 2.05;
+.yanxuan-phone-pair figcaption {
+  color: #645344;
 }
 .yanxuan-phone-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1377,12 +1377,9 @@
     transform: translate(105px, -113px);
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 680px) {
   .yanxuan-shelf-art {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .yanxuan-shelf-art > figure:first-child {
-    grid-column: 1/-1;
   }
 }
 
