@@ -491,21 +491,37 @@ export const archiveCases: ArchiveCase[] = [
       {
         id: 'lifekit',
         title: ['LifeKit｜智能设备控制', 'LifeKit | Smart-device controls'],
+        body: [
+          'LifeKit 是魅族推出的智能家居应用，用一个入口管理不同品牌的设备。驱动中国 2015 年 12 月报道，它已支持 100 多种智能设备，包括智能灯泡、插座与环境监测仪。',
+          'Meizu launched LifeKit as a single app for controlling smart devices across brands. In December 2015, Qudong reported support for more than 100 devices, including smart bulbs, power outlets, and environmental sensors.',
+        ],
         artwork: flymeArtwork.sections.lifekit,
       },
       {
         id: 'weather',
         title: ['天气', 'Weather'],
+        body: [
+          '天气是 Flyme 5 重点改版的内置应用之一。新版首页把当前温度和逐小时预报放在同一屏，不同天气用各自的色彩和背景呈现，同时新增城市天气速览与预警。',
+          'Weather was one of the built-in apps redesigned for Flyme 5. The new home screen paired the current temperature with an hourly forecast and gave each weather condition its own palette and backdrop. The update also added city overviews and weather alerts.',
+        ],
         artwork: flymeArtwork.sections.weather,
       },
       {
         id: 'notes',
         title: ['便签', 'Notes'],
+        body: [
+          '便签是 Flyme 的内置记事应用，Flyme 5 加入了搜索、主题和涂鸦。2016 年，魅族把它作为独立 Android 应用上架豌豆荚、酷安等应用市场，其他品牌手机的用户也能下载。',
+          'Notes was a built-in Flyme app that gained search, themes, and sketching in Flyme 5. In 2016, Meizu released it as a standalone Android app on Wandoujia and Coolapk, making it available on other brands’ phones.',
+        ],
         artwork: flymeArtwork.sections.notes,
       },
       {
         id: 'maps',
         title: ['地图', 'Maps'],
+        body: [
+          '地图是 Flyme 5 新增的内置应用，支持查找地点，以及驾车、步行和公交路线规划。这里的原稿展示了从搜索、选路线到导航的几个主要界面。',
+          'Flyme 5 added a built-in Maps app for finding places and planning routes by car, on foot, or by transit. These original screens show the main steps from search and route selection to navigation.',
+        ],
         artwork: flymeArtwork.sections.maps,
       },
     ],

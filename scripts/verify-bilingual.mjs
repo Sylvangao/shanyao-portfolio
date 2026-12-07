@@ -735,10 +735,15 @@ try {
             }));
             return {
               panels,
-              smallCopy: !!document.querySelector('.archive-story :is(.yunji-copy, .yunji-eyebrow, figcaption, .archive-sources, #retrospective)'),
+              descriptions: [...document.querySelectorAll('.archive-chapter > .yunji-copy p')].map(
+                (paragraph) => paragraph.textContent.trim(),
+              ),
+              extraCopy: !!document.querySelector('.archive-story :is(.yunji-eyebrow, figcaption, .archive-sources, #retrospective)'),
             };
           })()`);
-          assert.equal(artwork.smallCopy, false, label);
+          assert.equal(artwork.descriptions.length, 4, label);
+          assert(artwork.descriptions.every(Boolean), label);
+          assert.equal(artwork.extraCopy, false, label);
           assert.deepEqual(
             artwork.panels,
             ['flyme', 'lifekit', 'lifekit-screens', 'weather', 'notes', 'maps'].map((name) => ({
@@ -926,6 +931,7 @@ try {
       '[data-archive-cover="zhihu-7-8"]',
       '[data-archive-cover="flyme-archive"]',
     ]) {
+      const restingScale = selector === '[data-archive-cover="flyme-archive"]' ? 1.0625 : 1.25;
       await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
       await waitForZoom(selector, (state) => state.mark, 'cover and mark ready');
       await evaluate('document.fonts.ready.then(() => true)');
@@ -941,7 +947,7 @@ try {
           if (
             !state.motionReady ||
             !state.mark ||
-            Math.abs(state.scale - 1.25) >= 0.01 ||
+            Math.abs(state.scale - restingScale) >= 0.01 ||
             Math.abs(state.outer - 1) >= 0.003
           ) {
             steadySamples = 0;
@@ -955,7 +961,7 @@ try {
           previousMark = state.mark;
           return steadySamples >= 2;
         },
-        'expected resting scale 1.25, outer scale 1 and settled scroll position',
+        `expected resting scale ${restingScale}, outer scale 1 and settled scroll position`,
       );
       const [x, y] = rest.mouse;
       await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
