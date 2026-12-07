@@ -34,7 +34,9 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
             <OverlayScrollArea
               className="yunji-data-scroll"
               aria-label={
-                zh ? '移动端数据归档，可滚动浏览' : 'Mobile data archive, scroll to browse'
+                zh
+                  ? '移动端月度使用数据，可滚动浏览'
+                  : 'Monthly mobile usage data, scroll to browse'
               }
             >
               <img
@@ -44,13 +46,13 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
                 alt={
                   zh
                     ? '移动端月度数据与使用行为整理文件列表'
-                    : 'Archive of monthly mobile data and usage-behavior files'
+                    : 'Monthly mobile usage records and behavior reports'
                 }
                 loading="lazy"
               />
             </OverlayScrollArea>
             <span>
-              {zh ? '数据归档截图 · 图内滚动浏览 ↓' : 'Data archive · Scroll within the image ↓'}
+              {zh ? '月度使用数据 · 图内滚动 ↓' : 'Monthly usage data · Scroll to browse ↓'}
             </span>
           </div>
         </TiltCard>
@@ -92,8 +94,8 @@ export function YunjiMobileEvidence({ zh }: { zh: boolean }) {
             />
             <figcaption>
               {zh
-                ? '用户调研报告概览 · 内容已模糊处理'
-                : 'Research report overview · Details blurred'}
+                ? '小程序高频任务可用性测试报告'
+                : 'Usability report on frequent Mini Program tasks'}
             </figcaption>
           </figure>
         </TiltCard>

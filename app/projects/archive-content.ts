@@ -1,5 +1,6 @@
 import type { ArchiveSlug } from './archive-cover';
 import { flymeArtwork } from './flyme-artwork';
+import { yanxuanSections } from './yanxuan-sections';
 
 export type Localized = readonly [zh: string, en: string];
 
@@ -12,6 +13,8 @@ export type ArchiveSection = {
   results?: { label: Localized; a: string; b: string }[];
   sources?: { href: string; label: Localized }[];
   evidence?: { name: string; caption: Localized }[];
+  evidenceLayout?: 'series' | 'feature';
+  journey?: readonly { title: Localized; detail: Localized }[];
 };
 
 type ArchiveCase = {
@@ -34,10 +37,10 @@ export const archiveCases: ArchiveCase[] = [
   {
     slug: 'growth-experience',
     title: ['知乎盐选会员', 'Zhihu Yanxuan Membership'],
-    subtitle: ['让读者找回进度，接着读', 'Help members find their place and keep reading'],
+    subtitle: ['从付费内容到完整的会员体验', 'From paid content to a full membership experience'],
     intro: [
-      '盐选把付费内容带进知乎社区。会员首页经过多轮迭代后，靠推荐爆款很难再推动稳定增长。设计团队从连续阅读切入，重新组织首页、书架和详情页。这个案例也收录了会员业务扩张时的设计系统、品牌和权益工作。',
-      'Yanxuan brought paid content into the Zhihu community. After several rounds of iteration, hit recommendations could only take member engagement so far. Our design team looked at how members resumed reading and reorganized the home tab, bookshelf, and detail pages. The case also covers the system, identity, and benefits work that supported the membership business.',
+      '盐选会员把知乎社区里的付费课程、书籍和故事整合成订阅服务，逐步延伸到社区权益、会员购和独立阅读产品。我早期是核心设计师，后期负责团队管理。这篇案例串起这段时间的重点设计工作：搭建设计系统，迭代会员首页与阅读体验，升级品牌和权益，并把会员服务带到新的产品场景。',
+      'Yanxuan brought Zhihu’s paid courses, books, and stories into one subscription, then expanded into community benefits, the Member Store, and standalone reading products. I started as a core designer and later managed the design team. This case covers the design system, the member tab and reading experience, the brand and benefits, and the expansion into new products.',
     ],
     company: zhihu,
     period: '2018–2022',
@@ -47,225 +50,11 @@ export const archiveCases: ArchiveCase[] = [
       ['产品设计', 'Product design'],
       ['会员增长', 'Growth'],
     ],
-    coverAlt: ['盐选会员首页与内容详情界面', 'Yanxuan member home and content detail screens'],
-    sections: [
-      {
-        id: 'context',
-        title: ['会员首页为什么需要重做', 'Why the membership tab needed a redesign'],
-        body: [
-          '盐选会员把免费社区里的阅读场景与付费内容连接起来。2018 到 2020 年，会员业务先合并体验，再通过多轮迭代补齐功能。到了 2021 年，首页数据逐渐趋稳，局部调整更容易受爆款内容波动影响。\n\n当时的业务记录还提到了较短的解绑时间、连续扣费投诉和较低的赠送会员转化。设计团队据此把问题具体化：用户已经开始读一本书或一个系列，下次进入知乎时，能不能迅速找到它、接着读，再发现想看的下一篇？',
-          'Membership connected paid reading with the free Zhihu community. Between 2018 and 2020, the team consolidated the experience and expanded it over several releases. By 2021, tab metrics had leveled off and small improvements were increasingly hard to distinguish from fluctuations driven by popular titles.\n\nProject records also cited early cancellation, recurring billing complaints, and low conversion among trial members. That made the design question concrete: can someone return to a story or series, find their place immediately, and discover what to read next?',
-        ],
-      },
-      {
-        id: 'reading-research',
-        title: [
-          '先把「连续阅读」变成可观察的行为',
-          'Define continued reading before redesigning the tab',
-        ],
-        body: [
-          '产品分析把同一专栏内读过多篇视为一次连续阅读，再区分单日和多日。回看既有用户行为时，团队看到，多日阅读往往发生在单日续读之后，加入书架的人也更常回到文稿。这些是观察到的行为关联，给设计提供了一个可以验证的机会点。\n\n这让首页设计有了两个具体任务：当次阅读时让用户发现下一篇，下次回来时让用户找回上次的内容。原始首页稿从业务合并、内容推荐走到故事与知识频道，书架开始和推荐并列成为首页需要保留的路径。2019 年知乎启动盐选计划，2022 年第四季度付费会员收入达 4.025 亿元。财报数字交代了项目所处的业务阶段，方案表现另看首页实验。',
-          'The product analysis counted reading multiple entries in one series as a continuation event and distinguished reading on one day from returning on several days. Multi-day readers had usually already continued within a single day, and readers who saved a title were more likely to return. These observed associations gave the team a design hypothesis to test.\n\nThe tab needed to support two tasks: finding the next entry during a visit and finding the same title again on a later visit. The original screens show the progression from a consolidated membership entry to discovery and dedicated story and knowledge channels. Zhihu launched Yanxuan in 2019 and reported RMB 402.5 million in paid membership revenue in Q4 2022. That is business context. The tab experiment is the measure of the design change.',
-        ],
-        evidence: [
-          {
-            name: 'member-timeline',
-            caption: [
-              '2018–2021 首页实稿 · 从业务合并走向内容发现',
-              '2018–2021 home screens · from service consolidation to content discovery',
-            ],
-          },
-        ],
-        sources: [
-          {
-            href: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0411/10208029/2022041100073_c.pdf#page=19',
-            label: ['知乎招股书', 'Zhihu prospectus'],
-          },
-          {
-            href: 'https://ir.zhihu.com/media/ls5c5zwj/4q-2022.pdf#page=2',
-            label: ['知乎 2022 年第四季度财报', 'Zhihu Q4 2022 financial results'],
-          },
-        ],
-      },
-      {
-        id: 'bookshelf',
-        title: ['在两种信息架构里比较续读成本', 'Compare two structures for returning readers'],
-        body: [
-          '旧版把书架藏在二级页面，会员首页主要承接运营推荐。方案 A 把书架前置到推荐页首个常驻位置，读者继续沿用熟悉的入口，改造成本也较低。方案 B 给个人内容独立空间，再把推荐和权益入口分开。它更容易说明「我的内容」与「平台推荐」的区别，代价是用户要理解新的入口层级。\n\n往下做到界面时，书架也有不同密度。有的稿用双行书封承接较大的收藏量；故事频道稿把书架压成一行，露出上次阅读进度，并让今日热榜在同屏出现。这是另一个实际取舍：首屏留给多少本已在读的书，又给新内容留下多少空间？',
-          'The old tab centered on editorial recommendations and hid the bookshelf one level down. Plan A gave the shelf a permanent first position within the familiar layout, making the change relatively inexpensive. Plan B separated personal reading from discovery and gave benefits a dedicated entry. That made the distinctions clearer but introduced another level to learn.\n\nThe interface explorations also varied shelf density. One used two rows of covers to accommodate a larger collection. A story-channel draft used one row, surfaced the previous reading position, and left room for trending stories in the same viewport. The screen had to balance space for existing reads with room for discovery.',
-        ],
-        evidence: [
-          {
-            name: 'shelf-path',
-            caption: [
-              '从独立书架到会员首页内的书架入口',
-              'A separate bookshelf and the bookshelf entry within the member tab',
-            ],
-          },
-          {
-            name: 'bookshelf',
-            caption: [
-              '会员首页探索 · 双行书架嵌入发现页',
-              'Membership tab exploration · a two-row shelf within Discover',
-            ],
-          },
-          {
-            name: 'story',
-            caption: [
-              '故事频道 · 上次阅读进度、查看书架与今日热榜',
-              'Story channel · reading progress, full shelf, and trending stories',
-            ],
-          },
-        ],
-        decisions: [
-          {
-            title: ['方案 A｜在发现页直接续读', 'Plan A | Resume reading in Discover'],
-            body: [
-              '书架前置为常驻模块。用户留在原有首页，向下即可继续浏览推荐。',
-              'The shelf has a permanent first position. Readers stay on the familiar tab and can continue into recommendations below.',
-            ],
-          },
-          {
-            title: [
-              '方案 B｜把个人内容与推荐分开',
-              'Plan B | Separate personal reading from discovery',
-            ],
-            body: [
-              '书架和个人内容拥有独立层级，权益也有单独入口。结构更明确，用户要多理解一层导航。',
-              'Personal reading gets its own level and benefits get a separate entry. The separation is clearer and adds a level of navigation to learn.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 'validation',
-        title: ['用阅读行为检验首页结构', 'Evaluate the tab through reading behavior'],
-        body: [
-          '在当时的实验中，两种架构都改善了阅读相关指标。方案 A 的人均消费时长提升更明显，为在原有首页结构里承接续读提供了依据。\n\n在承载层面，首页采用卡片容器兼容不同权益模块，头部用用户状态和背景区分会员身份。这样，延展权益时可以沿用页面骨架，也给已开通用户保留更清楚的阅读入口。',
-          'Both structures improved reading-related measures in the experiment. Plan A produced a larger lift in time spent reading per user, supporting the decision to keep the shelf in the familiar tab.\n\nCard containers accommodated different benefit modules, while the header used account state and background treatments to distinguish member status. That let the page expand its benefits while keeping reading easy to reach.',
-        ],
-        results: [
-          { label: ['人均消费时长', 'Consumption time per user'], a: '+31.4%', b: '+3.5%' },
-          { label: ['模块点击', 'Module clicks'], a: '+14.3%', b: '+3.4%' },
-          { label: ['人均点击', 'Clicks per user'], a: '+19.2%', b: '+9.2%' },
-        ],
-      },
-      {
-        id: 'content-detail',
-        title: [
-          '同一套详情骨架，容纳不同内容',
-          'One detail pattern for different kinds of content',
-        ],
-        body: [
-          '首页解决的是「下一篇读什么」，详情页解决的是「这篇值不值得开始」。2022 年的 SKU 设计把封面、核心信息和价格入口整理在首段，再用标签组织简介、目录、评论等信息，减少用户在长页里寻找关键信息的成本。\n\nFigma 原稿有图文、杂志和论文版本。图文与杂志沿用同一套头部、标签和底部购买区，内容区根据体裁放作者或出品方。复用的是决策顺序，有差异的是读者需要了解的内容。\n\n这种拆分和我早期在知乎大学做的多品类 SKU 统一工作相接。早期稿的任务是让课程、书籍和 Live 等内容有一致的详情入口。盐选阶段，模板进一步承担简介、目录与购买之间的浏览顺序。',
-          'The home tab helps readers find the next thing to read. The detail page helps them decide whether it is worth starting. The 2022 SKU design grouped the cover, core information, and price entry first, then used tabs for the introduction, contents, reviews, and other information.\n\nFigma contains article, magazine, and paper variants. The article and magazine share a header, tabs, and purchase area while their content introduces authors or publishers as appropriate. The sequence stays familiar while the information changes with the format.\n\nThis builds on my earlier work unifying SKU landing pages for Zhihu University. Those screens established a common detail entry across courses, books, and Live sessions. The later Yanxuan template made the sequence from overview and contents to purchase more consistent.',
-        ],
-        evidence: [
-          {
-            name: 'sku',
-            caption: [
-              '图文详情稿 · 作者模块与购买入口',
-              'Article detail · authors and purchase entry',
-            ],
-          },
-          {
-            name: 'magazine',
-            caption: [
-              '杂志详情稿 · 同一布局中的出品方模块',
-              'Magazine detail · publisher module within the shared layout',
-            ],
-          },
-        ],
-        sources: [
-          {
-            href: 'https://dribbble.com/shots/5996418-Zhihu-University-SKU-landing-page-unite',
-            label: ['我发布的知乎大学 SKU 统一原帖', 'My original Zhihu University SKU post'],
-          },
-        ],
-      },
-      {
-        id: 'design-system',
-        title: ['把组件、文件和交付一起维护', 'Maintain components, files, and handoff together'],
-        body: [
-          '我带领的团队从零搭建会员及相关业务的设计系统，随业务调整设计原则和界面语言。除了组件，归档里的《文件管理规范》还规定了业务目录、文件命名、通用封面和项目状态。\n\n例如，会员 Tab 下有书架、书单和书城等目录；完成、中断、归档的项目由负责人更新索引。封面作为组件放进 ZDC Vip Library，标明业务、需求、设计稿和设计师。这些规范让接手的人能找到最新稿，也能追溯已归档或暂停的方案。',
-          'The team I led established the membership design system and updated its principles as the product evolved. Alongside UI components, the file-management archive defines product directories, naming, shared covers, and project states.\n\nThe membership tab directory includes the bookshelf, reading lists, and bookstore. Owners update the index for completed, interrupted, and archived projects. A cover component in ZDC Vip Library records the product area, brief, design file, and designer. The conventions made current and historical decisions easier to locate.',
-        ],
-      },
-      {
-        id: 'identity',
-        title: ['从知乎大学到盐选会员', 'From Zhihu University to Yanxuan Membership'],
-        body: [
-          '2019 年的品牌升级对应业务范围的变化：此前用户想到的是课程，新的盐选会员需要涵盖内容和社区权益。标识结合盐的结晶与王冠，把「严选」的内容承诺和会员身份合在一个小图形里。\n\n作品档案保留了旧标识、新图形和不同载体上的应用。暖金色后来延续到会员首页和权益展示，让用户能在知乎主产品内辨认出会员场景。\n\n2019 年的 VI 方向稿已经把标识放到关注流、评论和「我的」页面里测试。2021 年手册进一步规定了组合比例、不同底色的用法和联合品牌呈现。我当时发布的标志原帖留有完整标识和字体的公开记录。',
-          'The 2019 identity change reflected a broader offer. Zhihu University was associated with courses, while Yanxuan membership needed to cover content and community benefits. The mark combines a salt crystal with a crown to express curated content and member status in a compact form.\n\nThe archive preserves the previous mark, the new visual, and applications across formats. Warm gold carried into the membership tab and benefit screens so users could recognize membership surfaces inside Zhihu.\n\nThe 2019 identity proposal tested the mark in the following feed, comments, and profile. The 2021 manual went on to define lockup proportions, use on different backgrounds, and partner branding. My original public post documents the mark alongside the type treatment.',
-        ],
-        sources: [
-          {
-            href: 'https://dribbble.com/shots/6201048-Zhihu-YanXuan-Logo',
-            label: ['我发布的盐选标志原帖', 'My original Yanxuan logo post'],
-          },
-        ],
-        evidence: [
-          {
-            name: 'identity-motif',
-            caption: [
-              '从盐晶、王冠到会员标志',
-              'From salt crystal and crown to the membership mark',
-            ],
-          },
-        ],
-      },
-      {
-        id: 'super-membership',
-        title: [
-          '把免广告诉求落实到会员权益',
-          'Turn demand for ad-free browsing into a member benefit',
-        ],
-        body: [
-          '用户反馈与调研都指向免广告。团队在一周内完成会员设计升级。Figma 归档把盐选会员首屏和超级会员方案并排保存，便于看到同一套购买场景里，身份、套餐与新增权益如何重新组织。\n\n这块工作与书架解决的是不同环节：书架帮助已开始阅读的人回来，权益页面帮助用户理解订阅后持续能获得什么。\n\n项目启动材料里真正难的部分是定义适用范围：反馈里的「广告」包括多种产品形态，团队需要先约定哪些位置和标识纳入权益，再把承诺写进套餐与购买页。高级卡型给重视阅读沉浸感的用户一个选择，也需要与普通会员的内容权益讲清楚差别。',
-          'Feedback and research pointed to ad-free browsing. The team updated the membership design in a week. The archive keeps the Yanxuan first screen beside the Super Membership proposal, making it possible to compare how status, plans, and the new benefit were organized within the purchase experience.\n\nThe two efforts addressed different moments. The bookshelf helped existing readers return. The benefit experience clarified what members would continue to receive from a subscription.\n\nThe kickoff exposed a harder design problem: users used “ads” to describe several different surfaces. The team first had to define which placements and labels the benefit covered and then make that scope legible on plan and purchase pages. The new tier gave users a choice while requiring a clear distinction from the content benefits in the standard tier.',
-        ],
-        evidence: [
-          {
-            name: 'membership-standard',
-            caption: [
-              '普通盐选会员 · iOS 首屏原稿',
-              'Standard Yanxuan membership · original iOS entry screen',
-            ],
-          },
-          {
-            name: 'membership-super',
-            caption: [
-              '超级盐选会员 · 高级卡型原稿',
-              'Super Yanxuan membership · original premium tier design',
-            ],
-          },
-        ],
-      },
-      {
-        id: 'retrospective',
-        title: ['从一次阅读设计到下一次回来', 'Design for the next visit'],
-        body: [
-          '这次改版把会员首页的目标从「展示更多内容」具体到一个动作：读过的内容能不能找回来。把书架前置以后，原有的推荐结构仍然可用，已经有阅读意图的人也少走一层。这个判断后来可以延伸到详情页、频道和权益页：先明确用户在当前环节要做什么，再决定哪些信息值得占据首屏。\n\n复盘时我会把两个问题分开。首页实验说明当时的方案 A 更能改善页面内的消费表现；要判断能否形成跨日习惯，还需要继续观察从书架进入的用户是否在 7 天或 30 天后回来，以及订阅到期后是否续订。',
-          'The redesign made the membership tab’s goal concrete: help readers find what they already started. Bringing the shelf forward removed a level for returning readers while keeping the recommendation layout familiar. The same decision applies to detail, channel, and benefits pages. Establish what users need to do at that moment before deciding what deserves the first screen.\n\nIn a follow-up, I would keep two questions distinct. The tab experiment shows Plan A improved consumption on the page in that period. Testing whether it built a cross-day habit would require tracking bookshelf readers at seven and thirty days, then checking whether they renewed.',
-        ],
-        decisions: [
-          {
-            title: ['从行为定义目标', 'Start with a behavior'],
-            body: [
-              '把「提高黏性」拆成找到旧内容、继续读、隔天再来。优先选择界面能改变、数据又能观察的动作。',
-              'Break retention down into finding a saved title, resuming it, and coming back on another day. Prioritize an action the interface can affect and the team can observe.',
-            ],
-          },
-          {
-            title: ['按改动成本比较结构', 'Compare structures by their cost to users'],
-            body: [
-              '先用书架前置验证续读需求，再判断是否值得引入一个新层级。新增入口必须有足够明确的价值，才能让用户愿意重新学习。',
-              'Test the demand for resuming reading by moving the shelf first. A separate level needs to offer enough value for users to learn a new path.',
-            ],
-          },
-        ],
-      },
+    coverAlt: [
+      '盐选会员金色封面：山峦、水下颗粒、王冠与潜水员',
+      'Yanxuan’s gold cover with mountain echoes, underwater particles, a crown, and a diver',
     ],
+    sections: yanxuanSections,
   },
   {
     slug: 'zhihu-7-8',
@@ -287,8 +76,8 @@ export const archiveCases: ArchiveCase[] = [
       ['产品设计', 'Product design'],
     ],
     coverAlt: [
-      '知乎 7.0 社区信息流、刷新状态与新手引导原稿',
-      'Original Zhihu feed, refresh, and onboarding designs',
+      '知乎 7.0 社区信息流、刷新状态与新手引导',
+      'Zhihu feed, refresh, and onboarding screens',
     ],
     sections: [
       {
@@ -298,8 +87,8 @@ export const archiveCases: ArchiveCase[] = [
           '7.0 | Translate brand values into product situations',
         ],
         body: [
-          '原始提案从内容、用户、创作者三个角度提炼「专业、好奇、分享」，再细化出认真、年轻有趣、友善和包容。提案按场景分配这些特质：内容阅读优先保证专业感和清晰度，导航和刷新动作则可以更轻、更有辨识度。\n\n这给方案对比提供了具体标准。需要问的不只是颜色够不够鲜明，还要看移除 Logo 后，导航、图标或刷新状态能不能看出知乎的特征，以及变化会不会抢走内容本身的注意力。',
-          'The proposal distilled expertise, curiosity, and sharing from the perspectives of content, readers, and creators. It developed those ideas into care, youthful curiosity, friendliness, and inclusion. The traits were assigned by situation: reading needed credibility and clarity, while navigation and refresh allowed more distinctive expression.\n\nThat gave the team a concrete test for comparing proposals. Without the logo, could users still recognize Zhihu in the navigation, icons, or refresh state? Would the treatment leave enough attention for the content itself?',
+          '我们从内容、用户和创作者三个角度提炼「专业、好奇、分享」，再细化出认真、年轻有趣、友善和包容。提案按场景分配这些特质：内容阅读优先保证专业感和清晰度，导航和刷新动作则可以更轻、更有辨识度。\n\n这给方案对比提供了具体标准。需要问的不只是颜色够不够鲜明，还要看移除 Logo 后，导航、图标或刷新状态能不能看出知乎的特征，以及变化会不会抢走内容本身的注意力。',
+          'We identified expertise, curiosity, and sharing from the perspectives of content, readers, and creators. It developed those ideas into care, youthful curiosity, friendliness, and inclusion. The traits were assigned by situation: reading needed credibility and clarity, while navigation and refresh allowed more distinctive expression.\n\nThat gave the team a concrete test for comparing proposals. Without the logo, could users still recognize Zhihu in the navigation, icons, or refresh state? Would the treatment leave enough attention for the content itself?',
         ],
       },
       {
@@ -309,8 +98,8 @@ export const archiveCases: ArchiveCase[] = [
           '7.0 | Establish rules across color, icons, and UI',
         ],
         body: [
-          '原稿尝试了三条能并行落地的路径：让知乎蓝在关键位置更醒目，从「知」字提取可用于搜索、标签和容器的「口」形，从刘看山提取形状用于导航和状态。团队也比较了线性与面形图标。线性图标对密集界面干扰较小，面形图标能增加显著性，适合需要被快速找到的状态。\n\n最终方案归档把首页、消息、我的、未登录和刷新状态放在同一版面。统一规范要经得住这些不同信息密度的页面，才能从视觉提案变成可用在全站的产品语言。',
-          'The proposal explored three complementary moves: increase the visibility of Zhihu blue, extract the box shape from 知 for search and UI containers, and use shapes from the mascot in navigation and status treatments. The team compared line icons, which create less noise on dense screens, with filled icons, which make important states easier to spot.\n\nThe archived final proposal places Home, News, Mine, sign-out, and refresh states together. A shared visual system had to hold up across those different information densities before it could work product-wide.',
+          '我们从三个地方入手：让知乎蓝在关键位置更醒目，从「知」字提取可用于搜索、标签和容器的「口」形，从刘看山提取形状用于导航和状态。团队也比较了线性与面形图标。线性图标对密集界面干扰较小，面形图标能增加显著性，适合需要被快速找到的状态。\n\n我们用首页、消息、我的、未登录和下拉刷新几种界面检验这套规则：信息密度和任务不同，品牌特征仍然能被认出来。',
+          'We started with three changes: increase the visibility of Zhihu blue, extract the box shape from 知 for search and UI containers, and use shapes from the mascot in navigation and status treatments. The team compared line icons, which create less noise on dense screens, with filled icons, which make important states easier to spot.\n\nWe checked the rules across Home, Messages, Profile, signed-out screens, and pull-to-refresh. The identity had to work both on dense screens and in brief interactions.',
         ],
         evidence: [
           {
@@ -329,7 +118,7 @@ export const archiveCases: ArchiveCase[] = [
           '7.0 | Make icons from different teams feel consistent',
         ],
         body: [
-          '归档中的《7.0 图标设计指南》把视觉判断变成可交付规则。图标按 24、28、32 px 三档输出。以 24 px 为例，常规主体占 18 px，周围留约 3 px 修剪区，特殊造型可为光学校正适度伸出。圆、方、横长与竖长图标分别用不同的基准轮廓，避免同一个外接框里的图标看起来大小不一。\n\n描边也跟尺寸绑定：24 px 图标用 1.5 px 描边，28 和 32 px 用 2 px，线端点采用圆角。旧版与提案的首页、消息稿放在一起，就能看到系统化的改动落在哪些高频界面。',
+          '《7.0 图标设计指南》统一了图标的尺寸、轮廓和描边。图标按 24、28、32 px 三档输出。以 24 px 为例，常规主体占 18 px，周围留约 3 px 修剪区，特殊造型可为光学校正适度伸出。圆、方、横长与竖长图标分别用不同的基准轮廓，避免同一个外接框里的图标看起来大小不一。\n\n描边也跟尺寸绑定：24 px 图标用 1.5 px 描边，28 和 32 px 用 2 px，线端点采用圆角。旧版与提案的首页、消息稿放在一起，就能看到系统化的改动落在哪些高频界面。',
           'The 7.0 Icon Design Guidelines turned visual judgment into handoff rules. Export sizes were 24, 28, and 32 px. The 24 px example uses an 18 px nominal content area and roughly 3 px of optical padding, with exceptions for particular shapes. Circle, square, and elongated keylines balance perceived size across different silhouettes.\n\nStroke weights scale with the asset: 1.5 px for the 24 px icon and 2 px for the 28 and 32 px versions, with rounded line caps. Comparing the old and proposed home and messages screens shows where those standards mattered in everyday use.',
         ],
         evidence: [
@@ -407,15 +196,15 @@ export const archiveCases: ArchiveCase[] = [
           {
             name: '8-signin',
             caption: [
-              '8.0 登录原稿 · 主操作、其他方式与角色',
-              '8.0 sign-in board · primary action, alternatives, and mascot',
+              '8.0 登录 · 主操作、其他登录方式与刘看山',
+              '8.0 sign-in · primary action, other sign-in options, and mascot',
             ],
           },
           {
             name: '8-support',
             caption: [
-              '8.0 客服原稿 · 对话反馈与后续操作',
-              '8.0 support board · conversation feedback and next steps',
+              '8.0 客服 · 对话反馈与后续操作',
+              '8.0 support · conversation feedback and next steps',
             ],
           },
         ],
@@ -427,8 +216,8 @@ export const archiveCases: ArchiveCase[] = [
           '8.0 | Evaluate the design through the full onboarding flow',
         ],
         body: [
-          'Figma 归档保留了从开始推荐设置，到年龄、兴趣和推荐关注的连续画板。刘看山先说明为什么要收集选择，步骤再从易回答的信息推进到兴趣和关注。各步提供跳过入口，让还不想设置的用户也能进入知乎。\n\n作品集记录，改版后完整填写率为 67%。流程中，性别页流失 5.1%，年龄页 14.5%，兴趣页 15.6%，推荐作者页 1.9%。这里的流失合并了跳过与退出，记录显示绝大多数是跳过。兴趣和年龄这两个步骤的流失比例最高，适合优先检查选择负担与提问时机。纪念日弹窗在知乎及其他平台获得的用户反馈，补充了另一个维度：除了是否顺利走完路径，也能看邀请或提醒有没有被用户感知。',
-          'The Figma archive follows users from the invitation to personalize through age, interests, and suggested accounts. The mascot first explains why the app asks. The steps then move from simple choices to interests and follows. Users who prefer not to personalize can skip into Zhihu.\n\nThe portfolio records 67% full completion. Drop-off by step was 5.1% for gender, 14.5% for age, 15.6% for interests, and 1.9% for suggested authors. The measure combines skips and exits, with skips making up most of the total. The age and interest steps offer the clearest places to investigate choice effort and timing. User reactions to anniversary messages on Zhihu and other platforms provide a separate qualitative view of how people noticed and received those moments.',
+          '新用户设置推荐时，刘看山先解释为什么要收集这些信息。接着从年龄等容易回答的问题开始，再让用户选兴趣和想关注的创作者。各步提供跳过入口，让还不想设置的用户也能进入知乎。\n\n改版后，67% 的用户完整填写了推荐设置。流程中，性别页流失 5.1%，年龄页 14.5%，兴趣页 15.6%，推荐作者页 1.9%。这里的流失合并了跳过与退出，记录显示绝大多数是跳过。兴趣和年龄这两个步骤的流失比例最高，适合优先检查选择负担与提问时机。纪念日弹窗在知乎及其他平台获得的用户反馈，补充了另一个维度：除了是否顺利走完路径，也能看邀请或提醒有没有被用户感知。',
+          'In the new personalization flow, the mascot explains why Zhihu asks for this information. It starts with simple questions like age, then moves on to interests and suggested accounts. Users who prefer not to personalize can skip into Zhihu.\n\nAfter the redesign, 67% of users completed the full personalization flow. Drop-off by step was 5.1% for gender, 14.5% for age, 15.6% for interests, and 1.9% for suggested authors. The measure combines skips and exits, with skips making up most of the total. The age and interest steps offer the clearest places to investigate choice effort and timing. User reactions to anniversary messages on Zhihu and other platforms provide a separate qualitative view of how people noticed and received those moments.',
         ],
         evidence: [
           {
@@ -519,8 +308,8 @@ export const archiveCases: ArchiveCase[] = [
         id: 'maps',
         title: ['地图', 'Maps'],
         body: [
-          '地图是 Flyme 5 新增的内置应用，支持查找地点，以及驾车、步行和公交路线规划。这里的原稿展示了从搜索、选路线到导航的几个主要界面。',
-          'Flyme 5 added a built-in Maps app for finding places and planning routes by car, on foot, or by transit. These original screens show the main steps from search and route selection to navigation.',
+          '地图是 Flyme 5 新增的内置应用，支持查找地点，以及驾车、步行和公交路线规划。找到地点后，用户可以比较路线，再启动导航。',
+          'Flyme 5 added a built-in Maps app for finding places and planning routes by car, on foot, or by transit. Once someone finds a place, they can compare routes before starting navigation.',
         ],
         artwork: flymeArtwork.sections.maps,
       },

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -398,16 +398,25 @@ try {
     section = '#hearing-illustrations',
   ) {
     const expectLang = async (language, name) => {
-      const selector =
-        project === 'hearing-health' ? '[data-hearing-outcome]' : '#launch-reflection-title';
-      const text =
-        project === 'hearing-health'
-          ? language === 'zh'
-            ? '现场反馈印证了什么？'
-            : 'What did feedback from the community show?'
-          : language === 'zh'
-            ? '让技术讲得懂'
-            : 'Make the technology understandable';
+      const copyByCase = {
+        'hearing-health': [
+          '[data-hearing-outcome]',
+          '现场反馈印证了什么？',
+          'What did feedback from the community show?',
+        ],
+        'robot-launch': [
+          '#launch-reflection-title',
+          '让技术讲得懂',
+          'Make the technology understandable',
+        ],
+        'growth-experience': [
+          '#member-shop-title',
+          '会员购：从导流变成一条完整的购买路径',
+          'Member Store: from referrals to a full purchase journey',
+        ],
+      };
+      const [selector, zh, en] = copyByCase[project];
+      const text = language === 'zh' ? zh : en;
       const locale = language === 'zh' ? 'zh-CN' : 'en';
       for (let i = 0; i < 110; i++) {
         const state = await evaluate(`(() => ({
@@ -637,6 +646,11 @@ try {
           await sleep(100);
         }
         const label = `${path || '/'} ${language} ${width}px`;
+        const productionNote = state.body.match(
+          /原作品集|原稿|Figma[\s·]*(?:原|归档|archive|interface overview)|Original (?:Figma|UI · Chinese)|portfolio (?:milestones|records)|Case material:|Data archive ·/iu,
+        );
+        assert(!productionNote, `${label} contains a production note: ${productionNote?.[0]}`);
+
         assert.equal(state?.path, finalPath, label);
         assert.equal(state.language, doc, label);
         assert.equal(state.documentLanguage, doc, label);
@@ -701,7 +715,7 @@ try {
           if (liveRoot && width === 1440) {
             const covers = await evaluate(`(async () => {
               const images = [...document.querySelectorAll(
-                '.hearing-cover-card .hearing-cover-image, .archive-cover-art img, ' +
+                '.hearing-cover-card .hearing-cover-image, .archive-cover-art img, .yanxuan-ocean-mark, ' +
                 '[data-archive-cover="flyme-archive"] .stack-card[data-top] img'
               )];
               const sources = [...new Map(images.map((image) => [image.src, image])).values()];
@@ -731,6 +745,88 @@ try {
           assert.equal(
             await evaluate("document.querySelectorAll('.portfolio-grid > a')[2]?.pathname"),
             prefix + 'projects/hearing-health/',
+            label,
+          );
+        }
+        if (path === 'projects/growth-experience/') {
+          assert.deepEqual(
+            state.chapterLinks,
+            ['#context', '#bookshelf', '#identity', '#member-shop', '#product-extensions'],
+            label,
+          );
+          const yanxuan = await evaluate(`(async () => {
+            const story = document.querySelector('.yanxuan-story');
+            const hero = document.querySelector('.yanxuan-hero-art');
+            const media = [...story.querySelectorAll('.yanxuan-figure img, .yanxuan-button-guideline img')];
+            await Promise.all(media.map((image) => { image.loading = 'eager'; return image.decode(); }));
+            return {
+              images: media.length,
+              links: story.querySelectorAll('a').length,
+              logo: Boolean(hero.querySelector('.project-cover-brand')),
+              hero: hero.querySelectorAll('.yanxuan-ocean [data-cover-layer]').length === 3 && hero.querySelector('.yanxuan-mountain-canvas').dataset.pulseCount === '3',
+              metrics: story.querySelectorAll('.yanxuan-chart-row').length,
+              milestones: story.querySelectorAll('.yanxuan-milestones dt').length,
+              phases: story.querySelectorAll('#member-shop .yanxuan-shop-cards > .tilt-card').length,
+              system: story.querySelectorAll('.yanxuan-button-scroll img').length,
+              stages: story.querySelectorAll('#context .yanxuan-context-cards > .tilt-card').length,
+              versions: story.querySelectorAll('.yanxuan-iteration-grid img').length,
+              appLogos: story.querySelectorAll('.yanxuan-app-logo').length,
+              individualScreens: story.querySelectorAll('.yanxuan-standalone-screens img').length,
+              vi: story.querySelectorAll('.yanxuan-brand-gallery img').length,
+              productEvidence: story.querySelectorAll('.yanxuan-yanyan-visuals img').length,
+              appStoreFeature: Boolean(story.querySelector('#yanyan-stories .yanxuan-recognition > svg'))
+                && getComputedStyle(story.querySelector('.yanxuan-recognition')).borderInlineStartWidth === '0px'
+                && !story.querySelector('#yanyan-stories .yanxuan-app-forecast')
+                && !/20%|3×/.test(story.querySelector('#yanyan-stories').innerText),
+              redesignCards: story.querySelectorAll('.yanxuan-redesign-cards > .tilt-card').length,
+              readoutFactors: story.querySelectorAll('.yanxuan-readout-factors > li').length,
+              readoutAndSku: /3[.]5%/.test(story.querySelector('.yanxuan-readout-intro').textContent)
+                && /31[.]4%/.test(story.querySelector('.yanxuan-readout-intro').textContent)
+                && /A 和 B 都采用 Hybrid|Both A and B used a hybrid implementation/.test(story.querySelector('.yanxuan-readout-factors').textContent)
+                && /约 10 种|about ten content types/.test(story.querySelector('#content-detail').textContent)
+                && !/来鸭|Laiya/.test(story.querySelector('#product-extensions').textContent),
+              award: Boolean(story.querySelector('#red-star-title')),
+              journey: story.querySelectorAll('.yanxuan-map-stage').length,
+              numbers: story.querySelectorAll('.yanxuan-roll-value').length,
+              productionLabelsAbsent: !/Figma 原稿|Figma archive:|Original Figma/.test(story.innerText),
+              textOnlySpecsRemoved: !story.querySelector('.yanxuan-brand-specs'),
+            };
+          })()`);
+          if (width === 1440) {
+            assert(
+              await evaluate(
+                `(() => { const d=[...document.querySelectorAll('.yanxuan-milestone-item dd:first-of-type')];const y=d.map(el=>el.getBoundingClientRect().top);return d.length===2&&Math.abs(y[0]-y[1])<1;})()`,
+              ),
+              `${label}: the milestone values align even when descriptions wrap`,
+            );
+          }
+          assert.deepEqual(
+            yanxuan,
+            {
+              images: 24,
+              links: 0,
+              logo: false,
+              hero: true,
+              metrics: 3,
+              milestones: 2,
+              phases: 3,
+              system: 1,
+              stages: 3,
+              versions: 4,
+              appLogos: 1,
+              individualScreens: 5,
+              vi: 2,
+              productEvidence: 2,
+              appStoreFeature: true,
+              redesignCards: 3,
+              readoutFactors: 2,
+              readoutAndSku: true,
+              award: true,
+              journey: 5,
+              numbers: 5,
+              productionLabelsAbsent: true,
+              textOnlySpecsRemoved: true,
+            },
             label,
           );
         }
@@ -843,7 +939,7 @@ try {
             !state.body.includes(language === 'zh' ? '下一轮怎么验证' : 'How to test it next'),
             label,
           );
-          assert(state.body.includes(language === 'zh' ? '4.5:1' : 'minimum contrast'), label);
+          assert(state.body.includes('4.5:1') && state.body.includes('WCAG 2.1'), label);
         }
         if (path === 'resume/') {
           const [responsibilities, outcomes] = state.tencent;
@@ -898,6 +994,403 @@ try {
       console.log(`Bilingual: ${path || '/ → work/'} at ${width}px`);
     }
   }
+  async function verifyYanxuanVisuals() {
+    const screenshotDir = process.env.YANXUAN_SCREENSHOTS;
+    const path = 'projects/growth-experience/?lang=zh';
+    async function jump(selector, block = 'start') {
+      await evaluate(
+        `document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:${JSON.stringify(block)},behavior:'instant'})`,
+      );
+      await sleep(400);
+    }
+    async function save(name) {
+      if (screenshotDir) {
+        const { data } = await call('Page.captureScreenshot', { format: 'png' });
+        await writeFile(join(screenshotDir, `${name}.png`), Buffer.from(data, 'base64'));
+      }
+    }
+    async function dialInkGaps(selector) {
+      const groups =
+        await evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].map(e=>{
+        const glyphs=[...e.querySelectorAll('.yanxuan-flap-front')];
+        const items=[glyphs.find(el=>el.textContent==='0')??glyphs.at(-1),e.querySelector('.yanxuan-roll-unit, .yanxuan-roll-percent'),e.querySelector('.yanxuan-roll-arrow')];
+        return items.map(el=>{const r=el.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,color:getComputedStyle(el).color.match(/[0-9]+/g).slice(0,3).map(Number)};});
+      })`);
+      const results = [];
+      for (const boxes of groups) {
+        const x = Math.floor(Math.min(...boxes.map((b) => b.x)));
+        const y = Math.floor(Math.min(...boxes.map((b) => b.y)));
+        const width = Math.ceil(Math.max(...boxes.map((b) => b.x + b.width))) - x;
+        const height = Math.ceil(Math.max(...boxes.map((b) => b.y + b.height))) - y;
+        const { data } = await call('Page.captureScreenshot', {
+          format: 'png',
+          captureBeyondViewport: true,
+          clip: { x, y, width, height, scale: 1 },
+        });
+        results.push(
+          await evaluate(`(async()=>{
+          const img=new Image();
+          img.src="data:image/png;base64,${data}";
+          await img.decode();
+          const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+          const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+          const boxes=${JSON.stringify(boxes.map((b) => ({ ...b, x: b.x - x, y: b.y - y })))};
+          return boxes.map(box=>{
+            const x=Math.max(0,Math.floor(box.x));const y=Math.max(0,Math.floor(box.y));
+            const w=Math.min(c.width-x,Math.ceil(box.width));const h=Math.min(c.height-y,Math.ceil(box.height));
+            const {data}=ctx.getImageData(x,y,w,h);
+            for(let row=h-1;row>=0;row--){
+              for(let col=0;col<w;col++){
+                const i=(row*w+col)*4;
+                if(box.color.every((v,j)=>Math.abs(data[i+j]-v)<37))return y+row;
+              }
+            }
+            return null;
+          });
+        })()`),
+        );
+      }
+      return results;
+    }
+    async function navigate(url, width) {
+      await call('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: width === 390 ? 880 : 1000,
+        deviceScaleFactor: 1,
+        mobile: width === 390,
+      });
+      await call('Page.navigate', { url: new URL(url, root).href });
+      for (let i = 0; i < 60; i++) {
+        if (await evaluate('document.readyState === "complete"')) break;
+        await sleep(120);
+      }
+      await sleep(450);
+    }
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    });
+    await navigate('work/?lang=zh', 1440);
+    await jump('.yanxuan-ocean', 'center');
+    await evaluate(
+      'Promise.all([...document.querySelectorAll(".yanxuan-ocean img")].map(i=>i.decode())).then(()=>true)',
+    );
+    const layerState = await evaluate(`(() => {
+      const scene = document.querySelector('.yanxuan-ocean');
+      return {
+        layers: [...scene.querySelectorAll('[data-cover-layer]')].map(e=>e.dataset.coverLayer),
+        pulses: Number(scene.querySelector('canvas').dataset.pulseCount),
+        particleCount: scene.querySelectorAll('.yanxuan-ocean-particles circle').length,
+        mark: getComputedStyle(scene.querySelector('.yanxuan-ocean-mark')).animationName,
+        diver: scene.querySelector('.yanxuan-ocean-diver').src.endsWith('/ocean-diver.svg')
+      };
+    })()`);
+    assert.deepEqual(layerState, {
+      layers: ['mountains', 'mark', 'water-activity'],
+      pulses: 3,
+      particleCount: 38,
+      mark: 'none',
+      diver: true,
+    });
+    await save('01-desktop-home');
+    const canvasFrame = 'document.querySelector(".yanxuan-mountain-canvas").toDataURL()';
+    const one = await evaluate(canvasFrame);
+    assert.equal(
+      await evaluate(`(()=>{
+      const c = document.querySelector('.yanxuan-mountain-canvas');
+      const top = c.getContext('2d').getImageData(0,Math.floor(c.height*.364),c.width,2).data;
+      return top.some((alpha, index)=>index%4===3 && alpha!==0);
+    })()`),
+      false,
+      'No wave geometry may be painted below the waterline',
+    );
+    const ridgeRegion = `(() => {const c=document.querySelector('.yanxuan-mountain-canvas');const r=c.getContext('2d').getImageData(Math.floor(c.width*.27),Math.floor(c.height*.17),Math.floor(c.width*.45),Math.floor(c.height*.185));return Array.from(r.data).filter((_,i)=>i%4===3);})()`;
+    const beforeRidge = await evaluate(ridgeRegion);
+    await sleep(900);
+    assert.notEqual(
+      await evaluate(canvasFrame),
+      one,
+      'Mountain echoes must spread between two frames',
+    );
+    const afterRidge = await evaluate(ridgeRegion);
+    const visiblyChanged = afterRidge.reduce(
+      (n, v, i) => n + Number(Math.abs(v - beforeRidge[i]) >= 10),
+      0,
+    );
+    assert(
+      visiblyChanged / afterRidge.length > 0.035,
+      'A meaningful area of the mountain visibly changes, rather than a nearly static repaint',
+    );
+    await save('01b-desktop-home-motion');
+    await evaluate(`new Promise((resolve,reject)=>{
+      const o = document.createElement('object');
+      o.id = 'qa-diver'; o.style = 'position:fixed;opacity:0;width:4px;height:4px';
+      o.data = document.querySelector('.yanxuan-ocean-diver').src;
+      o.onload = () => resolve(true); o.onerror = reject; document.body.append(o);
+    })`);
+    const finState = `(()=>{const d=document.querySelector('#qa-diver').contentDocument; return ['.body','.upper-fin','.lower-fin'].map(s=>d.defaultView.getComputedStyle(d.querySelector(s)).animationName);})()`;
+    assert.deepEqual(await evaluate(finState), ['none', 'upper-kick', 'lower-kick']);
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    });
+    assert.deepEqual(await evaluate(finState), ['none', 'none', 'none']);
+    await sleep(150);
+    const frozen = await evaluate(canvasFrame);
+    await sleep(230);
+    assert.equal(
+      await evaluate(canvasFrame),
+      frozen,
+      'Reduced-motion mountain echoes must be static',
+    );
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    });
+    await navigate(path, 1440);
+    await jump('.yanxuan-hero-art', 'center');
+    const heroState = await evaluate(`(() => {
+      const hero = document.querySelector('.yanxuan-hero-art');
+      const scene = hero.querySelector('.yanxuan-ocean');
+      return {layers:[...scene.querySelectorAll('[data-cover-layer]')].map(e=>e.dataset.coverLayer),pulses:Number(scene.querySelector('canvas').dataset.pulseCount),corner:!!hero.querySelector('img[src$="/home-logo.svg"]'),ratio:scene.clientWidth/scene.clientHeight, old:!!hero.querySelector('.yanxuan-launch-scene')};
+    })()`);
+    assert.deepEqual(heroState.layers, layerState.layers);
+    assert.equal(heroState.pulses, layerState.pulses);
+    assert(
+      !heroState.corner && !heroState.old && Math.abs(heroState.ratio - 4 / 3) < 0.01,
+      'Detail shares the original scene, without a corner logo or stretching',
+    );
+    const detailFrame = await evaluate(canvasFrame);
+    await sleep(480);
+    assert.notEqual(
+      await evaluate(canvasFrame),
+      detailFrame,
+      'The shared detail scene animates as well as the home scene',
+    );
+    await save('01c-detail-shared-cover');
+    await jump('.yanxuan-context-cards', 'center');
+    const pos = await evaluate(
+      `(()=>{const r=document.querySelector('.yanxuan-context-cards li').getBoundingClientRect();return {x:r.x+r.width*.78,y:r.y+r.height*.3};})()`,
+    );
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', ...pos });
+    await sleep(360);
+    assert(
+      await evaluate(
+        `(()=>{const c=document.querySelector('.yanxuan-context-cards li');return c.dataset.tiltHovered==='true' && Math.abs(parseFloat(c.style.getPropertyValue('--project-rotate-y')))>.1;})()`,
+      ),
+      'Yanxuan timeline tilt',
+    );
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
+    await jump('.yanxuan-iteration-grid', 'center');
+    assert(
+      await evaluate(
+        `Promise.all([...document.querySelectorAll('.yanxuan-iteration-grid .yanxuan-figure')].map(async e=>{ const image=e.querySelector('img'); image.loading='eager'; await image.decode(); const c=document.createElement('canvas'); c.width=image.naturalWidth; c.height=image.naturalHeight; const ctx=c.getContext('2d'); ctx.drawImage(image,0,0); return ctx.getImageData(0,0,1,1).data[3]<8 && getComputedStyle(e.querySelector('figcaption')).textAlign==='center'; })).then(a=>a.length===4&&a.every(Boolean))`,
+      ),
+      'Four interface images have transparent outer corners and centered captions',
+    );
+    await save('02-desktop-timeline');
+    await jump('.yanxuan-redesign', 'center');
+    const redesignPointer = await evaluate(
+      `(()=> {const r=document.querySelector('.yanxuan-redesign-cards li').getBoundingClientRect(); return {x:r.left+r.width*.79,y:r.top+r.height*.35};})()`,
+    );
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', ...redesignPointer });
+    await sleep(220);
+    assert(
+      await evaluate(
+        `document.querySelector('.yanxuan-redesign-cards li').dataset.tiltHovered==='true'`,
+      ),
+      'Home redesign cards use the shared pointer tilt',
+    );
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 3, y: 3 });
+    await save('02c-redesign-cards');
+
+    await jump('#red-star-title');
+    await save('02a-certificate');
+    await jump('#learning-journey-title');
+    await save('02b-journey');
+    await jump('#design-system');
+    assert(
+      await evaluate(
+        `['会员身份与控件用色','Color and membership status'].includes(document.querySelector('.yanxuan-system-notes h4:first-child').textContent)`,
+      ),
+      'System notes start with the new subheading',
+    );
+    await save('03-desktop-system');
+    await evaluate(
+      `(() => {const e=document.querySelector('.yanxuan-button-scroll'); e.focus({preventScroll:true}); e.scrollTop=0;})()`,
+    );
+    await call('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'PageDown',
+      code: 'PageDown',
+      windowsVirtualKeyCode: 34,
+    });
+    await call('Input.dispatchKeyEvent', {
+      type: 'keyUp',
+      key: 'PageDown',
+      code: 'PageDown',
+      windowsVirtualKeyCode: 34,
+    });
+    await sleep(300);
+    assert(
+      await evaluate('document.querySelector(".yanxuan-button-scroll").scrollTop > 20'),
+      'Member button board keyboard scroll',
+    );
+    await evaluate('document.activeElement.blur()');
+    const motionState = `(() => [...document.querySelectorAll('.yanxuan-chart-row:first-child .yanxuan-chart-span')].map(el=>getComputedStyle(el).animationName))()`;
+    const waitChart = async (value) => {
+      for (let i = 0; i < 25; i++) {
+        const actual = await evaluate(
+          'document.querySelector(".yanxuan-experiment-chart").dataset.flipped === "true"',
+        );
+        if (actual === value) return;
+        await sleep(70);
+      }
+      assert.fail('Chart did not ' + (value ? 'enter' : 'reset'));
+    };
+    await jump('#validation');
+    await waitChart(true);
+    assert.deepEqual(await evaluate(motionState), ['yanxuan-lift-replay', 'yanxuan-lift-replay']);
+    assert.deepEqual(
+      await evaluate(
+        `[...document.querySelectorAll('.yanxuan-chart-figures span:nth-child(2)')].map(e=>e.textContent.trim())`,
+      ),
+      ['+3.5% B', '+3.4% B', '+9.2% B'],
+    );
+    await jump('#identity');
+    await waitChart(false);
+    assert(
+      await evaluate(
+        `!document.querySelector('.yanxuan-experiment-summary .yanxuan-roll-value').hasAttribute('data-flipped')`,
+      ),
+    );
+    await jump('#validation');
+    await waitChart(true);
+    assert.deepEqual(await evaluate(motionState), ['yanxuan-lift-replay', 'yanxuan-lift-replay']);
+    assert.equal(
+      await evaluate(
+        'getComputedStyle(document.querySelector(".yanxuan-flap-rotor")).animationName',
+      ),
+      'yanxuan-dial-turn',
+    );
+    assert.equal(
+      await evaluate(
+        'getComputedStyle(document.querySelector(".yanxuan-roll-arrow")).animationName',
+      ),
+      'yanxuan-dial-arrow',
+    );
+    assert(
+      await evaluate(
+        `[...document.querySelectorAll('.yanxuan-experiment-summary .yanxuan-roll-value > .sr-only')].every(e=>!e.textContent.includes('+'))`,
+      ),
+      'The three highlighted lifts do not repeat the increase marker',
+    );
+    await sleep(1100);
+    const experimentInk = await dialInkGaps('.yanxuan-experiment-summary .yanxuan-roll-visual');
+    assert(
+      experimentInk.length === 3 &&
+        experimentInk.every((y) => !y.includes(null) && Math.max(...y) - Math.min(...y) <= 2),
+      `Experiment digits, percent and marker align optically: ${JSON.stringify(experimentInk)}`,
+    );
+    await save('04-desktop-chart');
+    await jump('#validation-readout-title', 'center');
+    await save('04b-desktop-readout');
+    await jump('#identity');
+    await evaluate(
+      'Promise.all([...document.querySelectorAll(".yanxuan-brand-gallery img")].map(e=>e.decode()))',
+    );
+    assert(
+      await evaluate(
+        `(() => {const [a,b]=[...document.querySelectorAll('.yanxuan-brand-gallery img')].map(el=>el.getBoundingClientRect());return Math.abs(a.height-b.height)<2&&b.width>a.width;})()`,
+      ),
+      'VI images share a height, not a width',
+    );
+    await jump('#benefits');
+    assert(
+      await evaluate(
+        `Promise.all([...document.querySelectorAll('.yanxuan-membership-screens img')].map(async e=>{e.loading='eager';await e.decode();return e.naturalWidth===647&&e.naturalHeight===1250&&getComputedStyle(e).borderTopWidth==='0px'}) ).then(a=>a.length===2&&a.every(Boolean))`,
+      ),
+      'Membership graphics are naturally sized with checkout removed',
+    );
+    await save('05a-desktop-membership');
+    await jump('#content-detail');
+    await save('05b-desktop-sku');
+    await jump('#identity');
+    await save('05-desktop-brand');
+    await jump('#yanyan-stories');
+    assert.equal(await evaluate('document.querySelector("#laiya")'), null);
+    assert(
+      await evaluate(
+        `(() => {const [a,b]=Array.from(document.querySelectorAll('.yanxuan-yanyan-visuals img'),img=>img.getBoundingClientRect());return Math.abs(a.height-b.height)<2&&b.width>a.width;})()`,
+      ),
+      'Independent app evidence aligns by height',
+    );
+    await save('06-desktop-product');
+    await jump('#milestones');
+    assert.equal(
+      await evaluate(
+        'getComputedStyle(document.querySelector(".yanxuan-milestones .yanxuan-flap-rotor")).animationName',
+      ),
+      'yanxuan-dial-turn',
+    );
+    await jump('#identity');
+    await sleep(160);
+    assert.equal(
+      await evaluate(
+        `document.querySelectorAll('.yanxuan-milestones .yanxuan-roll-value[data-flipped]').length`,
+      ),
+      0,
+    );
+    await jump('#milestones');
+    await sleep(130);
+    assert(
+      await evaluate(
+        `[...document.querySelectorAll('.yanxuan-milestones .yanxuan-roll-arrow')].every(e=>e.querySelector('path[fill="currentColor"]')&&getComputedStyle(e).animationName==='yanxuan-dial-arrow')`,
+      ),
+      'Rounded solid milestone triangles replay on return',
+    );
+    assert(
+      await evaluate(
+        `[...document.querySelectorAll('.yanxuan-milestones .yanxuan-roll-arrow')].every(e=>{const keyframes=e.getAnimations().flatMap(a=>a.effect.getKeyframes()); return parseFloat(getComputedStyle(e).width)<=15 && keyframes.some(k=>k.transform?.includes('translateY(6px) rotateX(-116deg)'))&&keyframes.some(k=>k.transform?.includes('rotateX(16deg)'));})`,
+      ),
+      'Small triangles flip upward and overshoot before settling',
+    );
+    await sleep(1100);
+    const milestoneInk = await dialInkGaps('.yanxuan-milestones .yanxuan-roll-visual');
+    assert(
+      milestoneInk.length === 2 &&
+        milestoneInk.every((y) => !y.includes(null) && Math.max(...y) - Math.min(...y) <= 2),
+      `Milestone digits, units and markers align by visible ink: ${JSON.stringify(milestoneInk)}`,
+    );
+    await save('07-desktop-milestones');
+    assert(
+      await evaluate(
+        `Array.from(document.querySelectorAll('.yanxuan-milestone-item .yanxuan-roll-value')).every(el=>{const sr=el.querySelector('.sr-only'),visual=el.querySelector('.yanxuan-roll-visual');return getComputedStyle(sr).position==='absolute' && visual.getBoundingClientRect().width<=el.closest('dd').clientWidth+1 && el.querySelectorAll('.yanxuan-flap').length>=1})`,
+      ),
+      'One readable milestone value, without overrun',
+    );
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    });
+    assert.equal((await evaluate(motionState))[0], 'none');
+    assert.equal(
+      await evaluate(
+        'getComputedStyle(document.querySelector(".yanxuan-milestone-item figure")).animationName',
+      ),
+      'none',
+    );
+    await navigate(path, 390);
+    await jump('#validation');
+    await save('08-mobile-chart');
+    await jump('#validation-readout-title', 'center');
+    await save('08b-mobile-readout');
+    await jump('#identity');
+    await save('09-mobile-brand');
+    await jump('#yanyan-stories');
+    await save('10-mobile-product');
+    assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
+    console.log(
+      'Yanxuan: original assets, tilt, visual order, scroll response and reduced motion verified.',
+    );
+  }
+
   async function verifyInteractions() {
     context = `${new URL('work/?lang=en', root).href} at 1440px — cover hover and playback`;
     await call('Emulation.setDeviceMetricsOverride', {
@@ -946,7 +1439,12 @@ try {
       '[data-archive-cover="zhihu-7-8"]',
       '[data-archive-cover="flyme-archive"]',
     ]) {
-      const restingScale = selector === '[data-archive-cover="flyme-archive"]' ? 1.0625 : 1.25;
+      const restingScale =
+        selector === '[data-archive-cover="flyme-archive"]'
+          ? 1.0625
+          : selector === '[data-archive-cover="growth-experience"]'
+            ? 1.125
+            : 1.25;
       await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
       await waitForZoom(selector, (state) => state.mark, 'cover and mark ready');
       await evaluate('document.fonts.ready.then(() => true)');
@@ -1012,8 +1510,13 @@ try {
     console.log(
       'Public route and asset checks passed. Animation timing is checked on the local export.',
     );
-  } else if (requestedRoutes.length === 0) {
-    await verifyInteractions();
+  } else {
+    if (requestedRoutes.length === 0) await verifyInteractions();
+    if (selectedPaths.some(([path]) => path === 'projects/growth-experience/')) {
+      if (process.env.YANXUAN_VISUAL_QA === '1') await verifyYanxuanVisuals();
+      context = 'Yanxuan in-page language and mobile chapter navigation';
+      await verifyCaseLanguageSwitch('growth-experience', '#member-shop');
+    }
   }
 } catch (error) {
   console.error(`Browser verification failed: ${context}`);

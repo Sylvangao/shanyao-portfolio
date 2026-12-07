@@ -69,8 +69,8 @@ export const yunjiChapters = [
     ],
     image: 'team-knowledge-hub',
     caption: [
-      '团队知识库界面原稿。左侧集中列出团队下的知识库及最近文档，右侧保留当前文档和任务面板，便于查看团队内容时保留工作上下文。',
-      'Original Chinese interface. The left panel groups the team’s knowledge bases and recent documents, while the current document and task panel stay visible on the right.',
+      '左侧列出团队知识库和最近文档，右侧保留当前文档和任务面板。切换内容时，不用先离开手头的工作。',
+      'The left panel lists the team’s knowledge bases and recent documents. The current document and task panel stay visible on the right while people look for something else.',
     ],
   },
   {

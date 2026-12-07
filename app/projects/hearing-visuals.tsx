@@ -87,9 +87,7 @@ export function HearingScreen({
         target="_blank"
         rel="noreferrer"
         data-framing={framing}
-        aria-label={
-          copy(['查看完整原始界面：', 'Open the full original interface: ']) + copy(caption)
-        }
+        aria-label={copy(['查看完整界面：', 'Open the full interface: ']) + copy(caption)}
       >
         <img
           src={source}
@@ -100,10 +98,7 @@ export function HearingScreen({
           loading="lazy"
         />
       </a>
-      <figcaption>
-        <span>{copy(['原始产品界面', 'Original UI · Chinese'])}</span>
-        {copy(caption)}
-      </figcaption>
+      <figcaption>{copy(caption)}</figcaption>
     </figure>
   );
 }

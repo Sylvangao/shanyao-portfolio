@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1500" viewBox="0 0 2000 1500" fill="none"><g clip-path="url(#clip0_139_81685)"><g clip-path="url(#clip1_139_81685)"><g filter="url(#filter2_f_139_81685)">
+<path d="M169.43 536.047H1830.97V983.386H169.43V536.047Z" fill="url(#paint2_radial_139_81685)" />
+</g>
+<path d="M407.422 535.276H1581.96V537.259H407.422V535.276Z" fill="url(#paint3_linear_139_81685)" />
+</g></g><defs>
+<filter id="filter2_f_139_81685" x="153.83" y="520.447" width="1692.74" height="478.538" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="7.8" result="effect1_foregroundBlur_139_81685" />
+</filter>
+<radialGradient id="paint2_radial_139_81685" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(995.793 551.693) scale(782.291 367.677)">
+<stop stop-color="#CC9B65" stop-opacity="0.33" />
+<stop offset="0.54" stop-color="#E2BB89" stop-opacity="0.15" />
+<stop offset="1" stop-color="#F8E7CF" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="paint3_linear_139_81685" x1="407.422" y1="536.047" x2="1581.96" y2="536.047" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E6C499" stop-opacity="0" />
+<stop offset="0.28" stop-color="#FFFFF5" stop-opacity="0.48" />
+<stop offset="0.5" stop-color="#FFF6E4" stop-opacity="0.82" />
+<stop offset="0.72" stop-color="#FFFFF5" stop-opacity="0.48" />
+<stop offset="1" stop-color="#E6C499" stop-opacity="0" />
+</linearGradient>
+<clipPath id="clip0_139_81685">
+<rect width="2000" height="1500" fill="white" />
+</clipPath>
+<clipPath id="clip1_139_81685">
+<rect width="2336.4" height="969.6" fill="white" transform="translate(-168 265)" />
+</clipPath>
+</defs>
+</svg>

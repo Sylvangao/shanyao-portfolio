@@ -1,23 +1,39 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import { IconBuilding, IconCalendar, IconTools } from '@tabler/icons-react';
+import { IconBuilding, IconCalendar, IconTools, IconUserCircle } from '@tabler/icons-react';
 import { TiltCard } from '../components/tilt-card';
 import { SiteHeader } from '../site-header';
 import { useLanguage } from '../use-language';
 import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
 import { archiveCases, type Localized, type ArchiveSection } from './archive-content';
-import { ArchiveCover, ArchiveCoverBrand, type ArchiveSlug } from './archive-cover';
+import {
+  ArchiveCover,
+  ArchiveCoverBrand,
+  YanxuanHomeCover,
+  type ArchiveSlug,
+} from './archive-cover';
 import { archiveChapterLabels } from './archive-chapters';
 import { flymeArtwork } from './flyme-artwork';
+import { YanxuanStory } from './yanxuan-story';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Copy = (value: Localized) => string;
 
 function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: boolean }) {
-  const { decisions, results, evidence, sources, artwork } = topic;
+  const { decisions, results, evidence, evidenceLayout, journey, sources, artwork } = topic;
   return (
     <>
+      {journey && (
+        <ol className="archive-journey">
+          {journey.map(({ title, detail }) => (
+            <li key={title[0]}>
+              <h4>{copy(title)}</h4>
+              <p>{copy(detail)}</p>
+            </li>
+          ))}
+        </ol>
+      )}
       {decisions && (
         <div className="archive-decisions">
           {decisions.map(({ title, body }) => (
@@ -65,7 +81,7 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
         </div>
       )}
       {evidence && (
-        <div className="archive-evidence" data-count={evidence.length}>
+        <div className="archive-evidence" data-count={evidence.length} data-layout={evidenceLayout}>
           {evidence.map(({ name, caption }) => {
             const src = `${base}/projects/archive-2023/figma-${name}.webp`;
             return (
@@ -115,7 +131,10 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
   };
 
   return (
-    <ProjectDetailShell lang={lang} className="yunji-case archive-case">
+    <ProjectDetailShell
+      lang={lang}
+      className={`yunji-case archive-case${slug === 'growth-experience' ? ' yanxuan-case' : ''}`}
+    >
       <SiteHeader
         active="work"
         lang={lang}
@@ -148,6 +167,16 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
             <ProjectFactLabel icon={IconTools}>{zh ? '设计范围' : 'Design scope'}</ProjectFactLabel>
             <dd>{project.labels.map(copy).join(' · ')}</dd>
           </div>
+          {slug === 'growth-experience' && (
+            <div>
+              <ProjectFactLabel icon={IconUserCircle}>{zh ? '角色' : 'Role'}</ProjectFactLabel>
+              <dd>
+                {zh
+                  ? '早期核心设计师 · 后期团队管理'
+                  : 'Core designer early on · Later managed the design team'}
+              </dd>
+            </div>
+          )}
         </dl>
       </ProjectCaseHero>
       {slug === 'flyme-archive' ? (
@@ -159,6 +188,14 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
             height={flymeArtwork.height}
             decoding="async"
           />
+        </div>
+      ) : slug === 'growth-experience' ? (
+        <div
+          className="yunji-width archive-hero-art yanxuan-hero-art"
+          role="img"
+          aria-label={copy(project.coverAlt)}
+        >
+          <YanxuanHomeCover />
         </div>
       ) : (
         <div
@@ -183,59 +220,63 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
           </a>
         ))}
       </nav>
-      <article className="yunji-story yunji-width archive-story">
-        {chapters.map(({ label, topics: [first, ...rest] }, index) => (
-          <section
-            className="yunji-chapter archive-chapter"
-            key={first.id}
-            id={first.id}
-            aria-labelledby={`${first.id}-title`}
-          >
-            <header className="yunji-chapter-heading">
-              {slug !== 'flyme-archive' && (
-                <p className="yunji-eyebrow">
-                  {String(index + 1).padStart(2, '0')} / {copy(label)}
-                </p>
+      {slug === 'growth-experience' ? (
+        <YanxuanStory zh={zh} />
+      ) : (
+        <article className="yunji-story yunji-width archive-story">
+          {chapters.map(({ label, topics: [first, ...rest] }, index) => (
+            <section
+              className="yunji-chapter archive-chapter"
+              key={first.id}
+              id={first.id}
+              aria-labelledby={`${first.id}-title`}
+            >
+              <header className="yunji-chapter-heading">
+                {slug !== 'flyme-archive' && (
+                  <p className="yunji-eyebrow">
+                    {String(index + 1).padStart(2, '0')} / {copy(label)}
+                  </p>
+                )}
+                <h2 id={`${first.id}-title`}>{copy(first.title)}</h2>
+              </header>
+              {first.body && (
+                <div className="yunji-copy">
+                  {copy(first.body)
+                    .split('\n\n')
+                    .map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                </div>
               )}
-              <h2 id={`${first.id}-title`}>{copy(first.title)}</h2>
-            </header>
-            {first.body && (
-              <div className="yunji-copy">
-                {copy(first.body)
-                  .split('\n\n')
-                  .map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+              <div className="archive-chapter-body">
+                <Evidence topic={first} copy={copy} zh={zh} />
+                {rest.map((topic) => (
+                  <section
+                    className="archive-topic"
+                    key={topic.id}
+                    id={topic.id}
+                    aria-labelledby={`${topic.id}-title`}
+                  >
+                    <div className="archive-topic-heading">
+                      <h3 id={`${topic.id}-title`}>{copy(topic.title)}</h3>
+                      {topic.body && (
+                        <div className="yunji-copy">
+                          {copy(topic.body)
+                            .split('\n\n')
+                            .map((paragraph) => (
+                              <p key={paragraph}>{paragraph}</p>
+                            ))}
+                        </div>
+                      )}
+                    </div>
+                    <Evidence topic={topic} copy={copy} zh={zh} />
+                  </section>
+                ))}
               </div>
-            )}
-            <div className="archive-chapter-body">
-              <Evidence topic={first} copy={copy} zh={zh} />
-              {rest.map((topic) => (
-                <section
-                  className="archive-topic"
-                  key={topic.id}
-                  id={topic.id}
-                  aria-labelledby={`${topic.id}-title`}
-                >
-                  <div className="archive-topic-heading">
-                    <h3 id={`${topic.id}-title`}>{copy(topic.title)}</h3>
-                    {topic.body && (
-                      <div className="yunji-copy">
-                        {copy(topic.body)
-                          .split('\n\n')
-                          .map((paragraph) => (
-                            <p key={paragraph}>{paragraph}</p>
-                          ))}
-                      </div>
-                    )}
-                  </div>
-                  <Evidence topic={topic} copy={copy} zh={zh} />
-                </section>
-              ))}
-            </div>
-          </section>
-        ))}
-      </article>
+            </section>
+          ))}
+        </article>
+      )}
     </ProjectDetailShell>
   );
 }

@@ -539,6 +539,11 @@ html[data-preview-theme='dark'] .project-tag {
   --cover-touch-scale: 0.85;
 }
 
+.yanxuan-cover {
+  --cover-rest-scale: 1.125;
+  --cover-touch-scale: 0.9;
+}
+
 .launch-cover-composition {
   position: absolute;
   inset: 0;

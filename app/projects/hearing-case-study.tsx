@@ -210,8 +210,8 @@ export function HearingCaseStudy() {
               <footer className="hearing-concept-notes">
                 <p className="hearing-note">
                   {copy([
-                    '上图为当时的中文方案，按报告顺序排列。来源：《纯音测试小程序界面访谈报告》（2022 年 8 月），第 2–3、5–7、10–11 页。',
-                    'Original Chinese-language concepts, shown in report order. Source: Pure-tone Mini Program interface interview report (August 2022), pp. 2–3, 5–7 and 10–11.',
+                    '访谈记录：《纯音测试小程序界面访谈报告》（2022 年 8 月），第 2–3、5–7、10–11 页。',
+                    'Interview findings: Pure-tone Mini Program interface interview report (August 2022), pp. 2–3, 5–7 and 10–11.',
                   ])}
                 </p>
                 <p className="hearing-note">
@@ -556,8 +556,8 @@ export function HearingCaseStudy() {
             ))}
             <p className="hearing-note">
               {copy([
-                '案例素材：2022 年 AI 测听设计提案、首页访谈、Figma 界面总览与志愿者手册。设计检查参考 WCAG 2.1：普通文本对比度至少 4.5:1，相关操作不能只靠颜色传达状态。它是设计参照，不代表产品已做合规认证。',
-                'Case material: the 2022 hearing-test proposal, home-screen interviews, the Figma interface overview and the volunteer guide. WCAG 2.1 informed checks such as 4.5:1 minimum contrast for normal text and not relying on color alone. This was a design reference, not a compliance certification.',
+                '设计检查参考 WCAG 2.1：普通文本对比度至少 4.5:1，不能只靠颜色提示操作状态。这是设计参照，不代表产品已通过合规认证。',
+                'We used WCAG 2.1 to check for at least 4.5:1 contrast in normal text and to make sure color was not the only cue for a control’s state. These were design checks, not a compliance certification.',
               ])}{' '}
               <a href={sources[0][0]} target="_blank" rel="noreferrer">
                 {copy(sources[0][1])} ↗

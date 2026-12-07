@@ -62,7 +62,7 @@ function Figure({
         href={source}
         target="_blank"
         rel="noreferrer"
-        aria-label={zh ? '打开原图查看细节' : 'Open image to view details'}
+        aria-label={zh ? '查看界面细节' : 'Open image to view details'}
       >
         {hero && (
           <div className="yunji-image-brand">
