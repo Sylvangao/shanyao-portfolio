@@ -122,7 +122,7 @@ html[data-preview-theme='dark'] .footer-meta small {
 html[data-preview-theme='dark'] .footer-rule {
   background: rgba(255, 255, 255, 0.1);
 }
-html[data-preview-theme='dark'] .footer-contact-root .footer-contact-trigger {
+html[data-preview-theme='dark'] .footer-contacts a {
   background: rgba(255, 255, 255, 0.045);
   border-color: rgba(255, 255, 255, 0.15);
   color: #d5d6df;
@@ -142,7 +142,7 @@ html[data-preview-theme='dark']
     .contact-trigger:not(.footer-contact-trigger):hover,
     .contact-action[data-open='true'] .contact-trigger:not(.footer-contact-trigger),
     .portfolio-card:hover .portfolio-glass,
-    .footer-contact-root .footer-contact-trigger:hover
+    .footer-contacts a:hover
   ) {
   background: rgba(48, 50, 64, 0.84);
 }

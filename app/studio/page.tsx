@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from 'react';
 import styles from './studio.module.css';
-import { ContactPopover } from '../contact-popover';
 import { useLanguage, useLanguageHref } from '../use-language';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -367,9 +366,16 @@ export default function StudioPage() {
               )}
             </p>
           </div>
+          <a href="mailto:nealgao@163.com" className={styles.footerButton}>
+            {t('聊聊合作', 'Discuss working together')}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </a>
         </div>
         <div className={styles.footerBottom}>
-          <ContactPopover lang={lang} variant="footer" />
+          <a href="mailto:nealgao@163.com">nealgao@163.com</a>
+          <a href="tel:+8615319925652">+86 153 1992 5652</a>
           <span>© 2026 Shanyao Gao</span>
           <a href="#top">{t('回到顶部', 'Back to top')}</a>
         </div>

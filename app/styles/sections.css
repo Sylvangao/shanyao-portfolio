@@ -515,18 +515,96 @@ main[lang='zh-CN'] .value-card p {
   opacity: var(--footer-chrome-reveal);
   will-change: opacity;
 }
+.footer-divider > .footer-contact-root {
+  position: absolute;
+  z-index: 3;
+  right: 8%;
+  top: 50%;
+  margin: 0;
+  opacity: var(--footer-chrome-reveal);
+  transform: translate(var(--footer-button-shift), -50%);
+  will-change: transform, opacity;
+}
 .footer-contact-root .contact-action {
+  width: max-content;
   margin: 0;
 }
-.footer-contact-root .footer-contact-popover {
-  position: absolute;
-  inset: auto auto calc(100% + 12px) 0;
-  transform: translateY(8px) scale(0.97);
-  transform-origin: left bottom;
+.footer-contact-trigger.contact-trigger {
+  --contact-x: 0px;
+  --contact-y: 0px;
+  --contact-label-x: 0px;
+  --contact-label-y: 0px;
+  width: clamp(156px, 11vw, 176px);
+  height: clamp(156px, 11vw, 176px);
+  padding: 0 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(20, 20, 22, 0.98), rgba(0, 0, 0, 0.96));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    0 25px 54px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(25px) saturate(130%);
+  -webkit-backdrop-filter: blur(25px) saturate(130%);
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 400;
+  line-height: 1;
+  transform: translate3d(var(--contact-x), var(--contact-y), 0);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
-.footer-contact-root .contact-action[data-placement='below'] .footer-contact-popover {
-  inset: calc(100% + 12px) auto auto 0;
-  transform-origin: left top;
+.footer-contact-trigger .contact-label {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  transform: translate3d(var(--contact-label-x), var(--contact-label-y), 0);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.footer-contact-trigger.contact-trigger:hover {
+  background: linear-gradient(145deg, #29292c, #050505);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 30px 64px rgba(0, 0, 0, 0.26);
+  transform: translate3d(var(--contact-x), var(--contact-y), 0) scale(1.035);
+}
+.footer-contact-root .contact-action[data-open='true'] .footer-contact-trigger {
+  background: linear-gradient(145deg, #29292c, #050505);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 30px 64px rgba(0, 0, 0, 0.26);
+  transform: translate3d(var(--contact-x), var(--contact-y), 0) scale(1.035);
+}
+.footer-contact-popover {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(242, 245, 250, 0.76));
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 24px 70px rgba(22, 31, 52, 0.2);
+  color: #171717;
+}
+.footer-contact-popover .wechat-qr {
+  border-color: #fff;
+  background: #fff;
+}
+.footer-contact-popover .contact-popover-copy > span {
+  color: rgba(23, 23, 23, 0.62);
+}
+.footer-contact-popover {
+  left: auto;
+  right: 0;
+  top: auto;
+  bottom: calc(100% + 22px);
+  transform: translateY(8px) scale(0.97);
+  transform-origin: right bottom;
 }
 .footer-contact-root .contact-action[data-open='true'] .footer-contact-popover {
   transform: translateY(0) scale(1);
@@ -542,11 +620,9 @@ main[lang='zh-CN'] .value-card p {
     opacity 0.12s linear,
     filter 0.12s linear;
 }
-.footer-contact-root .footer-contact-trigger {
-  justify-content: center;
+.footer-contacts a {
   min-width: 190px;
-  min-height: 44px;
-  padding-inline: 24px;
+  padding: 17px 24px;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 999px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(225, 227, 232, 0.42));
@@ -563,7 +639,7 @@ main[lang='zh-CN'] .value-card p {
     border-color 0.25s ease,
     transform 0.25s ease;
 }
-.footer-contact-root .footer-contact-trigger:hover {
+.footer-contacts a:hover {
   border-color: #fff;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(233, 235, 239, 0.62));
   transform: translateY(-2px);
@@ -700,10 +776,19 @@ main[lang='zh-CN'] .value-card p {
     gap: 8px;
     margin-top: 68px;
   }
-  .footer-contact-root .footer-contact-trigger {
+  .footer-divider > .footer-contact-root {
+    right: 12px;
+  }
+  .footer-contact-trigger.contact-trigger {
+    width: 124px;
+    height: 124px;
+    padding: 0 18px;
+    font-size: 17px;
+  }
+  .footer-contacts a {
     min-width: 170px;
-    padding-inline: 15px;
-    font-size: 14px;
+    padding: 11px 15px;
+    font-size: 12px;
   }
   .footer-meta {
     max-width: none;
@@ -758,11 +843,39 @@ main[lang='zh-CN'] .value-card p {
   .footer-divider {
     margin-top: 56px;
   }
+  .footer-divider > .footer-contact-root {
+    right: 4px;
+  }
+  .footer-contact-trigger.contact-trigger {
+    width: 108px;
+    height: 108px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .footer-contact-trigger .contact-label {
+    white-space: nowrap;
+  }
   .footer-contacts {
     margin-top: 76px;
   }
+  .footer-contacts a {
+    min-width: 166px;
+  }
   .footer-meta {
     margin-top: 56px;
+  }
+  .footer-contact-popover {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: min(360px, calc(100vw - 40px));
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.97);
+    transform-origin: center;
+  }
+  .footer-contact-root .contact-action[data-open='true'] .footer-contact-popover {
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -787,6 +900,25 @@ main[lang='zh-CN'] .value-card p {
     --footer-chrome-reveal: 1 !important;
     --footer-text-clarity: 1 !important;
   }
+}
+
+.footer-contact-arrow {
+  display: block;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .footer-contact-trigger .contact-label {
+    gap: 6px;
+  }
+  .footer-contact-arrow {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.footer-contact-trigger .contact-label > .text-reveal {
+  flex: none;
+  white-space: nowrap;
 }
 
 /* Lift the contact overlay above the decorative footer reveal curve. */

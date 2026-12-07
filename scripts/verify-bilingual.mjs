@@ -653,9 +653,9 @@ try {
         assert.deepEqual(
           state.footer,
           {
-            labels: ['WeChat: nealgao'],
-            personalLinks: 0,
-            qr: [prefix + 'profile/shanyao-wechat-qr.svg'],
+            labels: path === 'studio/' ? [] : [language === 'zh' ? '联系我' : 'Get in touch'],
+            personalLinks: path === 'studio/' ? 3 : 2,
+            qr: path === 'studio/' ? [] : [prefix + 'profile/shanyao-wechat-qr.svg'],
           },
           `${label} footer contact`,
         );
