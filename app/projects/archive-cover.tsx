@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Language } from '../use-language';
+import { ProjectCoverStack } from '../project-cover-stack';
+import { flymeArtwork } from './flyme-artwork';
 
 const design = {
   'growth-experience': {
@@ -16,22 +18,29 @@ const design = {
     accent: '#cbdcfe',
     panels: [0, 1, 2],
   },
-  'flyme-archive': {
-    brand: ['魅族 Flyme', 'Meizu Flyme'],
-    color: '#364d79',
-    paper: '#f3f6fa',
-    accent: '#d3def3',
-    panels: [],
-  },
 } as const;
 
-export type ArchiveSlug = keyof typeof design;
+export type ArchiveSlug = keyof typeof design | 'flyme-archive';
 
 export function isArchiveSlug(slug: string): slug is ArchiveSlug {
-  return Object.hasOwn(design, slug);
+  return slug === 'flyme-archive' || Object.hasOwn(design, slug);
 }
 
 export function ArchiveCoverBrand({ slug, lang }: { slug: ArchiveSlug; lang: Language }) {
+  if (slug === 'flyme-archive') {
+    return (
+      <span className="project-cover-brand">
+        <img
+          src={flymeArtwork.logo}
+          width={440}
+          height={158}
+          alt=""
+          decoding="async"
+          draggable={false}
+        />
+      </span>
+    );
+  }
   const { brand, color } = design[slug];
   return (
     <span className="project-cover-brand archive-cover-wordmark" style={{ color }}>
@@ -40,7 +49,19 @@ export function ArchiveCoverBrand({ slug, lang }: { slug: ArchiveSlug; lang: Lan
   );
 }
 
-export function ArchiveCover({ slug }: { slug: ArchiveSlug }) {
+export function ArchiveCover({ slug, lang }: { slug: ArchiveSlug; lang: Language }) {
+  if (slug === 'flyme-archive') {
+    return (
+      <ProjectCoverStack
+        archiveSlug={slug}
+        width={flymeArtwork.width}
+        height={flymeArtwork.height}
+        slides={Object.values(flymeArtwork.sections).flatMap((images) =>
+          images.map(({ src, alt }) => ({ src, alt: alt[lang === 'zh' ? 0 : 1] })),
+        )}
+      />
+    );
+  }
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   const { paper, accent, panels } = design[slug];
   const source = `${base}/projects/archive-2023/${slug}.webp`;
@@ -56,30 +77,24 @@ export function ArchiveCover({ slug }: { slug: ArchiveSlug }) {
       }
       aria-hidden="true"
     >
-      {slug === 'flyme-archive' ? (
-        <div className="archive-cover-weather">
-          <img src={source} width={1440} height={720} alt="" loading="lazy" />
-        </div>
-      ) : (
-        <div className="archive-cover-devices">
-          {panels.map((panel) => (
-            <div className="archive-cover-device" key={panel}>
-              <img
-                src={source}
-                width={1440}
-                height={720}
-                style={
-                  {
-                    '--archive-strip-offset': `${-((212 + panel * 360) / 296) * 100}%`,
-                  } as CSSProperties
-                }
-                alt=""
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="archive-cover-devices">
+        {panels.map((panel) => (
+          <div className="archive-cover-device" key={panel}>
+            <img
+              src={source}
+              width={1440}
+              height={720}
+              style={
+                {
+                  '--archive-strip-offset': `${-((212 + panel * 360) / 296) * 100}%`,
+                } as CSSProperties
+              }
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

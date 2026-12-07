@@ -543,7 +543,7 @@ html[data-preview-theme='dark'] .project-tag {
   position: absolute;
   left: 15.3%;
   top: 16.1%;
-  height: 4.5%;
+  height: var(--project-brand-height, 4.5%);
   width: auto;
   pointer-events: none;
 }
@@ -561,8 +561,13 @@ html[data-preview-theme='dark'] .project-tag {
     /* Match the resting 1.25× composition without inheriting its transforms. */
     left: 6.625%;
     top: 7.625%;
-    height: 5.625%;
+    height: var(--project-brand-desktop-height, 5.625%);
   }
+}
+
+.project-fixed-brand > :is(.yunji-home-brand, .launch-cover-logo) {
+  --project-brand-height: 4.05%;
+  --project-brand-desktop-height: 5.0625%;
 }
 
 .project-cover-brand {
@@ -599,13 +604,12 @@ html[data-preview-theme='dark'] .project-tag {
   position: absolute;
   inset: 50% auto auto 50%;
   width: 72%;
-  aspect-ratio: 2048 / 871;
   translate: -50% -46%;
   perspective: 900px;
 }
 .launch-cover-stack > .stack {
   height: auto;
-  aspect-ratio: 2048 / 871;
+  aspect-ratio: inherit;
 }
 .launch-cover-stack .stack-card-face {
   outline: 3px solid #fff;

@@ -9,12 +9,13 @@ import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project
 import { archiveCases, type Localized, type ArchiveSection } from './archive-content';
 import { ArchiveCover, ArchiveCoverBrand, type ArchiveSlug } from './archive-cover';
 import { archiveChapterLabels } from './archive-chapters';
+import { flymeArtwork } from './flyme-artwork';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Copy = (value: Localized) => string;
 
 function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: boolean }) {
-  const { decisions, results, evidence, sources } = topic;
+  const { decisions, results, evidence, sources, artwork } = topic;
   return (
     <>
       {decisions && (
@@ -47,6 +48,21 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
             ))}
           </tbody>
         </table>
+      )}
+      {artwork && (
+        <div className="archive-evidence archive-artwork" data-count={artwork.length}>
+          {artwork.map(({ src, alt }) => (
+            <img
+              key={src}
+              src={src}
+              alt={copy(alt)}
+              width={flymeArtwork.width}
+              height={flymeArtwork.height}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </div>
       )}
       {evidence && (
         <div className="archive-evidence" data-count={evidence.length}>
@@ -134,10 +150,26 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
           </div>
         </dl>
       </ProjectCaseHero>
-      <div className="yunji-width archive-hero-art" role="img" aria-label={copy(project.coverAlt)}>
-        <ArchiveCover slug={slug} />
-        <ArchiveCoverBrand slug={slug} lang={lang} />
-      </div>
+      {slug === 'flyme-archive' ? (
+        <div className="yunji-width archive-hero-art flyme-hero-art">
+          <img
+            src={flymeArtwork.hero}
+            alt={copy(project.coverAlt)}
+            width={flymeArtwork.width}
+            height={flymeArtwork.height}
+            decoding="async"
+          />
+        </div>
+      ) : (
+        <div
+          className="yunji-width archive-hero-art"
+          role="img"
+          aria-label={copy(project.coverAlt)}
+        >
+          <ArchiveCover slug={slug} lang={lang} />
+          <ArchiveCoverBrand slug={slug} lang={lang} />
+        </div>
+      )}
       <nav
         id={navigation.triggerId}
         className="yunji-index yunji-width archive-index"
@@ -160,18 +192,22 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
             aria-labelledby={`${first.id}-title`}
           >
             <header className="yunji-chapter-heading">
-              <p className="yunji-eyebrow">
-                {String(index + 1).padStart(2, '0')} / {copy(label)}
-              </p>
+              {slug !== 'flyme-archive' && (
+                <p className="yunji-eyebrow">
+                  {String(index + 1).padStart(2, '0')} / {copy(label)}
+                </p>
+              )}
               <h2 id={`${first.id}-title`}>{copy(first.title)}</h2>
             </header>
-            <div className="yunji-copy">
-              {copy(first.body)
-                .split('\n\n')
-                .map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-            </div>
+            {first.body && (
+              <div className="yunji-copy">
+                {copy(first.body)
+                  .split('\n\n')
+                  .map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+              </div>
+            )}
             <div className="archive-chapter-body">
               <Evidence topic={first} copy={copy} zh={zh} />
               {rest.map((topic) => (
@@ -183,13 +219,15 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
                 >
                   <div className="archive-topic-heading">
                     <h3 id={`${topic.id}-title`}>{copy(topic.title)}</h3>
-                    <div className="yunji-copy">
-                      {copy(topic.body)
-                        .split('\n\n')
-                        .map((paragraph) => (
-                          <p key={paragraph}>{paragraph}</p>
-                        ))}
-                    </div>
+                    {topic.body && (
+                      <div className="yunji-copy">
+                        {copy(topic.body)
+                          .split('\n\n')
+                          .map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                          ))}
+                      </div>
+                    )}
                   </div>
                   <Evidence topic={topic} copy={copy} zh={zh} />
                 </section>

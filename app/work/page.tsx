@@ -125,7 +125,7 @@ export default function WorkPage() {
                 : isArchiveSlug(project.slug) ? <ArchiveCoverBrand slug={project.slug} lang={lang} /> : undefined}
               preview={project.slug === 'yunji' && project.cover ? (
                 <YunjiHomeCover basePath={basePath} cover={project.cover} />
-              ) : project.slug === 'hearing-health' ? <HearingHomeCover basePath={basePath} /> : isArchiveSlug(project.slug) ? <ArchiveCover slug={project.slug} /> : undefined}
+              ) : project.slug === 'hearing-health' ? <HearingHomeCover basePath={basePath} /> : isArchiveSlug(project.slug) ? <ArchiveCover slug={project.slug} lang={lang} /> : undefined}
             />
           ))}
         </div>

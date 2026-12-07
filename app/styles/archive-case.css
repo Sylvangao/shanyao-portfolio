@@ -59,20 +59,6 @@
   max-width: none;
 }
 
-.archive-cover-weather {
-  position: absolute;
-  inset: 26% 14% auto;
-  border-radius: 2.8cqw;
-  overflow: hidden;
-  box-shadow: 0 1.5cqw 4cqw #24396531;
-}
-
-.archive-cover-weather img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .archive-hero-art {
   position: relative;
   container-type: inline-size;
@@ -85,8 +71,19 @@
   inset-inline: 21%;
 }
 
-.archive-hero-art .archive-cover-weather {
-  inset-inline: 20%;
+.flyme-hero-art {
+  aspect-ratio: auto;
+}
+
+.flyme-hero-art img,
+.archive-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.archive-artwork img {
+  border-radius: clamp(12px, 2vw, 24px);
 }
 
 .archive-facts {

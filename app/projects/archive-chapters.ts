@@ -19,8 +19,8 @@ const community = {
 const flyme = {
   lifekit: ['智能设备', 'Smart devices'],
   weather: ['天气', 'Weather'],
-  notes: ['便签与地图', 'Notes & maps'],
-  retrospective: ['项目复盘', 'Retrospective'],
+  notes: ['便签', 'Notes'],
+  maps: ['地图', 'Maps'],
 } as const;
 
 export const archiveChapterLabels: Record<

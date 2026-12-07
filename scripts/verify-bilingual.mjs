@@ -36,7 +36,7 @@ const selectedPaths = requestedRoutes.length
 const sections = {
   'projects/growth-experience/': '#bookshelf',
   'projects/zhihu-7-8/': '#onboarding',
-  'projects/flyme-archive/': '#retrospective',
+  'projects/flyme-archive/': '#notes',
   'projects/robot-launch/': '#launch-expression',
   'projects/hearing-health/': '#hearing-flow',
   'projects/yunji/': '#navigation',
@@ -219,7 +219,10 @@ try {
         Math.abs(state.logo.inset[1] - 0.07625) < 0.005,
       'Logo in matching upper-left position',
     );
-    assert(Math.abs(state.logo.height - 0.05625) < 0.006, 'Logo matches Yunji visual height');
+    assert(
+      Math.abs(state.logo.height - 0.050625) < 0.004,
+      'Launch logo uses the smaller brand height',
+    );
     assert(state.logo.clearance > 12, 'Logo does not overlap the slide stack');
     assert.equal(state.controls, 0, 'No manual carousel controls');
     const link = new URL(state.link);
@@ -337,6 +340,57 @@ try {
     console.log(
       `Launch ${lang}: ${flips} sequential flips, correct proportions, gray backs, no controls.`,
     );
+  }
+
+  async function checkFlymePlayback() {
+    const selector = '[data-archive-cover="flyme-archive"]';
+    await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 4 });
+    await call('Page.navigate', { url: new URL('work/?lang=zh', root).href });
+    const flymeState = () =>
+      evaluate(`(() => {
+      const cover = document.querySelector(${JSON.stringify(selector)});
+      if (!cover) return null;
+      const card = cover.closest('a');
+      const stack = cover.querySelector('.launch-cover-stack');
+      const logo = card.querySelector('.project-fixed-brand img');
+      const slide = stack.querySelector('.stack-card[data-top] img');
+      const { x, y, width, height } = card.getBoundingClientRect();
+      return {
+        active: stack.dataset.rotating === 'true',
+        slide: slide?.currentSrc.split('/').at(-1),
+        ready: slide?.complete && slide.naturalWidth === 2880 && logo?.naturalWidth === 440,
+        fitted: slide && Math.abs(slide.clientWidth - slide.clientHeight * 1.6) < 2,
+        pointer: [x + width / 2, y + height / 2],
+      };
+    })()`);
+    for (let attempt = 0; attempt < 55 && !(await flymeState()); attempt++) await sleep(80);
+    await evaluate(
+      `document.querySelector(${JSON.stringify(selector)})?.closest('a')?.scrollIntoView({block:'center',behavior:'instant'})`,
+    );
+    const expected = ['lifekit', 'lifekit-screens', 'weather', 'notes', 'maps', 'lifekit'].map(
+      (name) => name + '.webp',
+    );
+    const observed = [];
+    const times = [];
+    for (let attempt = 0; attempt < 125 && observed.length < expected.length; attempt++) {
+      const state = await flymeState();
+      if (state?.active && state.ready && state.slide !== observed.at(-1)) {
+        assert(state.fitted, 'Flyme artwork retains the 16:10 source ratio');
+        observed.push(state.slide);
+        times.push(performance.now());
+        if (observed.length === 2 || observed.length === 4) {
+          const [x, y] = observed.length === 2 ? state.pointer : [4, 4];
+          await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+        }
+      }
+      await sleep(65);
+    }
+    assert.deepEqual(
+      observed,
+      expected,
+      'Flyme starts on LifeKit and loops through all five supplied slides',
+    );
+    assertCadence(times, 'Flyme continues its autoplay across hover and mouseout');
   }
 
   async function verifyCaseLanguageSwitch(
@@ -632,7 +686,8 @@ try {
           if (liveRoot && width === 1440) {
             const covers = await evaluate(`(async () => {
               const images = [...document.querySelectorAll(
-                '.hearing-cover-card .hearing-cover-image, [data-archive-cover] img'
+                '.hearing-cover-card .hearing-cover-image, .archive-cover-art img, ' +
+                '[data-archive-cover="flyme-archive"] .stack-card[data-top] img'
               )];
               const sources = [...new Map(images.map((image) => [image.src, image])).values()];
               return Promise.all(sources.map(async (image) => {
@@ -661,6 +716,36 @@ try {
           assert.equal(
             await evaluate("document.querySelectorAll('.portfolio-grid > a')[2]?.pathname"),
             prefix + 'projects/hearing-health/',
+            label,
+          );
+        }
+        if (path === 'projects/flyme-archive/') {
+          assert.deepEqual(state.chapterLinks, ['#lifekit', '#weather', '#notes', '#maps']);
+          const artwork = await evaluate(`(async () => {
+            const images = [...document.querySelectorAll('.flyme-hero-art img, .archive-artwork img')];
+            const panels = await Promise.all(images.map(async (image) => {
+              image.loading = 'eager';
+              await image.decode();
+              const { width, height } = image.getBoundingClientRect();
+              return {
+                file: image.src.split('/').at(-1),
+                correctlySized: Math.abs(width - height * 1.6) < 2,
+                linked: !!image.closest('a'),
+              };
+            }));
+            return {
+              panels,
+              smallCopy: !!document.querySelector('.archive-story :is(.yunji-copy, .yunji-eyebrow, figcaption, .archive-sources, #retrospective)'),
+            };
+          })()`);
+          assert.equal(artwork.smallCopy, false, label);
+          assert.deepEqual(
+            artwork.panels,
+            ['flyme', 'lifekit', 'lifekit-screens', 'weather', 'notes', 'maps'].map((name) => ({
+              file: name + '.webp',
+              correctlySized: true,
+              linked: false,
+            })),
             label,
           );
         }
@@ -890,6 +975,8 @@ try {
     console.log('Home project cards: matched the Yunji cover zoom and outer-card spring.');
     await measureDribbble();
     await checkContinuousPlayback();
+    context = 'Flyme cover autoplay';
+    await checkFlymePlayback();
     await call('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
     });

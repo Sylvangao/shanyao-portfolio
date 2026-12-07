@@ -1,11 +1,13 @@
 import type { ArchiveSlug } from './archive-cover';
+import { flymeArtwork } from './flyme-artwork';
 
 export type Localized = readonly [zh: string, en: string];
 
 export type ArchiveSection = {
   id: string;
   title: Localized;
-  body: Localized;
+  body?: Localized;
+  artwork?: readonly { src: string; alt: Localized }[];
   decisions?: { title: Localized; body: Localized }[];
   results?: { label: Localized; a: string; b: string }[];
   sources?: { href: string; label: Localized }[];
@@ -473,8 +475,8 @@ export const archiveCases: ArchiveCase[] = [
     title: ['魅族 Flyme 早期作品', 'Early Flyme Work'],
     subtitle: ['LifeKit、天气、便签与地图', 'LifeKit, Weather, Notes, and Maps'],
     intro: [
-      '2014–2016 年在魅族 Flyme 的早期界面作品。四组原稿保留当时的色彩、屏幕构图和设备表现，合在一起呈现我在智能设备控制和系统应用上的视觉探索。',
-      'Early interface work from my time with Meizu Flyme, 2014–2016. These four projects preserve the original color, screen composition, and device presentation across smart-device controls and system apps.',
+      '2014–2016 年在魅族 Flyme 的早期界面作品，涵盖智能设备控制与三款系统应用。',
+      'Early interface work for Meizu Flyme from 2014 to 2016, spanning smart-device controls and three system apps.',
     ],
     company: ['魅族', 'Meizu'],
     period: '2014–2016',
@@ -484,105 +486,27 @@ export const archiveCases: ArchiveCase[] = [
       ['视觉设计', 'Visual design'],
       ['系统应用', 'System apps'],
     ],
-    coverAlt: ['Flyme 5 天气应用的原始设备展示图', 'Original Flyme 5 Weather device composition'],
+    coverAlt: ['浅蓝色背景上的 Flyme 标志', 'Flyme logo on a pale blue background'],
     sections: [
       {
         id: 'lifekit',
         title: ['LifeKit｜智能设备控制', 'LifeKit | Smart-device controls'],
-        body: [
-          '原稿里，烤箱计时器用环形进度与大字号显示剩余时间。到了其他设备和数据页面，环形刻度、趋势图与状态灯延续同样的深色基底。不同设备各有需要优先查看的数字和操作，颜色主要留给当前状态。\n\n我在 2015 年发布过 LifeKit 2.0 动效稿，可配合静态原图看界面如何表达状态变化。它和计时、统计界面一起，保留了当时从静态界面到动效的探索。',
-          'The oven timer combines a progress ring with large numerals for remaining time. Other device and data screens reuse the dark base with gauges, trends, or status lights. Each screen leads with its own priority number or control, while color draws attention to the current state.\n\nI published a LifeKit 2.0 motion study in 2015. It complements the portfolio’s oven and dashboard boards and shows how the interface explored changes in state over time.',
-        ],
-        sources: [
-          {
-            href: 'https://dribbble.com/shots/2261940-Lifekit-2-0-motion',
-            label: ['观看 LifeKit 2.0 动效原帖', 'Watch the original LifeKit 2.0 motion'],
-          },
-        ],
-        evidence: [
-          {
-            name: 'lifekit-artwork',
-            caption: ['LifeKit 设备状态与数据界面', 'LifeKit device states and data screens'],
-          },
-        ],
+        artwork: flymeArtwork.sections.lifekit,
       },
       {
         id: 'weather',
-        title: ['天气｜先看见温度，再读预报', 'Weather | Temperature first, then the forecast'],
-        body: [
-          '原稿把当前温度放在最显眼的位置，地名和当前天气提供上下文，预报数据留在下部。展示图把不同天气并排，能看到背景与色彩随天气变化，核心读数的位置和层级保持稳定。\n\n我当时也单独发过天气图标稿。把图标稿和 App 界面组图放在一起，可以看到同一产品的两种识别层级：天气符号负责快速辨认条件，大面积背景负责让不同城市和天气状态有各自的氛围。',
-          'Current temperature leads. Location and current conditions provide context, and forecast data sits below. Side-by-side screens show how backgrounds change with the weather while the position and hierarchy of key readings stay stable.\n\nI also published the weather icon set separately. The icons and the app boards show two levels of recognition. Small weather symbols make conditions quick to identify, while larger backgrounds distinguish the feel of different cities and conditions.',
-        ],
-        sources: [
-          {
-            href: 'https://dribbble.com/shots/2541794-Flyme-5-0-Weather-Icons',
-            label: ['查看 Flyme 5 天气图标原帖', 'View the original Flyme 5 Weather Icons'],
-          },
-        ],
-        evidence: [
-          {
-            name: 'weather-artwork',
-            caption: ['不同天气条件下的界面表现', 'Weather screens across different conditions'],
-          },
-        ],
+        title: ['天气', 'Weather'],
+        artwork: flymeArtwork.sections.weather,
       },
       {
         id: 'notes',
-        title: ['便签｜记录、查找与编辑', 'Notes | Capture, browse, and edit'],
-        body: [
-          '暖色标题栏把列表、正文和编辑连成同一个应用。列表用标题、摘要和色点帮助找回笔记，打开后让文本占据主要空间。组图把这些状态并排展示，便于比较同一套视觉在浏览和输入时的不同分工。',
-          'A warm bar connects browsing, reading, and editing. Titles, previews, and colored dots help users find notes in the list, while the note itself gives text the main space. The board shows those states side by side.',
-        ],
-        evidence: [
-          {
-            name: 'notes-artwork',
-            caption: ['便签列表、正文与编辑画面', 'Notes list, reading, and editing screens'],
-          },
-        ],
+        title: ['便签', 'Notes'],
+        artwork: flymeArtwork.sections.notes,
       },
       {
         id: 'maps',
-        title: ['地图｜浏览、搜索与导航', 'Maps | Browse, search, and navigate'],
-        body: [
-          '地图原稿里的几种状态有不同的信息重心。搜索和离线下载用列表呈现选项；浏览时地图占主区；进入导航后，路线相关信息与控件叠放在地图上，用户可以继续关注所在位置。\n\n地图相关工作还有一版计步交互动效，我当时将它单独发布。与导航画面相比，计步卡片需要把持续变化的运动记录放在更容易扫读的位置。这组动效补上了静态地图稿里看不到的时间维度。',
-          'The map board shows distinct priorities across states. Search and offline downloads present choices in lists. Browsing gives the map most of the screen. In navigation, route information and controls sit over the map so the user can keep their position in view.\n\nI published a separate pedometer interaction for Flyme Map. Unlike the route view, the activity card needed to make a changing record easy to scan. The motion study shows how that experience unfolds beyond a single map screen.',
-        ],
-        sources: [
-          {
-            href: 'https://dribbble.com/shots/2912675-Pedometer-for-Flyme-Map',
-            label: ['观看 Flyme 地图计步动效原帖', 'Watch the original Flyme Map pedometer motion'],
-          },
-        ],
-        evidence: [
-          {
-            name: 'maps-artwork',
-            caption: ['地图浏览、搜索与导航画面', 'Map browsing, search, and navigation screens'],
-          },
-        ],
-      },
-      {
-        id: 'retrospective',
-        title: ['同是系统应用，先确定用户要看见什么', 'Decide what users need to see first'],
-        body: [
-          '回看这四组早期作品，最值得延续的是按任务分配视觉重点。LifeKit 先让人看见设备状态和剩余时间，天气先让人读到当前温度，便签把最多空间还给正文，地图始终要保留位置与路线。视觉一致性来自相同的信息取舍方法，每个应用仍可以有自己的色彩、密度和氛围。\n\n这些原稿和动效保留了界面选择的证据。今天再做一遍，我会拿当时的设备尺寸做快速识读测试，用不同光线检查天气读数，并用长便签、密集地图和设备状态变化来验证界面在压力下的表现。',
-          'Looking back at these four projects, the practice I would carry forward is to set the visual priority by task. LifeKit leads with device state and time remaining. Weather leads with temperature. Notes gives the text most of the space. Maps keeps location and route in view. The same way of prioritizing information can produce apps with different palettes, densities, and moods.\n\nThe boards and motion studies preserve the interface choices. Revisiting the work today, I would test glanceability on devices of the original size, check weather readings in different light, and use long notes, dense map views, and changing equipment states to see how the layouts hold up.',
-        ],
-        decisions: [
-          {
-            title: ['先确定第一眼的任务', 'Identify the first-glance task'],
-            body: [
-              '区分快速识读、持续阅读和即时操作。把最先要用的信息固定在稳定位置，再安排其他内容。',
-              'Distinguish quick recognition, extended reading, and immediate action. Give the first piece of needed information a stable place before arranging everything else.',
-            ],
-          },
-          {
-            title: ['用状态变化检验视觉表达', 'Test the design through changes of state'],
-            body: [
-              '并排检查同一套界面在切换城市、进入编辑或设备运转时的表现。需要动效时，先明确它要帮助用户理解哪一种变化。',
-              'Compare how the same interface behaves when the city changes, editing starts, or a device begins running. Add motion when it helps convey a specific change.',
-            ],
-          },
-        ],
+        title: ['地图', 'Maps'],
+        artwork: flymeArtwork.sections.maps,
       },
     ],
   },
