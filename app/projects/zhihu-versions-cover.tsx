@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 const art = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/projects/zhihu-7-8`;
 
 export function ZhihuVersionsCover() {
@@ -7,17 +9,27 @@ export function ZhihuVersionsCover() {
       data-archive-cover="zhihu-7-8"
       aria-hidden="true"
     >
-      <img
-        className="zhihu-cover-artwork"
-        src={`${art}/cover-launch-2048.webp`}
-        srcSet={`${art}/cover-launch-820.webp 820w, ${art}/cover-launch-1280.webp 1280w, ${art}/cover-launch-2048.webp 2048w`}
-        sizes="auto, (max-width: 715px) 148.4vw, 1750px"
-        alt=""
-        width={2048}
-        height={1536}
-        loading="lazy"
-        decoding="async"
-      />
+      <div
+        className="zhihu-cover-artwork zhihu-cover-native-stage"
+        style={
+          {
+            '--zhihu-cover-motion-art': `url("${art}/cover-native-float.svg")`,
+            '--zhihu-cover-still-art': `url("${art}/cover-native-still.svg")`,
+          } as CSSProperties
+        }
+      >
+        <img
+          className="zhihu-cover-native-phones"
+          src={`${art}/cover-native-phones-560.png`}
+          srcSet={`${art}/cover-native-phones-384.png 384w, ${art}/cover-native-phones-560.png 560w, ${art}/cover-native-phones-768.png 768w, ${art}/cover-native-phones-1080.png 1080w`}
+          sizes="(max-width: 760px) 41vw, (max-width: 1200px) 20vw, 250px"
+          alt=""
+          width={1787}
+          height={3389}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
   );
 }

@@ -2086,6 +2086,39 @@ try {
         })()`),
           context + ' six sets of three visible tags',
         );
+        if (lang === 'zh') {
+          const cover = await evaluate(`(()=>{
+            const el=document.querySelector('.zhihu-cover-native-stage');
+            const img=el?.querySelector('.zhihu-cover-native-phones');
+            if(!el || !img)return null;
+            const frame=el.getBoundingClientRect(), phone=img.getBoundingClientRect();
+            return {quiet:getComputedStyle(el).backgroundImage, source:img.getAttribute('src'),
+              ratio:frame.width/frame.height, x:(phone.left-frame.left)/frame.width,
+              y:(phone.top-frame.top)/frame.height,width:phone.width/frame.width,
+              variants:img.srcset.split(',').length};
+          })()`);
+          assert(
+            cover?.quiet.includes('cover-native-still.svg'),
+            context + ' static vector for reduced motion',
+          );
+          assert(
+            cover.source.endsWith('.png') && cover.variants === 4,
+            context + ' responsive phone PNG',
+          );
+          assert(
+            Math.abs(cover.ratio - 4 / 3) < 0.008 &&
+              Math.abs(cover.x - 0.35519) < 0.003 &&
+              Math.abs(cover.y - 0.22579) < 0.003 &&
+              Math.abs(cover.width - 0.28097) < 0.003,
+            context + ' cover ratio and native phone coordinates',
+          );
+          await call('Emulation.setEmulatedMedia', {
+            features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+          });
+          await until(
+            `getComputedStyle(document.querySelector('.zhihu-cover-native-stage')).backgroundImage.includes('cover-native-float.svg')`,
+          );
+        }
       }
     }
     if (included('projects/zhihu-7-8/')) {

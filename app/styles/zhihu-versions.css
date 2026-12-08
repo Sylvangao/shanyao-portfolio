@@ -16,6 +16,30 @@
   transform: translate(-50%, -50%);
 }
 
+/* Full native art coordinates: 3180 × 2385; the 2× phone trim keeps every nonzero shadow pixel. */
+.zhihu-cover-native-stage {
+  aspect-ratio: 4 / 3;
+  background-image: var(--zhihu-cover-motion-art);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhihu-cover-native-stage {
+    background-image: var(--zhihu-cover-still-art);
+  }
+}
+
+.zhihu-cover-native-phones {
+  position: absolute;
+  display: block;
+  inset: 22.578616% auto auto 35.518868%;
+  width: 28.097484%;
+  max-width: none;
+  height: auto;
+}
+
 .zhihu-versions-hero {
   aspect-ratio: 2048 / 905;
   margin-block: 0;
