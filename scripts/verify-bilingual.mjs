@@ -729,8 +729,8 @@ try {
             })()`);
             assert.equal(
               covers.length,
-              4,
-              `${label} expected the hearing and three archive covers`,
+              6,
+              `${label} expected the hearing, Yanxuan and Flyme assets plus three pieces of Zhihu 7.0/8.0 artwork`,
             );
             assert.deepEqual(
               covers.filter(({ loaded }) => !loaded),
