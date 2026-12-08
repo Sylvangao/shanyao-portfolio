@@ -29,7 +29,18 @@ import {
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Copy = (value: Localized) => string;
 
-function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: boolean }) {
+function Evidence({
+  topic,
+  copy,
+  zh,
+  chapter = false,
+}: {
+  topic: ArchiveSection;
+  copy: Copy;
+  zh: boolean;
+  chapter?: boolean;
+}) {
+  const EvidenceHeading = chapter ? 'h3' : 'h4';
   const { decisions, results, evidence, evidenceLayout, journey, sources, artwork } = topic;
   return (
     <>
@@ -37,7 +48,7 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
         <ol className="archive-journey">
           {journey.map(({ title, detail }) => (
             <li key={title[0]}>
-              <h4>{copy(title)}</h4>
+              <EvidenceHeading>{copy(title)}</EvidenceHeading>
               <p>{copy(detail)}</p>
             </li>
           ))}
@@ -47,7 +58,7 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
         <div className="archive-decisions">
           {decisions.map(({ title, body }) => (
             <TiltCard as="section" className="case-detail-card" key={title[0]}>
-              <h4>{copy(title)}</h4>
+              <EvidenceHeading>{copy(title)}</EvidenceHeading>
               <p>{copy(body)}</p>
             </TiltCard>
           ))}
@@ -276,7 +287,7 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
                 </div>
               )}
               <div className="archive-chapter-body">
-                <Evidence topic={first} copy={copy} zh={zh} />
+                <Evidence topic={first} copy={copy} zh={zh} chapter />
                 {rest.map((topic) => (
                   <section
                     className="archive-topic"

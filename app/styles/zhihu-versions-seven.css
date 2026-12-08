@@ -424,7 +424,7 @@
   font-weight: 640;
   letter-spacing: 0.06em;
 }
-.zhihu-compare-copy > h4 {
+.zhihu-compare-copy > h3 {
   margin: 0;
   font-size: clamp(17px, 2vw, 24px);
   line-height: 1.25;
@@ -520,7 +520,7 @@
   .zhihu-versions-case .archive-decisions .case-detail-card {
     min-width: 0;
   }
-  .zhihu-versions-case .archive-decisions h4 {
+  .zhihu-versions-case .archive-decisions :is(h3, h4) {
     overflow-wrap: anywhere;
   }
 }

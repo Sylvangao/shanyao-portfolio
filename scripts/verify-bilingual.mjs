@@ -605,7 +605,7 @@ try {
       tag: visibleCopy(main.querySelector('.project-tag')),
       tencent: [...main.querySelectorAll('.resume-job [data-job-group]')].map((group) => ({
         key: group.dataset.jobGroup,
-        title: visibleCopy(group.querySelector('h5')),
+        title: visibleCopy(group.querySelector('h4')),
         points: [...group.querySelectorAll('li')].map(visibleCopy),
       })),
     };
@@ -717,21 +717,16 @@ try {
         if (path === 'work/') {
           if (liveRoot && width === 1440) {
             const covers = await evaluate(`(async () => {
-              const images = [...document.querySelectorAll(
-                '.hearing-cover-card .hearing-cover-image, .archive-cover-art img, .yanxuan-ocean-mark, ' +
-                '[data-archive-cover="flyme-archive"] .stack-card[data-top] img'
-              )];
-              const sources = [...new Map(images.map((image) => [image.src, image])).values()];
-              return Promise.all(sources.map(async (image) => {
+              const cards = [...document.querySelectorAll('.portfolio-grid .project-card')];
+              return Promise.all(cards.map(async (card) => {
+                const image = card.querySelector('.portfolio-thumb .stack-card[data-top] img')
+                  ?? card.querySelector('.portfolio-thumb img');
+                if (!image) return { url: card.pathname, loaded: false };
                 image.loading = 'eager';
-                return { url: image.src, loaded: await image.decode().then(() => true, () => false) };
+                return { url: image.currentSrc || image.src, loaded: await image.decode().then(() => true, () => false) };
               }));
             })()`);
-            assert.equal(
-              covers.length,
-              6,
-              `${label} expected the hearing, Yanxuan and Flyme assets plus three pieces of Zhihu 7.0/8.0 artwork`,
-            );
+            assert.equal(covers.length, 6, `${label} expected one cover per project`);
             assert.deepEqual(
               covers.filter(({ loaded }) => !loaded),
               [],
@@ -2048,6 +2043,20 @@ try {
             `document.documentElement.scrollWidth===document.documentElement.clientWidth`,
           ),
           context + ' footer has no overflow',
+        );
+      }
+    }
+    if (included('projects/yunji/')) {
+      for (const width of [601, 610]) {
+        await navigateForAudit('projects/yunji/', width, 'en');
+        assert(
+          await evaluate(`(()=>{
+          const grid = document.querySelector('.yunji-pillars');
+          const right = grid.getBoundingClientRect().right;
+          return grid.children.length === 3 && [...grid.children].every(card => card.getBoundingClientRect().right <= right + 1)
+            && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
+        })()`),
+          context + ' three pillar cards stay within the case',
         );
       }
     }

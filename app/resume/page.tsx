@@ -279,9 +279,9 @@ export default function ResumePage() {
                     />
                   </span>
                   <div className="resume-entry-info">
-                    <h4>
+                    <h3 className="resume-job-role">
                       <TextReveal syncMedia>{e.role[n]}</TextReveal>
-                    </h4>
+                    </h3>
                     <p className="resume-team">
                       <TextReveal>{e.team[n]}</TextReveal>
                     </p>
@@ -300,9 +300,9 @@ export default function ResumePage() {
                 </p>
                 {e.responsibilities && (
                   <div className="resume-job-group" data-job-group="responsibilities">
-                    <h5>
+                    <h4>
                       <TextReveal>{zh ? '工作职责' : 'Responsibilities'}</TextReveal>
-                    </h5>
+                    </h4>
                     <ul>
                       {e.responsibilities.map((p) => (
                         <li key={p[0]}>
@@ -318,9 +318,9 @@ export default function ResumePage() {
                     data-job-group={e.responsibilities ? 'outcomes' : undefined}
                   >
                     {e.responsibilities && (
-                      <h5>
+                      <h4>
                         <TextReveal>{zh ? '工作成绩' : 'Outcomes'}</TextReveal>
-                      </h5>
+                      </h4>
                     )}
                     <ul>
                       {e.points.map((p) => (

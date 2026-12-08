@@ -735,14 +735,14 @@ main[lang='zh-CN'] .resume-body h3 {
 .resume-entry-info {
   min-width: 0;
 }
-.resume-entry-info h3 {
+.resume-entry-info h3:not(.resume-job-role) {
   font-size: 20px;
   font-weight: 550;
   line-height: 1.25;
   margin: 0 0 6px;
   letter-spacing: var(--display-title-tracking);
 }
-.resume-entry-info h4 {
+.resume-entry-info .resume-job-role {
   font-size: 15px;
   line-height: 1.4;
   font-weight: 500;
@@ -779,10 +779,10 @@ main[lang='zh-CN'] .resume-body h3 {
     grid-template-columns: 52px minmax(0, 1fr);
     gap: 10px 12px;
   }
-  .resume-entry-info h3 {
+  .resume-entry-info h3:not(.resume-job-role) {
     font-size: 19px;
   }
-  .resume-entry-info h4 {
+  .resume-entry-info .resume-job-role {
     font-size: 14px;
   }
   .resume-entry-date {
@@ -891,7 +891,7 @@ main[lang='zh-CN'] .resume-body h3 {
 .resume-job-group {
   margin-top: 20px;
 }
-.resume-job-group h5 {
+.resume-job-group h4 {
   margin: 0 0 8px;
   font-size: 14px;
   font-weight: 600;

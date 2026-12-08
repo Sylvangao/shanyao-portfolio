@@ -994,7 +994,7 @@ export function YanxuanStory({ zh }: Props) {
           {topic('context').journey?.map(({ title, detail }, i) => (
             <TiltCard as="li" key={title[0]} className="case-detail-card">
               <p className="yanxuan-kicker">0{i + 1}</p>
-              <h4>{copy(title)}</h4>
+              <h3>{copy(title)}</h3>
               <p>{copy(detail)}</p>
             </TiltCard>
           ))}
@@ -1065,7 +1065,7 @@ export function YanxuanStory({ zh }: Props) {
         <ol className="yanxuan-context-cards yanxuan-shop-cards">
           {topic('member-shop').journey?.map(({ title, detail }) => (
             <TiltCard as="li" key={title[0]} className="case-detail-card">
-              <h4>{copy(title)}</h4>
+              <h3>{copy(title)}</h3>
               <p>{copy(detail)}</p>
             </TiltCard>
           ))}

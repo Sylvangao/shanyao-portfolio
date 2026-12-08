@@ -51,7 +51,7 @@ export function SevenComparison({ zh }: { zh: boolean }) {
         <section key={current.key} aria-labelledby={`v7-screen-${current.key}`}>
           <div className="zhihu-compare-copy">
             <p className="zhihu-seven-note">{current.name[lang]}</p>
-            <h4 id={`v7-screen-${current.key}`}>{current.title[lang]}</h4>
+            <h3 id={`v7-screen-${current.key}`}>{current.title[lang]}</h3>
             <p>{current.decision[lang]}</p>
           </div>
           <div className="zhihu-compare-pair">

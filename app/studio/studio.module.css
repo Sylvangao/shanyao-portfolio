@@ -223,7 +223,7 @@
   bottom: 12px;
   left: 20px;
   font-size: 10px;
-  color: #748497;
+  color: #586a7c;
 }
 .caseMeta {
   display: flex;
@@ -311,7 +311,7 @@
 .sidebar small {
   margin-top: auto;
   font-size: 7px;
-  color: #8391a2;
+  color: #586a7c;
 }
 .document {
   padding: 25px;
@@ -319,7 +319,7 @@
 }
 .docMeta {
   font-size: 8px;
-  color: #98a2ad;
+  color: #586a7c;
 }
 .document h3 {
   font-size: clamp(15px, 2vw, 26px);
@@ -329,7 +329,7 @@
 }
 .document > p {
   font-size: 9px;
-  color: #7d8a9a;
+  color: #586a7c;
 }
 .docTiles {
   display: flex;
@@ -351,7 +351,7 @@
 }
 .docTiles span {
   font-size: 7px;
-  color: #8694a6;
+  color: #586a7c;
 }
 .docLines {
   display: grid;
@@ -386,7 +386,7 @@
 }
 .people span {
   font-size: 7px;
-  color: #8392a1;
+  color: #586a7c;
   margin-left: 12px;
 }
 .contentArt {
@@ -417,7 +417,7 @@
 }
 .storyCard > span {
   font-size: 9px;
-  color: #7991a8;
+  color: #586a7c;
 }
 .storyCard h3 {
   font-size: 29px;
@@ -501,7 +501,7 @@
 }
 .independentArt > span {
   font-size: 11px;
-  color: #7990a5;
+  color: #586a7c;
 }
 .about {
   background: #f4f7fa;

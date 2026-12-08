@@ -154,7 +154,7 @@
   align-items: stretch;
 }
 
-.archive-decisions h4 {
+.archive-decisions :is(h3, h4) {
   margin: 0 0 8px;
   font-size: clamp(17px, 2vw, 24px);
 }
@@ -282,7 +282,7 @@
   list-style: none;
 }
 
-.archive-journey h4 {
+.archive-journey :is(h3, h4) {
   margin: 0 0 10px;
   font-size: clamp(16px, 2vw, 22px);
   line-height: 1.35;
@@ -892,7 +892,7 @@
   min-width: 0;
   padding: clamp(17px, 2.5vw, 32px);
 }
-:is(.yanxuan-context-cards, .yanxuan-redesign-cards) h4 {
+:is(.yanxuan-context-cards, .yanxuan-redesign-cards) :is(h3, h4) {
   font-size: clamp(17px, 1.6vw, 22px);
   margin: 0.5em 0 0.4em;
 }
@@ -2387,7 +2387,7 @@
   background: #f8efe8;
 }
 .yanxuan-map-stage-stripe li span {
-  color: #995b47;
+  color: #8b503d;
   font-size: 10px;
 }
 .yanxuan-map-stage-stripe li strong {
