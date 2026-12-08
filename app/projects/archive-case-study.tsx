@@ -1,5 +1,6 @@
 'use client';
 
+import { ZhihuVersionsDetailHero } from './zhihu-versions-cover';
 import { imageSizes, responsiveImage } from '../responsive-image';
 import type { CSSProperties } from 'react';
 import { IconBuilding, IconCalendar, IconTools, IconUserCircle } from '@tabler/icons-react';
@@ -8,12 +9,7 @@ import { SiteHeader } from '../site-header';
 import { useLanguage } from '../use-language';
 import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
 import { archiveCases, type Localized, type ArchiveSection } from './archive-content';
-import {
-  ArchiveCover,
-  ArchiveCoverBrand,
-  YanxuanHomeCover,
-  type ArchiveSlug,
-} from './archive-cover';
+import { YanxuanHomeCover, type ArchiveSlug } from './archive-cover';
 import { archiveChapterLabels } from './archive-chapters';
 import { flymeArtwork } from './flyme-artwork';
 import { YanxuanStory } from './yanxuan-story';
@@ -240,14 +236,7 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
           <YanxuanHomeCover />
         </div>
       ) : (
-        <div
-          className="yunji-width archive-hero-art zhihu-versions-hero"
-          role="img"
-          aria-label={copy(project.coverAlt)}
-        >
-          <ArchiveCover slug={slug} lang={lang} />
-          <ArchiveCoverBrand slug={slug} lang={lang} />
-        </div>
+        <ZhihuVersionsDetailHero zh={zh} />
       )}
       <nav
         id={navigation.triggerId}

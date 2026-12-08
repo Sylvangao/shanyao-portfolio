@@ -53,9 +53,6 @@ export function SevenComparison({ zh }: { zh: boolean }) {
             <p className="zhihu-seven-note">{current.name[lang]}</p>
             <h4 id={`v7-screen-${current.key}`}>{current.title[lang]}</h4>
             <p>{current.decision[lang]}</p>
-            {(current.key === 'messages' || current.key === 'profile') && (
-              <small>{zh ? '个人信息已隐去。' : 'Personal information has been obscured.'}</small>
-            )}
           </div>
           <div className="zhihu-compare-pair">
             {(['before', 'after'] as const).map((side) => {
@@ -125,39 +122,91 @@ const wordmarkRight =
   'M24.5791 21.2974H20.5176L17.0508 23.5132L16.7041 21.2974H14.1562V3.04638H24.5791V21.2974ZM16.4736 19.0395H17.9326L18.127 20.3276L20.1523 19.0337H22.2021V5.31005H16.4736V19.0395Z';
 
 const brandPalette = [
-  ['经典蓝', 'Classic blue', '#104D82'],
-  ['知乎旧蓝', 'Previous Zhihu blue', '#0084FF'],
-  ['知乎新蓝', 'New Zhihu blue', '#0066FF'],
-  ['克莱因蓝', 'Klein blue', '#002FA7'],
+  ['经典蓝', 'Classic blue', '#104D82', 223, 440],
+  ['知乎旧蓝', 'Previous blue', '#0084FF', 199, 466],
+  ['知乎新蓝', 'New Zhihu blue', '#0066FF', 225, 490],
+  ['克莱因蓝', 'Klein blue', '#002FA7', 257, 522],
+] as const;
+
+const interfaceColors = [
+  ['品牌主色', 'Primary', '#0066FF', '主要操作与品牌识别', 'Primary actions and brand identity'],
+  ['辅助色', 'Secondary', '#C6EEFF', '轻量强调与辅助操作', 'Accents and secondary actions'],
+  ['互动色', 'Interactive', '#FF5A7C', '互动反馈', 'Interaction feedback'],
+  ['分享色', 'Share', '#3AEAB6', '分享相关操作', 'Sharing actions'],
+  ['亲和色', 'Friendly', '#FFD000', '轻量点缀与提示', 'Friendly accents'],
+  ['盐选会员', 'Membership', '#DDA15E', '盐选会员身份', 'Yanxuan membership'],
 ] as const;
 
 function SevenBrandPalette({ zh }: { zh: boolean }) {
   return (
     <figure className="zhihu-brand-palette">
-      <OriginalArt
-        name="v7-color-wheel"
-        width={741}
-        height={741}
-        alt=""
-        className="zhihu-brand-wheel"
-      />
       <figcaption>
-        <h4>{zh ? '知乎蓝的选色' : 'Choosing Zhihu blue'}</h4>
+        <h4>{zh ? '知乎蓝的选色与界面用色' : 'Choosing Zhihu blue and the interface palette'}</h4>
         <p>
           {zh
-            ? '从原有的 #0084FF 往更深的蓝紫移动，7.0 最终选定 #0066FF。'
-            : '7.0 shifted the previous #0084FF toward a deeper, more violet blue: #0066FF.'}
+            ? '7.0 从 #0084FF 往更深的蓝紫移动，选定 #0066FF。辅助、互动、分享和会员各有自己的颜色。'
+            : '7.0 moved from #0084FF toward a deeper blue, choosing #0066FF. Distinct colors mark secondary actions, interactions, sharing, and membership.'}
         </p>
-        <ul>
-          {brandPalette.map(([cn, en, color], index) => (
-            <li key={color} className={index === 2 ? 'zhihu-brand-selected' : undefined}>
-              <i style={{ backgroundColor: color }} aria-hidden="true" />
-              <span>{zh ? cn : en}</span>
-              <code>{color}</code>
+      </figcaption>
+      <div className="zhihu-palette-reading">
+        <div className="zhihu-palette-wheel">
+          <OriginalArt
+            name="v7-color-wheel"
+            width={741}
+            height={741}
+            alt=""
+            className="zhihu-brand-wheel"
+          />
+          <svg
+            viewBox="78 193 482 377"
+            aria-label={zh ? '色轮和四种蓝色对照' : 'Color wheel and four blues'}
+            role="img"
+          >
+            {brandPalette.map(([cn, en, hex, x, y], index) => {
+              const labelY = [420, 458, 496, 534][index];
+              return (
+                <g key={hex} data-wheel-swatch={hex}>
+                  <title>{`${zh ? cn : en} ${hex}`}</title>
+                  <path
+                    d={`M180 ${labelY}H187L${x} ${y}L410 346`}
+                    fill="none"
+                    stroke="#8093ae"
+                    strokeWidth="1.05"
+                  />
+                  <circle cx={x} cy={y} r="10" fill={hex} stroke="#f2f6fd" strokeWidth="1.6" />
+                </g>
+              );
+            })}
+          </svg>
+          <div className="zhihu-wheel-copy" aria-hidden="true">
+            {brandPalette.map(([cn, en, hex], index) => (
+              <span
+                key={hex}
+                className={index === 2 ? 'zhihu-brand-selected' : undefined}
+                style={{ top: `${((420 + index * 38 - 193) / 377) * 100}%` }}
+              >
+                <span>{zh ? cn : en}</span>
+                <code>{hex}</code>
+              </span>
+            ))}
+          </div>
+        </div>
+        <ul
+          className="zhihu-interface-colors"
+          aria-label={zh ? '六种界面用色' : 'Six interface colors'}
+        >
+          {interfaceColors.map(([cn, en, hex, cnUse, enUse]) => (
+            <li key={hex}>
+              <span className="zhihu-interface-swatch" style={{ color: hex }} aria-hidden="true" />
+              <div>
+                <strong>{zh ? cn : en}</strong>
+                <code>{hex}</code>
+              </div>
+              <p>{zh ? cnUse : enUse}</p>
             </li>
           ))}
         </ul>
-      </figcaption>
+      </div>
     </figure>
   );
 }
@@ -168,7 +217,7 @@ export function SevenVisualLanguage({ zh }: { zh: boolean }) {
       <div className="zhihu-brand-extract">
         <div className="zhihu-brand-letter" aria-hidden="true">
           <svg viewBox="0 0 25 24">
-            <path d={wordmarkLeft} fill="currentColor" />
+            <path d={wordmarkLeft} fill="currentColor" fillOpacity={0.58} />
             <path d={wordmarkRight} fill="#0066ff" />
           </svg>
           <IconArrowRight size={30} stroke={1.4} />
@@ -220,12 +269,18 @@ function OriginalArt({
   );
 }
 
-const bottomLabels = [
-  ['首页选中：初版探索', 'Earlier home-tab study'],
-  ['早期的蓝色图标对照', 'Early blue icon study'],
-  ['首页选中：第二版导航', 'Home selected in the second navigation study'],
-  ['我的选中：第二版导航', 'Profile selected in the second navigation study'],
+const bottomOptions = [
+  { key: 'A', samples: [1, 2], name: ['线性图标', 'Outline icons'] },
+  { key: 'B', samples: [3, 4], name: ['用填充突出当前项', 'Filled active tab'] },
 ] as const;
+
+function OptionLabel({ option, zh }: { option: string; zh: boolean }) {
+  return (
+    <figcaption className="zhihu-option-caption">
+      {zh ? `方案 ${option}` : `Option ${option}`}
+    </figcaption>
+  );
+}
 
 const noticeLabels = [
   ['邀请回答', 'Answer requests'],
@@ -239,65 +294,62 @@ export function SevenNavigation({ zh }: { zh: boolean }) {
   return (
     <div className="zhihu-navigation-layout">
       <section className="zhihu-design-panel zhihu-navigation-main">
-        <h4>{zh ? '导航只强调当前项' : 'Navigation highlights the current tab'}</h4>
-        <p className="zhihu-original-caption">
-          {zh ? '底部导航：两轮探索' : 'Bottom tabs: two rounds of exploration'}
-        </p>
-        <div className="zhihu-nav-source-grid">
-          {bottomLabels.map((label, i) => (
-            <OriginalArt
-              key={label[0]}
-              name={`v7-original-tab-${i + 1}`}
-              width={697}
-              height={147}
-              alt={label[lang]}
-            />
+        <h4>{zh ? '导航方案对比' : 'Navigation options'}</h4>
+        <p className="zhihu-original-caption">{zh ? '底部导航' : 'Bottom navigation'}</p>
+        <div className="zhihu-nav-source-grid" data-options="bottom">
+          {bottomOptions.map(({ key, samples, name }) => (
+            <figure className="zhihu-navigation-option" key={key}>
+              {samples.map((n) => (
+                <OriginalArt
+                  key={n}
+                  name={`v7-original-tab-${n}`}
+                  width={697}
+                  height={147}
+                  alt={name[lang]}
+                />
+              ))}
+              <OptionLabel option={key} zh={zh} />
+            </figure>
           ))}
         </div>
-        <p className="zhihu-original-caption">
-          {zh ? '顶部导航：推荐选中态对照' : 'Top tabs: two treatments for the active feed'}
-        </p>
-        <div className="zhihu-nav-source-grid">
+        <p className="zhihu-original-caption">{zh ? '顶部导航' : 'Top navigation'}</p>
+        <div className="zhihu-nav-source-grid" data-options="top">
           {[1, 2].map((n) => (
-            <OriginalArt
-              key={n}
-              name={`v7-original-top-${n}`}
-              width={707}
-              height={229}
-              alt={zh ? `顶部导航 · 方案 ${n}` : `Top navigation · option ${n}`}
-            />
+            <figure className="zhihu-navigation-option" key={n}>
+              <OriginalArt
+                name={`v7-original-top-${n}`}
+                width={707}
+                height={229}
+                alt={zh ? '顶部导航' : 'Top navigation'}
+              />
+              <OptionLabel option={n === 1 ? 'A' : 'B'} zh={zh} />
+            </figure>
           ))}
         </div>
       </section>
       <section className="zhihu-design-panel zhihu-refresh-demo">
-        <h4>{zh ? '让等待有回应' : 'Give waiting a response'}</h4>
-        <div
-          className="zhihu-mascot-originals"
-          role="group"
-          aria-label={zh ? '刘看山加载与刷新原动画分镜' : 'Liu Kanshan loading and refresh frames'}
-        >
+        <h4>{zh ? '加载动效方案对比' : 'Loading animation options'}</h4>
+        <div className="zhihu-mascot-originals" data-options="loading">
           {[
             [1, 2, 3],
             [4, 5, 6],
-          ].map((sequence) => (
-            <div key={sequence[0]}>
-              {sequence.map((n) => (
-                <OriginalArt
-                  key={n}
-                  name={`v7-original-mascot-${n}`}
-                  width={n === 3 || n === 5 ? 165 : 164}
-                  height={206}
-                  alt=""
-                />
-              ))}
-            </div>
+          ].map((frames, index) => (
+            <figure className="zhihu-navigation-option" key={frames[0]}>
+              <div className="zhihu-mascot-frames">
+                {frames.map((n) => (
+                  <OriginalArt
+                    key={n}
+                    name={`v7-original-mascot-${n}`}
+                    width={n === 3 || n === 5 ? 165 : 164}
+                    height={206}
+                    alt=""
+                  />
+                ))}
+              </div>
+              <OptionLabel option={index === 0 ? 'A' : 'B'} zh={zh} />
+            </figure>
           ))}
         </div>
-        <p>
-          {zh
-            ? '两个状态，分别对应加载和下拉刷新。'
-            : 'Two sequences for loading and pull-to-refresh.'}
-        </p>
       </section>
       <section className="zhihu-design-panel zhihu-message-demo">
         <h4>{zh ? '颜色用来分辨消息类型' : 'Distinguish message types with color'}</h4>

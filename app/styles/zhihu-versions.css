@@ -1,150 +1,117 @@
+/* The 4:3 launch frame shows the centered artwork at 148.4% of its width.
+   On desktop the card's shared 1.25x resting zoom supplies part of that crop. */
 .zhihu-versions-cover {
+  --zhihu-art-width: 148.4%;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 69% 56%, #eff5ff 0, transparent 51%),
-    radial-gradient(ellipse at 21% 65%, #deebff 0, transparent 57%), #f8faff;
+  background: #fdfdfd;
 }
 
-.zhihu-versions-cover .zhihu-cover-grid {
+.zhihu-cover-artwork {
   position: absolute;
-  inset: 0 47% 0 0;
-  background-image:
-    linear-gradient(#3175e518 1px, transparent 1px),
-    linear-gradient(90deg, #3175e518 1px, transparent 1px);
-  background-size: 4cqw 4cqw;
-  mask-image: radial-gradient(ellipse at 47% 59%, #000, transparent 73%);
-}
-
-.zhihu-cover-orbit {
-  position: absolute;
-  inset: 4% -11% 0 49%;
-  opacity: 0.84;
-  mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse, #000 44%, transparent 74%);
-}
-
-.zhihu-cover-orbit img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.zhihu-cover-motif {
-  position: absolute;
-  inset: 31% auto auto 12%;
-  width: 28%;
-  color: #1665de;
-  opacity: 0.23;
-  transform: rotate(-12deg);
-}
-
-.zhihu-cover-versions {
-  position: absolute;
-  inset: 12% 15% auto;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5%;
-}
-
-.zhihu-cover-version {
-  display: grid;
-  width: max-content;
-  max-width: 100%;
-  justify-items: start;
-  color: #154c98;
-}
-
-.zhihu-cover-seven {
-  margin-inline-start: 26%;
-}
-
-.zhihu-cover-eight {
-  justify-self: end;
-  margin-inline-end: 13%;
-  color: #274580;
-}
-
-.zhihu-cover-version b {
-  font-size: 8.8cqw;
-  font-weight: 700;
-  line-height: 0.91;
-  letter-spacing: -0.095em;
-  font-variant-numeric: tabular-nums;
-}
-
-.zhihu-cover-version span {
-  margin-top: 1.1cqw;
-  font-size: 1.75cqw;
-  font-weight: 650;
-  line-height: 1.35;
-  letter-spacing: 0.065em;
-  white-space: nowrap;
-}
-
-.zhihu-cover-phones {
-  position: absolute;
-  inset: 29% 0 auto;
-  display: flex;
-  justify-content: center;
-  gap: 7.7%;
-}
-
-.zhihu-cover-phones img {
   display: block;
-  width: 17%;
+  inset: 50% auto auto 50%;
+  width: var(--zhihu-art-width);
+  max-width: none;
   height: auto;
-  align-self: flex-start;
-  filter: drop-shadow(0 1.2cqw 1.4cqw #10367537);
-  transform: rotate(-9deg) translateY(8%);
+  transform: translate(-50%, -50%);
 }
 
-.zhihu-cover-phones img + img {
-  filter: drop-shadow(0 1.25cqw 1.7cqw #2037633c);
-  transform: rotate(9deg) translateY(8%);
+.zhihu-versions-hero {
+  aspect-ratio: 2048 / 905;
+  margin-block: 0;
+  background: #fdfdfd;
 }
 
-.zhihu-versions-hero .zhihu-cover-versions {
-  inset: 26% 8% auto;
+.zhihu-versions-hero-art {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
 }
 
-.zhihu-versions-hero :is(.zhihu-cover-seven, .zhihu-cover-eight) {
-  margin-inline: 0;
+.zhihu-versions-hero-type {
+  position: absolute;
+  inset-inline-start: 8%;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: clamp(8px, 1.1cqw, 15px);
+  width: 30%;
+  color: #171d2d;
 }
 
-.zhihu-versions-hero .zhihu-cover-eight {
-  justify-items: end;
+.zhihu-versions-hero-mark {
+  display: block;
+  width: clamp(29px, 4.2cqw, 52px);
+  height: auto;
+  margin-block-end: clamp(3px, 0.52cqw, 8px);
 }
 
-.zhihu-versions-hero .zhihu-cover-version span {
-  font-size: 1.43cqw;
+.zhihu-versions-hero-title {
+  display: grid;
+  gap: 0.16em;
+  font-size: 3.62cqw;
+  line-height: 1.15;
+  letter-spacing: -0.037em;
+  font-weight: 780;
 }
 
-.zhihu-versions-hero > .zhihu-version-brand {
-  left: 6.25%;
-  top: 10%;
+.zhihu-versions-hero[data-language='en'] .zhihu-versions-hero-title {
+  font-size: 3.2cqw;
 }
 
-.zhihu-versions-hero .zhihu-cover-phones {
-  inset-block-start: 17%;
+.zhihu-versions-hero-type > p {
+  margin: 0;
+  max-width: 32ch;
+  color: #46516a;
+  font-size: clamp(13px, 1.36cqw, 17px);
+  line-height: 1.66;
+  text-wrap: pretty;
 }
 
-.zhihu-versions-hero .zhihu-cover-phones img {
-  width: 15.2%;
+@media (max-width: 650px) {
+  .zhihu-versions-hero {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+  }
+
+  .zhihu-versions-hero-art {
+    order: 1;
+    width: 132%;
+    margin-inline-start: -32%;
+  }
+
+  .zhihu-versions-hero-type {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: auto;
+    padding: clamp(20px, 6cqw, 36px) 7% 0;
+  }
+
+  .zhihu-versions-hero[data-language] .zhihu-versions-hero-title {
+    font-size: clamp(25px, 7cqw, 36px);
+  }
 }
 
-.zhihu-versions-hero .zhihu-cover-orbit {
-  inset-inline-start: 52%;
-  inset-inline-end: -2%;
-}
-
-.zhihu-versions-hero .zhihu-cover-motif {
-  inset-block-start: 25%;
+@media (hover: hover) and (pointer: fine) {
+  .notched-project .zhihu-versions-cover {
+    --zhihu-art-width: 118.72%;
+  }
 }
 
 .zhihu-version-brand {
-  --project-brand-height: 6.85%;
-  --project-brand-desktop-height: 7.65%;
+  left: 6.25%;
+  top: 10%;
+  --project-brand-height: 8.1%;
+  --project-brand-desktop-height: 9.05%;
+}
+
+.zhihu-version-brand img,
+.zhihu-versions-hero-mark {
+  /* Clip the pale matte on the raster icon, not the white wordmark. */
+  clip-path: inset(2% round 23%);
 }
 
 .zhihu-versions-case .archive-decisions {

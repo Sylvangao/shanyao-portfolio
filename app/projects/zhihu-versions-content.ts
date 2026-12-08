@@ -57,10 +57,10 @@ export const zhihuSevenSections: ArchiveSection[] = [
   },
   {
     id: 'mascot-ui',
-    title: ['让导航和状态提示更轻一点', 'Lighten navigation and status cues'],
+    title: ['同一位置，两套设计方案', 'Two options for each UI element'],
     body: [
-      '导航对比了线性与填充图标：未选中时收轻，选中后再用蓝色或填充强调。刘看山出现在加载状态里，消息图标用不同的点缀色区分动作。目标不是让每个地方都变热闹，而是让当前状态更好辨认。',
-      'We compared outline and filled navigation icons: unselected items stayed quiet, while blue or a filled shape signaled the active tab. Liu Kanshan appeared in loading states, and message icons used different accent colors to distinguish actions. The aim was clearer states, not more decoration.',
+      '底部导航、顶部导航和加载动效分别做了两套方案。底部导航对比线性图标和更明确的填充选中态；顶部导航对比角标和下划线；加载动效则对比刘看山的两种演绎。消息图标单独展示，用颜色区分不同动作。',
+      'We designed two alternatives each for the bottom tabs, top navigation, and loading animation. The bottom tabs compare outline icons with a filled active tab; the top navigation compares a badge with an underline; the loading animation compares two treatments of Liu Kanshan. Message icons are shown separately, using color to distinguish actions.',
     ],
   },
   {

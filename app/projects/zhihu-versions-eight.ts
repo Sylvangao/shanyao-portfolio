@@ -69,8 +69,8 @@ export const zhihuEightSections: ArchiveSection[] = [
       'Zhihu sent personalized cards for birthdays and sign-up anniversaries. Some users shared their cards on Zhihu, Jike, and Weibo and wrote about their time on Zhihu.',
     ],
     versionEvidence: [
-      image('8-greeting-birthday', ['生日祝福', 'Birthday greeting'], 299, 650),
-      image('8-greeting-anniversary', ['知龄纪念', 'Zhihu anniversary'], 300, 650),
+      image('8-greeting-birthday', ['生日祝福', 'Birthday greeting'], 299, 648),
+      image('8-greeting-anniversary', ['知龄纪念', 'Zhihu anniversary'], 300, 648),
     ],
     versionEvidenceLayout: 'moments',
   },

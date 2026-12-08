@@ -297,6 +297,10 @@
   border-radius: clamp(9px, 1.15vw, 16px);
   box-shadow: 0 0 0 1px #283f6430;
 }
+.zhihu-moments-row .zhihu-version-evidence img {
+  /* The dark greeting screens do not need an outer device outline. */
+  box-shadow: none;
+}
 .zhihu-moments-row .zhihu-launch-feedback figcaption {
   order: 1;
   font-size: 12px;

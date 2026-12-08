@@ -453,7 +453,7 @@ export function YanxuanDetailScene() {
 }
 
 export function ArchiveCover({ slug, lang }: { slug: ArchiveSlug; lang: Language }) {
-  if (slug === 'zhihu-7-8') return <ZhihuVersionsCover lang={lang} />;
+  if (slug === 'zhihu-7-8') return <ZhihuVersionsCover />;
   if (slug === 'flyme-archive') {
     return (
       <ProjectCoverStack

@@ -119,84 +119,141 @@
 }
 .zhihu-brand-palette {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 3.8vw, 54px);
   margin: 0;
-  padding: clamp(18px, 2.4vw, 30px) clamp(18px, 4vw, 48px);
+  padding: clamp(18px, 3.6vw, 42px);
   border-radius: 17px;
   background: #f2f6fd;
   color: #182c4b;
 }
-.zhihu-brand-wheel {
-  display: block;
-  width: clamp(96px, 12vw, 142px);
-  height: auto;
-  border-radius: 50%;
-  mix-blend-mode: multiply;
-}
 .zhihu-brand-palette h4 {
   margin: 0;
-  color: #182c4b;
-  font-size: 16px;
+  font-size: clamp(16px, 2vw, 22px);
 }
 .zhihu-brand-palette p {
-  margin: 5px 0 15px;
+  margin: 5px 0 0;
   color: #526076;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
-.zhihu-brand-palette ul {
+.zhihu-palette-reading {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 56px);
+  margin-top: 16px;
+}
+.zhihu-palette-wheel {
+  position: relative;
+  width: min(100%, 460px);
+  margin-inline: auto;
+  aspect-ratio: 482 / 377;
+}
+.zhihu-brand-wheel {
+  position: absolute;
+  top: 2.4%;
+  left: 39%;
+  display: block;
+  width: 59.75%;
+  height: auto;
+  clip-path: circle(48.5%);
+  mix-blend-mode: multiply;
+}
+.zhihu-palette-wheel > svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.zhihu-wheel-copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #243952;
+  font-size: 10px;
+  font-weight: 300;
+  line-height: 1.05;
+}
+
+.zhihu-wheel-copy > span {
+  position: absolute;
+  inset-inline-end: 80.08%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: end;
+  white-space: nowrap;
+}
+
+.zhihu-wheel-copy code {
+  font-family: ui-monospace, monospace;
+  font-size: inherit;
+  color: #4e6079;
+}
+
+.zhihu-wheel-copy .zhihu-brand-selected,
+.zhihu-wheel-copy .zhihu-brand-selected code {
+  color: #0056d6;
+}
+
+.zhihu-interface-colors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.zhihu-brand-palette li {
-  display: grid;
-  grid-template-columns: 12px minmax(0, 1fr);
-  gap: 2px 7px;
+.zhihu-interface-colors li {
+  min-width: 0;
+  padding: 8px;
+  color: #182c4b;
+  background: #fff;
+  border-radius: 12px;
+}
+.zhihu-interface-swatch {
+  position: relative;
+  display: block;
+  height: 47.5px;
+  margin-bottom: 4.5px;
+  border-radius: 9px 9px 9px 0;
+  background: currentColor;
+}
+
+/* Figma's diagonal is approximately 21°. Only the body width can change. */
+.zhihu-interface-swatch::after {
+  position: absolute;
+  top: calc(100% - 0.5px);
+  left: 0;
+  width: 12px;
+  height: 5px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 0.5px, 0 100%);
+  content: '';
+}
+.zhihu-interface-colors li div {
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
+  gap: 1px 7px;
+  margin-top: 4px;
   font-size: 12px;
-  font-weight: 500;
 }
-.zhihu-brand-palette li i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  align-self: center;
-}
-.zhihu-brand-palette li code {
-  grid-column: 2;
+.zhihu-interface-colors code {
   color: #526076;
+  font-size: 10px;
+}
+.zhihu-interface-colors li p {
+  margin: 3px 0 0;
   font-size: 11px;
 }
-.zhihu-brand-palette .zhihu-brand-selected,
-.zhihu-brand-palette .zhihu-brand-selected code {
-  color: #0056d6;
-  font-weight: 700;
-}
-@media (max-width: 715px) {
-  .zhihu-brand-palette ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 850px) {
+  .zhihu-palette-reading {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 480px) {
-  .zhihu-brand-palette {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    text-align: center;
-  }
-  .zhihu-brand-wheel,
-  .zhihu-brand-palette li {
-    justify-self: center;
-  }
-  .zhihu-brand-palette li {
-    width: min(100%, 112px);
-    text-align: left;
+  .zhihu-interface-colors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 }
 .zhihu-navigation-layout {
@@ -232,6 +289,19 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
 }
+.zhihu-navigation-option {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+}
+.zhihu-option-caption {
+  color: #526076;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
 .zhihu-nav-source-grid img {
   display: block;
   padding: 3px;
@@ -246,7 +316,7 @@
   gap: 8px;
   margin: 0 0 9px;
 }
-.zhihu-mascot-originals > div {
+.zhihu-mascot-frames {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
@@ -283,11 +353,6 @@
 .zhihu-message-demo img {
   width: min(100%, 57px);
   height: auto;
-}
-@media (max-width: 560px) {
-  .zhihu-nav-source-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 .zhihu-launch-feedback[data-version='7'] figure {
   gap: 9px;
@@ -363,10 +428,6 @@
   margin: 0;
   font-size: clamp(17px, 2vw, 24px);
   line-height: 1.25;
-}
-.zhihu-compare-copy small {
-  color: #526076;
-  font-size: 11px;
 }
 .zhihu-compare-pair {
   display: grid;

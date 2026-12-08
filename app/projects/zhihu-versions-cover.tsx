@@ -1,69 +1,67 @@
-import type { Language } from '../use-language';
-
 const art = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/projects/zhihu-7-8`;
 
-export function ZhihuVersionsCover({ lang }: { lang: Language }) {
+export function ZhihuVersionsCover() {
   return (
     <div
       className="archive-cover-art portfolio-cover-bleed zhihu-versions-cover"
       data-archive-cover="zhihu-7-8"
       aria-hidden="true"
     >
-      <div className="zhihu-cover-grid" />
-      <div className="zhihu-cover-orbit">
-        <img
-          src={`${art}/cover-orbit.webp`}
-          alt=""
-          width={940}
-          height={919}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <svg className="zhihu-cover-motif" viewBox="0 0 202 254" fill="none" focusable="false">
-        <path
-          d="M19 18h162v178h-63l-52 40v-40H19V18Z"
-          stroke="currentColor"
-          strokeWidth="8"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M41 39h118v135h-48l-25 19v-19H41V39Z"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeDasharray="5 5"
-        />
-        <circle cx="19" cy="18" r="4" fill="currentColor" />
-        <circle cx="181" cy="196" r="4" fill="currentColor" />
-      </svg>
-      <div className="zhihu-cover-versions">
-        <div className="zhihu-cover-version zhihu-cover-seven">
-          <b>7.0</b>
-          <span>{lang === 'zh' ? '品牌换新' : 'BRAND REFRESH'}</span>
-        </div>
-        <div className="zhihu-cover-version zhihu-cover-eight">
-          <b>8.0</b>
-          <span>{lang === 'zh' ? '社区体验' : 'COMMUNITY EXPERIENCE'}</span>
-        </div>
-      </div>
-      <div className="zhihu-cover-phones">
-        <img
-          src={`${art}/home-v7.webp`}
-          alt=""
-          width={440}
-          height={898}
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          src={`${art}/welcome-v8.webp`}
-          alt=""
-          width={440}
-          height={901}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+      <img
+        className="zhihu-cover-artwork"
+        src={`${art}/cover-launch-2048.webp`}
+        srcSet={`${art}/cover-launch-820.webp 820w, ${art}/cover-launch-1280.webp 1280w, ${art}/cover-launch-2048.webp 2048w`}
+        sizes="auto, (max-width: 715px) 148.4vw, 1750px"
+        alt=""
+        width={2048}
+        height={1536}
+        loading="lazy"
+        decoding="async"
+      />
     </div>
+  );
+}
+
+export function ZhihuVersionsDetailHero({ zh }: { zh: boolean }) {
+  return (
+    <figure
+      className="yunji-width archive-hero-art zhihu-versions-hero"
+      data-language={zh ? 'zh' : 'en'}
+    >
+      <img
+        className="zhihu-versions-hero-art"
+        src={`${art}/cover-detail-2048.webp`}
+        srcSet={`${art}/cover-detail-900.webp 900w, ${art}/cover-detail-1280.webp 1280w, ${art}/cover-detail-2048.webp 2048w`}
+        sizes="(max-width: 650px) 132vw, (max-width: 1220px) 100vw, 1180px"
+        alt={
+          zh
+            ? '知乎首页与生日惊喜界面，两台手机旁是站在星球上的刘看山'
+            : 'Zhihu’s home feed and birthday surprise screens, beside Liu Kanshan on a planet'
+        }
+        width={2048}
+        height={905}
+        decoding="async"
+        fetchPriority="high"
+      />
+      <figcaption className="zhihu-versions-hero-type">
+        <img
+          className="zhihu-versions-hero-mark"
+          src={`${art}/brand-app-icon.webp`}
+          width={260}
+          height={263}
+          alt={zh ? '知乎' : 'Zhihu'}
+          decoding="async"
+        />
+        <strong className="zhihu-versions-hero-title">
+          <span>{zh ? '7.0 品牌焕新' : '7.0 Brand refresh'}</span>
+          <span>{zh ? '8.0 情感体验' : '8.0 Emotional UX'}</span>
+        </strong>
+        <p>
+          {zh
+            ? '7.0 统一了品牌与界面的视觉语言。8.0 从新手引导到生日惊喜，让社区体验更有温度。'
+            : '7.0 unified the brand and interface. 8.0 brought a warmer touch to onboarding and community moments like birthdays.'}
+        </p>
+      </figcaption>
+    </figure>
   );
 }
