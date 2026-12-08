@@ -17,6 +17,11 @@ import {
 import { archiveChapterLabels } from './archive-chapters';
 import { flymeArtwork } from './flyme-artwork';
 import { YanxuanStory } from './yanxuan-story';
+import {
+  CommunityJourney,
+  PersonalizationResult,
+  ZhihuVersionFigures,
+} from './zhihu-versions-evidence';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Copy = (value: Localized) => string;
@@ -103,6 +108,15 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
           })}
         </div>
       )}
+      {topic.id === 'emotional-design' && <CommunityJourney zh={zh} />}
+      {topic.versionEvidence && (
+        <ZhihuVersionFigures
+          evidence={topic.versionEvidence}
+          layout={topic.versionEvidenceLayout}
+          zh={zh}
+        />
+      )}
+      {topic.id === 'onboarding' && <PersonalizationResult zh={zh} />}
       {sources && (
         <ul
           className="archive-sources"
@@ -141,7 +155,7 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
   return (
     <ProjectDetailShell
       lang={lang}
-      className={`yunji-case archive-case${slug === 'growth-experience' ? ' yanxuan-case' : ''}`}
+      className={`yunji-case archive-case${slug === 'growth-experience' ? ' yanxuan-case' : slug === 'zhihu-7-8' ? ' zhihu-versions-case' : ''}`}
     >
       <SiteHeader
         active="work"
@@ -156,10 +170,8 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
         period={project.period}
         title={copy(project.title)}
         subtitle={copy(project.subtitle)}
+        intro={copy(project.intro)}
       >
-        <div className="yunji-intro">
-          <p>{copy(project.intro)}</p>
-        </div>
         <dl className="yunji-facts archive-facts">
           <div>
             <ProjectFactLabel icon={IconBuilding}>{zh ? '项目团队' : 'Team'}</ProjectFactLabel>
@@ -208,7 +220,7 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
         </div>
       ) : (
         <div
-          className="yunji-width archive-hero-art"
+          className="yunji-width archive-hero-art zhihu-versions-hero"
           role="img"
           aria-label={copy(project.coverAlt)}
         >

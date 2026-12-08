@@ -97,6 +97,7 @@ export function ProjectCaseHero({
   title,
   context,
   subtitle,
+  intro,
   children,
 }: {
   lang: Language;
@@ -105,6 +106,7 @@ export function ProjectCaseHero({
   title: string;
   context?: string;
   subtitle: string;
+  intro: string | readonly string[];
   children: ReactNode;
 }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -129,6 +131,15 @@ export function ProjectCaseHero({
           <TextReveal delay={220}>{subtitle}</TextReveal>
         </span>
       </h1>
+      <div className="yunji-intro">
+        {(typeof intro === 'string' ? [intro] : intro).map((paragraph, index) => (
+          <p key={paragraph}>
+            <TextReveal delay={300 + index * 80} granularity="line">
+              {paragraph}
+            </TextReveal>
+          </p>
+        ))}
+      </div>
       {children}
     </header>
   );

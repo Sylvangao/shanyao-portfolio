@@ -17,7 +17,7 @@ const paths = [
   ['projects/robot-launch/', 'Design decisions', '关键设计判断'],
   ['projects/hearing-health/', 'Research', '研究与首页'],
   ['projects/growth-experience/', 'Zhihu Yanxuan Membership', '知乎盐选会员'],
-  ['projects/zhihu-7-8/', 'Zhihu 7.0 / 8.0', '知乎 7.0 / 8.0'],
+  ['projects/zhihu-7-8/', 'Zhihu 7.0 and 8.0', '知乎 7.0 与 8.0'],
   ['projects/flyme-archive/', 'Early Flyme Work', '魅族 Flyme 早期作品'],
 ];
 const { values } = parseArgs({
@@ -792,6 +792,9 @@ try {
                 && /约 10 种|about ten content types/.test(story.querySelector('#content-detail').textContent)
                 && !/来鸭|Laiya/.test(story.querySelector('#product-extensions').textContent),
               award: Boolean(story.querySelector('#red-star-title')),
+              firstScreens: story.querySelectorAll('#first-membership img').length,
+              tierScreens: story.querySelectorAll('#tier-identity .yanxuan-tier-strip img').length,
+              storyScreens: story.querySelectorAll('#story-reading-flow img').length,
               journey: story.querySelectorAll('.yanxuan-map-stage').length,
               numbers: story.querySelectorAll('.yanxuan-roll-value').length,
               productionLabelsAbsent: !/Figma 原稿|Figma archive:|Original Figma/.test(story.innerText),
@@ -828,8 +831,35 @@ try {
               `${label}: equal phone margins ${checkoutMargins}`,
             );
           }
+          assert(
+            await evaluate(`(() => {
+              const old=document.querySelector('.yanxuan-store-versions > figure:first-child img');
+              const v=document.querySelector('.yanxuan-store-viewport');
+              const image=v.querySelector('img');
+              const match=Math.abs(old.getBoundingClientRect().height-v.getBoundingClientRect().height)<1.5;
+              v.scrollTop=v.scrollHeight;
+              const atBottom=Math.abs(v.scrollTop+v.clientHeight-v.scrollHeight)<=1;
+              v.scrollTop=0;
+              return match && atBottom && v.tabIndex===0 && Math.abs(image.naturalHeight/image.naturalWidth - 3513/375) < 0.08
+                && image.getAttribute("width")==="1125" && image.srcset.includes("760w") && v.scrollHeight>v.clientHeight*4;
+            })()`),
+            `${label}: Store 2.0 displays the complete native-ratio artwork in a matching, focusable viewport`,
+          );
+          assert(
+            await evaluate(`(() => {
+            const version=document.querySelector('#first-membership');
+            const award=document.querySelector('#red-star-title');
+            const tier=document.querySelector('#tier-identity');
+            const ui=[...document.querySelectorAll('#story-reading-flow img, #tier-identity img, #first-membership img')];
+            return version.compareDocumentPosition(award)&Node.DOCUMENT_POSITION_FOLLOWING
+              && /08/.test(version.querySelector('h3').textContent) && /08/.test(award.parentElement.textContent)
+              && tier.getBoundingClientRect().height < 760 && ui.length===12
+              && ui.every(img=>img.srcset.includes('420w') && img.srcset.includes('760w'));
+          })()`),
+            `${label}: Version 08 precedes its award, identity fits on one screen, and all phone proofs are responsive`,
+          );
           const storeArtwork = await evaluate(`(() => {
-            const images=[...document.querySelectorAll('.yanxuan-store-art figure:nth-child(n+2) img')];
+            const images=[...document.querySelectorAll('.yanxuan-store-comparisons figure img')];
             return images.map(img=>{const box=img.getBoundingClientRect();return [box.width,box.height]});
           })()`);
           assert(
@@ -841,7 +871,7 @@ try {
           assert.deepEqual(
             yanxuan,
             {
-              images: 25,
+              images: 38,
               links: 0,
               logo: false,
               hero: true,
@@ -861,12 +891,61 @@ try {
               readoutFactors: 2,
               readoutAndSku: true,
               award: true,
+              firstScreens: 4,
+              tierScreens: 3,
+              storyScreens: 4,
               journey: 5,
               numbers: 5,
               productionLabelsAbsent: true,
               textOnlySpecsRemoved: true,
             },
             label,
+          );
+        }
+        if (path === 'projects/zhihu-7-8/') {
+          assert.deepEqual(state.chapterLinks, [
+            '#context',
+            '#proposal-comparison',
+            '#emotional-design',
+            '#onboarding',
+          ]);
+          const evidence = await evaluate(`(async () => {
+            const ids=['context','brand-qualities','visual-language','mascot-ui','proposal-comparison',
+              'icon-spec','version-seven-feedback','emotional-design','interaction-rules','onboarding','community-feedback'];
+            const inOrder=ids.map(id=>document.getElementById(id)).every((x,i,a)=>x && (i===0 || a[i-1].compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING));
+            const images=[...document.querySelectorAll('.zhihu-version-evidence img')];
+            const fit=await Promise.all(images.map(async img=>{img.loading='eager'; await img.decode();const r=img.getBoundingClientRect();return r.width>0 && Math.abs(r.height/r.width-img.naturalHeight/img.naturalWidth)<0.05;}));
+            const stages=document.querySelectorAll('.zhihu-journey-summary > li').length;
+            const journeyDetails=document.querySelectorAll('.zhihu-journey-details > li').length;
+            const rows=Object.values([...document.querySelectorAll('#onboarding .zhihu-version-evidence[data-layout=flow] img')].reduce((p,img)=>{const y=Math.round(img.getBoundingClientRect().top);p[y]=(p[y]??0)+1;return p;},{})).sort((a,b)=>b-a);
+            const onboarding=document.querySelector('.zhihu-result-main')?.textContent;
+            return {inOrder, media: images.length, fit:fit.every(Boolean), stages, journeyDetails, rows, onboarding};
+          })()`);
+          assert(
+            evidence.inOrder &&
+              evidence.media >= 12 &&
+              evidence.fit &&
+              evidence.stages === 7 &&
+              evidence.journeyDetails === 7 &&
+              /67/.test(evidence.onboarding),
+            `${label}: fifth case evidence and version order ${JSON.stringify(evidence)}`,
+          );
+          assert.deepEqual(
+            evidence.rows,
+            width === 390 ? [3, 2] : [5],
+            label + ': onboarding screens stay aligned in rows',
+          );
+        }
+        if (path.startsWith('projects/')) {
+          assert(
+            await evaluate(`(() => {
+            const paragraphs=[...document.querySelectorAll('.yunji-hero .yunji-intro > p')];
+            return paragraphs.length>0 && paragraphs.every(p=>{
+              const words=[...p.querySelectorAll('.text-reveal [data-reveal-token]')];
+              return words.length>0 && words.every(w=>getComputedStyle(w).opacity==='1' && !w.getAnimations().length);
+            });
+          })()`),
+            `${label}: hero introduction is immediately visible with reduced motion`,
           );
         }
         if (path === 'projects/flyme-archive/') {
@@ -1052,7 +1131,7 @@ try {
       const groups =
         await evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].map(e=>{
         const glyphs=[...e.querySelectorAll('.yanxuan-flap-front')];
-        const items=[glyphs.find(el=>el.textContent==='0')??glyphs.at(-1),e.querySelector('.yanxuan-roll-unit, .yanxuan-roll-percent'),e.querySelector('.yanxuan-roll-arrow')];
+        const items=[glyphs.findLast(el=>el.textContent==='0')??glyphs.at(-1),e.querySelector('.yanxuan-roll-unit, .yanxuan-roll-percent'),e.querySelector('.yanxuan-roll-arrow')];
         return items.map(el=>{const r=el.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,color:getComputedStyle(el).color.match(/[0-9]+/g).slice(0,3).map(Number)};});
       })`);
       const results = [];
@@ -1346,7 +1425,7 @@ try {
     await jump('#benefits');
     assert(
       await evaluate(
-        `Promise.all([...document.querySelectorAll('.yanxuan-membership-screens img')].map(async e=>{e.loading='eager';await e.decode();return e.naturalWidth===647&&e.naturalHeight===1250&&getComputedStyle(e).borderTopWidth==='0px'}) ).then(a=>a.length===2&&a.every(Boolean))`,
+        `Promise.all([...document.querySelectorAll('.yanxuan-membership-screens img')].map(async e=>{e.loading='eager';await e.decode();return e.getAttribute('width')==='1125'&&e.getAttribute('height')==='2175'&&Math.abs(e.naturalHeight/e.naturalWidth - 2175/1125)<0.03&&getComputedStyle(e).borderTopWidth==='0px'}) ).then(a=>a.length===2&&a.every(Boolean))`,
       ),
       'Membership graphics are naturally sized with checkout removed',
     );
@@ -1364,6 +1443,40 @@ try {
       'Independent app evidence aligns by height',
     );
     await save('06-desktop-product');
+    for (const [hash, file] of [
+      ['#first-membership', '06a-desktop-first-membership'],
+      ['#tier-identity', '06b-desktop-tier-identity'],
+      ['#store-2-0', '06c-desktop-store-versions'],
+      ['#story-reading-flow', '06d-desktop-story-reading-flow'],
+    ]) {
+      await jump(hash);
+      await save(file);
+    }
+    await jump('#store-2-0');
+    await evaluate("document.querySelector('.yanxuan-store-viewport').focus({preventScroll:true})");
+    for (const [key, code] of [
+      ['End', 35],
+      ['Home', 36],
+    ]) {
+      for (const type of ['keyDown', 'keyUp']) {
+        await call('Input.dispatchKeyEvent', {
+          type,
+          key,
+          code: key,
+          windowsVirtualKeyCode: code,
+          nativeVirtualKeyCode: code,
+        });
+      }
+      await sleep(350);
+      assert(
+        await evaluate(`(() => {
+        const v=document.querySelector('.yanxuan-store-viewport');
+        return ${key === 'End' ? 'v.scrollHeight-v.clientHeight-v.scrollTop<=2' : 'v.scrollTop<=2'};
+      })()`),
+        `The complete long Store image responds to ${key} inside its focusable viewport`,
+      );
+    }
+    await evaluate('document.activeElement.blur()');
     await jump('#milestones');
     assert.equal(
       await evaluate(
@@ -1394,6 +1507,10 @@ try {
       'Small triangles flip upward and overshoot before settling',
     );
     await sleep(1100);
+    await evaluate('document.fonts.ready.then(() => true)');
+    await evaluate(
+      `Promise.all([...document.querySelectorAll('.yanxuan-milestone-item img')].map(img=>img.decode())).then(()=>true)`,
+    );
     const milestoneInk = await dialInkGaps('.yanxuan-milestones .yanxuan-roll-visual');
     assert(
       milestoneInk.length === 2 &&
@@ -1426,6 +1543,15 @@ try {
     await save('09-mobile-brand');
     await jump('#yanyan-stories');
     await save('10-mobile-product');
+    for (const [hash, file] of [
+      ['#first-membership', '10a-mobile-first-membership'],
+      ['#tier-identity', '10b-mobile-tier-identity'],
+      ['#store-2-0', '10c-mobile-store-versions'],
+      ['#story-reading-flow', '10d-mobile-story-reading-flow'],
+    ]) {
+      await jump(hash);
+      await save(file);
+    }
     assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
     console.log(
       'Yanxuan: original assets, tilt, visual order, scroll response and reduced motion verified.',
@@ -1547,11 +1673,101 @@ try {
     context = 'Robot Launch in-page language switch';
     await verifyCaseLanguageSwitch('robot-launch', '#launch-reflection');
   }
+  async function verifyHeroIntroEntrance() {
+    await call('Page.enable');
+    const { identifier } = await call('Page.addScriptToEvaluateOnNewDocument', {
+      source: `
+      (() => {
+      window.__heroIntroMotion=[];
+      const animate=Element.prototype.animate;
+      Element.prototype.animate=function(frames, options) {
+        const intro=this.matches('.yunji-intro > p:first-child [data-reveal-token]');
+        const subtitle=this.matches('.yunji-hero h1 > span:last-child [data-reveal-token]');
+        if (intro || subtitle) window.__heroIntroMotion.push({
+          kind:intro?'intro':'subtitle', delay:options.delay,
+          duration:options.duration, start:frames[0].opacity, end:frames.at(-1).opacity,
+        });
+        return animate.call(this,frames,options);
+      };
+      })();
+    `,
+    });
+    try {
+      await call('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+      });
+      for (const [path] of selectedPaths.filter(([path]) => path.startsWith('projects/'))) {
+        const widths = path === 'projects/growth-experience/' ? [1440, 390] : [1440];
+        for (const width of widths) {
+          const target = new URL(path + '?lang=' + (width === 390 ? 'en' : 'zh'), root);
+          target.searchParams.set('heroMotionCheck', '1');
+          context = `${target.href} at ${width}px — detail intro entrance`;
+          await call('Emulation.setDeviceMetricsOverride', {
+            width,
+            height: 900,
+            deviceScaleFactor: 1,
+            mobile: false,
+          });
+          await call('Page.navigate', { url: target.href });
+          for (let i = 0; i < 40; i++) {
+            if (
+              await evaluate(
+                `location.pathname===${JSON.stringify(target.pathname)} && !!document.querySelector('.yunji-hero .yunji-intro p')`,
+              )
+            )
+              break;
+            await sleep(80);
+          }
+          await evaluate(
+            `document.querySelector('.yunji-hero .yunji-intro p').scrollIntoView({block:'center',behavior:'instant'})`,
+          );
+          let result;
+          for (let i = 0; i < 40; i++) {
+            result = await evaluate(`(() => {
+              const first=document.querySelector('.yunji-intro p [data-reveal-token]');
+              const entries=window.__heroIntroMotion??[];
+              const lines=[];
+              for (const token of document.querySelectorAll('.yunji-intro > p:first-child [data-reveal-token]')) {
+                const y=token.getBoundingClientRect().top;
+                if(!lines.some(top=>Math.abs(top-y)<3)) lines.push(y);
+              }
+              return {intro:entries.filter(x=>x.kind==='intro'), subtitle:entries.filter(x=>x.kind==='subtitle'),
+                lines:lines.length, samples:entries.length, state:first?.closest('.text-reveal')?.dataset.motionState, scroll:scrollY, reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,
+                settled:first&&getComputedStyle(first).opacity==='1'&&!first.getAnimations().length};
+            })()`);
+            if (result?.intro?.length && result.subtitle.length && result.settled) break;
+            await sleep(80);
+          }
+          assert(
+            result.intro.length && result.subtitle.length && result.settled,
+            context + ' did not play and settle: ' + JSON.stringify(result),
+          );
+          assert.equal(Math.min(...result.subtitle.map((x) => x.delay)), 220, context);
+          assert.equal(Math.min(...result.intro.map((x) => x.delay)), 300, context);
+          assert(
+            result.intro.every((x) => x.start === 0.001 && x.end === 1 && x.duration === 400),
+            context,
+          );
+          assert.deepEqual(
+            [...new Set(result.intro.map((x) => x.delay))],
+            Array.from({ length: result.lines }, (_, i) => 300 + i * 100),
+            context + ' animates by each actual wrapped line',
+          );
+        }
+      }
+      console.log(
+        'Detail heroes: subtitle and intro entrances, line timing and settled visibility verified.',
+      );
+    } finally {
+      await call('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    }
+  }
   if (liveRoot) {
     console.log(
       'Public route and asset checks passed. Animation timing is checked on the local export.',
     );
   } else {
+    await verifyHeroIntroEntrance();
     if (requestedRoutes.length === 0) await verifyInteractions();
     if (selectedPaths.some(([path]) => path === 'projects/growth-experience/')) {
       if (process.env.YANXUAN_VISUAL_QA === '1') await verifyYanxuanVisuals();

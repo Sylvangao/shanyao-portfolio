@@ -21,6 +21,13 @@ const groups = [
   ],
   [/^projects\/hearing-health\/home-cover[.]webp$/, [700, 1400], 0, 87],
   [/^projects\/flyme-archive\//, [760, 1520], 48 * 1024, 87],
+  [
+    /^projects\/growth-experience\/(?:story-(?:discover|rank|collection|reader)|first-(?:university|courses|ebooks|live)|tier-(?:super|yanxuan|guest)|membership-(?:standard|super)-comparison|super-ads|store-v[12]-(?:home|feed))[.]webp$/,
+    [420, 760],
+    0,
+    92,
+    true,
+  ],
   [/^projects\/(?:growth-experience|archive-2023)\//, [760, 1520], 115 * 1024, 88],
   [/^profile\/awards-collage-optimized[.]png$/, [720, 1450], 0, 87],
   [/^dribbble\//, [500, 900], 0, 84],
@@ -52,7 +59,7 @@ for (const file of (await walk(root)).sort()) {
   stats.bytes += size;
   const group = groups.find(([pattern]) => pattern.test(original));
   if (!group || extension === '.svg' || size < group[2]) continue;
-  const [, targets, , quality] = group;
+  const [, targets, , quality, preserveFullResolution] = group;
   const { width: native, pages } = await sharp(file).metadata();
   if (!native || native < 600 || (pages ?? 1) > 1) continue;
   const variants = [];
@@ -73,7 +80,7 @@ for (const file of (await walk(root)).sort()) {
   // If encoding the biggest requested size offers no saving, preserve the original
   // as a high-density option instead of substituting a smaller blurry image.
   const largest = variants.at(-1);
-  if (largest.width < Math.min(targets.at(-1), native)) {
+  if (largest.width < (preserveFullResolution ? native : Math.min(targets.at(-1), native))) {
     variants.push({ url: `/${original}`, width: native, bytes: size });
   }
   outputs[`/${original}`] = variants.map(({ url, width }) => ({ url, width }));

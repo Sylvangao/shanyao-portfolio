@@ -4,6 +4,7 @@ import { ProjectCoverStack } from '../project-cover-stack';
 import { flymeArtwork } from './flyme-artwork';
 import { YanxuanMountainRings } from './yanxuan-mountain-rings';
 import { YanxuanDetailMotion } from './yanxuan-detail-motion';
+import { ZhihuVersionsCover } from './zhihu-versions-cover';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const yanxuan = `${basePath}/projects/growth-experience`;
@@ -14,13 +15,7 @@ const design = {
     accent: '#ecd9b8',
     panels: [0, 2, 1],
   },
-  'zhihu-7-8': {
-    brand: ['知乎 7.0 / 8.0', 'Zhihu 7.0 / 8.0'],
-    color: '#1760c4',
-    paper: '#f2f7ff',
-    accent: '#cbdcfe',
-    panels: [0, 1, 2],
-  },
+  'zhihu-7-8': {},
 } as const;
 
 export type ArchiveSlug = keyof typeof design | 'flyme-archive';
@@ -29,7 +24,7 @@ export function isArchiveSlug(slug: string): slug is ArchiveSlug {
   return slug === 'flyme-archive' || Object.hasOwn(design, slug);
 }
 
-export function ArchiveCoverBrand({ slug, lang }: { slug: ArchiveSlug; lang: Language }) {
+export function ArchiveCoverBrand({ slug }: { slug: ArchiveSlug; lang: Language }) {
   if (slug === 'growth-experience') {
     return (
       <span className="project-cover-brand yanxuan-cover-brand">
@@ -58,10 +53,16 @@ export function ArchiveCoverBrand({ slug, lang }: { slug: ArchiveSlug; lang: Lan
       </span>
     );
   }
-  const { brand, color } = design[slug];
   return (
-    <span className="project-cover-brand archive-cover-wordmark" style={{ color }}>
-      {brand[lang === 'zh' ? 0 : 1]}
+    <span className="project-cover-brand zhihu-version-brand">
+      <img
+        src={`${basePath}/projects/zhihu-7-8/brand-app-icon.webp`}
+        width={260}
+        height={263}
+        alt=""
+        decoding="async"
+        draggable={false}
+      />
     </span>
   );
 }
@@ -452,6 +453,7 @@ export function YanxuanDetailScene() {
 }
 
 export function ArchiveCover({ slug, lang }: { slug: ArchiveSlug; lang: Language }) {
+  if (slug === 'zhihu-7-8') return <ZhihuVersionsCover lang={lang} />;
   if (slug === 'flyme-archive') {
     return (
       <ProjectCoverStack

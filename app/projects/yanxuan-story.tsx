@@ -23,19 +23,25 @@ function Figure({
   src,
   className = '',
   showCaption = true,
+  dimensions,
+  sizesHint = imageSizes.column,
 }: {
   name?: string;
   alt: string;
   src?: string;
   className?: string;
   showCaption?: boolean;
+  dimensions?: readonly [number, number];
+  sizesHint?: string;
 }) {
   const source = src ?? `${media}/figma-${name}.webp`;
   return (
     <figure className={`yanxuan-figure ${className}`}>
       <img
         src={source}
-        {...responsiveImage(source, imageSizes.column)}
+        {...responsiveImage(source, sizesHint)}
+        width={dimensions?.[0]}
+        height={dimensions?.[1]}
         loading="lazy"
         decoding="async"
         alt={alt}
@@ -688,6 +694,185 @@ function System({ zh }: Props) {
   );
 }
 
+function ScreenStrip({
+  screens,
+  zh,
+  className = '',
+  dimensions = [375, 812],
+  sizesHint = '(max-width: 540px) 47vw, (max-width: 1200px) 24vw, 276px',
+}: Props & {
+  screens: ReadonlyArray<readonly [string, string, string]>;
+  className?: string;
+  dimensions?: readonly [number, number];
+  sizesHint?: string;
+}) {
+  return (
+    <div className={`yanxuan-screen-strip ${className}`}>
+      {screens.map(([file, cn, en]) => (
+        <Figure
+          key={file}
+          src={`${asset}/${file}.webp`}
+          alt={zh ? cn : en}
+          dimensions={dimensions}
+          sizesHint={sizesHint}
+        />
+      ))}
+    </div>
+  );
+}
+
+const storeScreenSizes = '(max-width: 600px) 46vw, 280px';
+
+function MemberIdentity({ zh }: Props) {
+  return (
+    <section
+      className="yanxuan-editorial-block yanxuan-member-identity"
+      aria-labelledby="tier-identity-title"
+      id="tier-identity"
+    >
+      <div className="yanxuan-editorial-heading">
+        <p className="yanxuan-kicker">
+          {zh ? '开通后 · 会员中心' : 'AFTER ACTIVATION · MEMBER CENTER'}
+        </p>
+        <h3 id="tier-identity-title">
+          {zh ? '一眼认出当前的会员身份' : 'Recognize your membership at a glance'}
+        </h3>
+        <p>
+          {zh
+            ? '「我的盐选会员」在同一位置展示身份：普通用户是银灰，盐选会员是暖金，超级会员用深蓝衬金色徽章，权益卡也沿用这组配色。开通后，用户从这里确认档位、查看权益和管理会员。'
+            : 'My Yanxuan Membership shows the tier in the same place: silver-gray for non-members, warm gold for Yanxuan, and navy with a gold emblem for Super. The Super benefit cards carry the same colors, so members can confirm their tier, find benefits, and manage their plan in one place.'}
+        </p>
+      </div>
+      <ScreenStrip
+        zh={zh}
+        className="yanxuan-tier-strip"
+        dimensions={[400, 865]}
+        sizesHint="(max-width: 760px) 31vw, (max-width: 1150px) 19vw, 236px"
+        screens={[
+          ['tier-super', '超级盐选会员', 'Super Yanxuan'],
+          ['tier-yanxuan', '盐选会员', 'Yanxuan member'],
+          ['tier-guest', '普通用户', 'Non-member'],
+        ]}
+      />
+      <div className="yanxuan-inline-evidence">
+        <Figure
+          src={`${asset}/super-ads.webp`}
+          alt={
+            zh
+              ? '会员权益页标出开屏、首页和搜索等广告位置'
+              : 'Benefits screen showing ad placements on launch, home, and search'
+          }
+          dimensions={[400, 865]}
+          sizesHint="92px"
+          showCaption={false}
+        />
+        <div>
+          <h4>{zh ? '免广告，具体免在哪里？' : 'Which ads are removed?'}</h4>
+          <p>
+            {zh
+              ? '权益页直接标出开屏、首页和搜索等广告位置，用户不用猜「免广告」覆盖哪些页面。'
+              : 'The benefits screen shows where ads are removed, including launch, home, and search, so members don’t have to guess what ad-free covers.'}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MemberStoreEvolution({ zh }: Props) {
+  return (
+    <section
+      className="yanxuan-store-evolution yanxuan-editorial-block"
+      id="store-2-0"
+      aria-labelledby="store-evolution-title"
+    >
+      <div className="yanxuan-editorial-heading">
+        <p className="yanxuan-kicker">{zh ? '会员购 1.0 → 2.0' : 'MEMBER STORE 1.0 → 2.0'}</p>
+        <h3 id="store-evolution-title">
+          {zh ? '从单独的商城，走到会员频道里' : 'Bring the store into the member tab'}
+        </h3>
+        <p>
+          {zh
+            ? '1.0 先把商城做成独立入口：首屏是活动、选购指南和会员精选，用户也能按分类接着逛。到了中期的 2.0，会员购作为会员频道的一栏，和故事、知识等内容并列；我的订单、活动、券和选购指南集中在页头。'
+            : 'In 1.0, the store had its own destination, with campaigns, buying guides, and member picks on the first screen. In the mid-stage 2.0 design, the store joined stories and knowledge as a tab inside membership. Orders, campaigns, coupons, and buying guides moved together into the header.'}
+        </p>
+        <p>
+          {zh
+            ? '2.0 的首屏先交代活动与会员券，下面才进入双列商品流。商品、社区推荐和好物清单放在同一段浏览里：想继续比较的人能接着看，不用在活动页和推荐列表之间来回跳。'
+            : 'In 2.0, deals and member coupons come first, then a two-column feed mixes products with community recommendations and buying lists. Shoppers can keep comparing without bouncing between campaign pages and separate lists.'}
+        </p>
+      </div>
+      <div className="yanxuan-store-versions">
+        <Figure
+          src={`${asset}/store-v1-home.webp`}
+          sizesHint={storeScreenSizes}
+          dimensions={[375, 812]}
+          alt={zh ? '1.0 · 独立商城首页' : '1.0 · Standalone store home'}
+        />
+        <figure className="yanxuan-figure yanxuan-store-long">
+          <OverlayScrollArea
+            className="yanxuan-store-viewport"
+            aria-label={zh ? '可滚动的会员购 2.0 完整界面' : 'Scrollable Member Store 2.0 screen'}
+          >
+            <img
+              src={`${asset}/store-v2-feed.webp`}
+              {...responsiveImage(`${asset}/store-v2-feed.webp`, storeScreenSizes)}
+              width={1125}
+              height={10539}
+              alt={
+                zh
+                  ? '会员购 2.0：页头活动、会员券和双列推荐流'
+                  : 'Member Store 2.0: campaigns, member coupons, and the two-column feed'
+              }
+              loading="lazy"
+              decoding="async"
+            />
+          </OverlayScrollArea>
+          <figcaption>
+            <span>{zh ? '2.0 · 会员频道内的商城' : '2.0 · Store inside the member tab'}</span>
+            <span className="yanxuan-scroll-hint" aria-hidden="true">
+              {zh ? '↓ 在图内滑动' : '↓ Scroll inside'}
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function StoryReadingFlow({ zh }: Props) {
+  return (
+    <section
+      className="yanxuan-editorial-block"
+      id="story-reading-flow"
+      aria-labelledby="story-reading-flow-title"
+    >
+      <div className="yanxuan-editorial-heading">
+        <p className="yanxuan-kicker">
+          {zh ? '盐言故事 · 阅读路径' : 'YANYAN STORY · READING FLOW'}
+        </p>
+        <h3 id="story-reading-flow-title">
+          {zh ? '选一篇，读下去，再回来' : 'Find a story, settle in, and come back'}
+        </h3>
+        <p>
+          {zh
+            ? '首页给还没想好读什么的人留出几条路：看推荐、逛分类，或从榜单开始。榜单适合从热度开始看，书单则把同一题材的故事收在一起，用简介帮助挑选。进入正文后，封面和榜单让位给文字；章节目录、阅读设置和讨论入口集中在底部。'
+            : 'The home screen offers a few ways in before readers know what they want: recommendations, categories, or rankings. Rankings work as a starting point when readers want to see what is popular; themed collections give them a short description of each story before they commit. In the reader, covers and rankings give way to the text, with chapters, reading settings, and discussion in the bottom bar.'}
+        </p>
+      </div>
+      <ScreenStrip
+        zh={zh}
+        screens={[
+          ['story-discover', '发现 · 推荐与分类入口', 'Discover · recommendations and categories'],
+          ['story-rank', '热度榜 · 按题材浏览', 'Rankings · browse by genre'],
+          ['story-collection', '主题书单 · 简介与选篇', 'Themed collection · synopses and picks'],
+          ['story-reader', '沉浸阅读 · 正文', 'Read · text-first reader'],
+        ]}
+      />
+    </section>
+  );
+}
+
 function Brand({ zh }: Props) {
   const copy: Copy = (pair) => pair[zh ? 0 : 1];
   return (
@@ -721,23 +906,28 @@ function Brand({ zh }: Props) {
           <p>{copy(topic('benefits').body!)}</p>
           <p>
             {zh
-              ? '普通盐选用明亮的暖金色；超级会员把页头、专享标签和权益区的底色换成深海军蓝，王冠徽章和重点文字仍用金色。深蓝衬金在视觉上拉开两个档位，用户切换时不用重新找价格，也能一眼认出当前的会员身份。'
-              : 'Standard Yanxuan uses a warm gold palette. For Super we switched the header, tier labels, and benefits panel to deep navy, keeping the crown and key text gold. The contrast gives Super a more premium identity and makes the active tier clear without moving prices or controls.'}
+              ? '普通盐选用明亮的暖金色；超级会员把页头、专享标签和权益区的底色换成深海军蓝，王冠徽章和重点文字仍用金色。深蓝衬金在视觉上拉开两个档位，用户切换档位时，仍能在熟悉的位置比较卡型和价格。'
+              : 'Standard Yanxuan uses a warm gold palette. For Super we switched the header, tier labels, and benefits panel to deep navy, keeping the crown and key text gold. The contrast gives Super a more premium identity and makes the plan easy to distinguish without moving prices or controls.'}
           </p>
         </div>
         <div className="yanxuan-phone-pair yanxuan-standalone-screens yanxuan-membership-screens">
           <Figure
             src={`${asset}/membership-standard-comparison.webp`}
+            dimensions={[1125, 2175]}
+            sizesHint={storeScreenSizes}
             alt={zh ? '普通盐选会员' : 'Standard Yanxuan membership'}
             showCaption={false}
           />
           <Figure
             src={`${asset}/membership-super-comparison.webp`}
+            dimensions={[1125, 2175]}
+            sizesHint={storeScreenSizes}
             alt={zh ? '超级盐选会员' : 'Super Yanxuan membership'}
             showCaption={false}
           />
         </div>
       </section>
+      <MemberIdentity zh={zh} />
     </>
   );
 }
@@ -745,6 +935,36 @@ function Brand({ zh }: Props) {
 function EarlyRecognition({ zh }: Props) {
   return (
     <div>
+      <section
+        className="yanxuan-editorial-block"
+        id="first-membership"
+        aria-labelledby="first-membership-title"
+      >
+        <div className="yanxuan-editorial-heading">
+          <p className="yanxuan-kicker">
+            {zh ? '2018 · 知乎大学 08 版' : '2018 · ZHIHU UNIVERSITY / VERSION 08'}
+          </p>
+          <h3 id="first-membership-title">
+            {zh
+              ? '08 版把不同类型的内容放进同一套界面'
+              : 'Version 08 brought different formats into one interface'}
+          </h3>
+          <p>
+            {zh
+              ? '08 版没有把不同内容硬塞进同一种列表。首页负责让人发现；课程突出主讲人和主题，电子书靠书封帮助扫读，Live 讲座保留主讲人、题目和价格。几个页面共用导航和标题层级，但各自把用户做决定最需要的信息摆在前面。这是知乎大学把分散内容做成同一个产品的起点。'
+              : 'Version 08 did not force every format into one list. The home screen handled discovery; courses led with instructors and topics, ebooks with recognizable covers, and Live talks with the host, subject, and price. The screens shared navigation and type hierarchy while highlighting what helped readers decide in each format.'}
+          </p>
+        </div>
+        <ScreenStrip
+          zh={zh}
+          screens={[
+            ['first-university', '知乎大学首页', 'Zhihu University home'],
+            ['first-courses', '私家课', 'Premium courses'],
+            ['first-ebooks', '电子书', 'Ebooks'],
+            ['first-live', '知乎 Live 讲座', 'Zhihu Live talks'],
+          ]}
+        />
+      </section>
       <section className="yanxuan-award" aria-labelledby="red-star-title">
         <div>
           <p className="yanxuan-kicker">
@@ -768,8 +988,8 @@ function EarlyRecognition({ zh }: Props) {
           </h3>
           <p>
             {zh
-              ? '第一版会员业务「知乎大学」全流程设计获奖。团队把课程、电子书和 Live 连进同一条服务路径。体验地图记录了从发现、试听到购买、加入书架和回访的过程。'
-              : 'The first iteration of the membership business, Zhihu University, received the award for its end-to-end design. The team brought courses, ebooks, and Live into the same service. The submission’s journey map traces discovery, sampling, purchase, saving, and returning.'}
+              ? '上面这套「知乎大学」08 版凭全流程服务设计获得中国设计红星原创奖。体验地图记录了用户如何发现内容、试听、购买，再加入书架和回访。'
+              : 'The Zhihu University Version 08 shown above received the China Red Star Original Design Award for its end-to-end service design. The submission’s journey map traces discovery, sampling, purchase, saving, and returning.'}
           </p>
         </div>
         <div className="yanxuan-award-photos">
@@ -967,9 +1187,11 @@ export function YanxuanStory({ zh }: Props) {
             </TiltCard>
           ))}
         </ol>
+        <MemberStoreEvolution zh={zh} />
         <div className="yanxuan-store" id="shop-design">
+          <h3>{copy(topic('shop-design').title)}</h3>
           <p>{copy(topic('shop-design').body!)}</p>
-          <div className="yanxuan-store-art">
+          <div className="yanxuan-store-art yanxuan-store-comparisons">
             {topic('shop-design').evidence?.map(({ name, caption }) => (
               <Figure key={name} name={name} alt={copy(caption)} />
             ))}
@@ -1008,8 +1230,8 @@ export function YanxuanStory({ zh }: Props) {
                 <strong>{zh ? 'App Store 首屏推荐' : 'Featured on the App Store'}</strong>
                 <p>
                   {zh
-                    ? '上线后登上 App Store 的「新 App」推荐，同期曾到图书榜第 3 名。'
-                    : 'Yanyan appeared in the App Store’s new-app feature and reached No. 3 in Books.'}
+                    ? '上线后，盐言故事登上 App Store 首页的「新 App」推荐，同期曾到图书榜第 3 名。右侧分别是推荐位与当时的榜单记录。'
+                    : 'After launch, Yanyan was featured in the App Store’s new-app selection and reached No. 3 in Books. The screenshots show the feature and the chart placement from that period.'}
                 </p>
               </div>
             </div>
@@ -1029,6 +1251,7 @@ export function YanxuanStory({ zh }: Props) {
             />
           </div>
         </section>
+        <StoryReadingFlow zh={zh} />
         <section className="yanxuan-milestones" id="milestones" aria-labelledby="milestones-title">
           <div>
             <p className="yanxuan-kicker">BUSINESS MILESTONES</p>

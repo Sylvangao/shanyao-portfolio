@@ -80,16 +80,12 @@ export function RobotLaunchCaseStudy() {
         period="2026.04.21"
         title={zh ? '一个家庭成员的诞生' : 'The Birth of a Family Member'}
         subtitle={zh ? 'WALL-B 发布会视觉设计' : 'WALL-B launch presentation design'}
+        intro={
+          zh
+            ? '客户基本只提供了演讲文字稿，几乎没有现成配图。约一周内，我独立完成整场发布会的主视觉、全部配图、演示页面和 Keynote 动效，也负责现场试播与调试。AI 帮我加快出图和试方案，我负责筛选、修正与统一画面，最终有 110 多页用于正式发布。'
+            : 'The client provided little beyond a script, with almost no ready-to-use imagery. In about a week, I created the key visual, all slide imagery, the deck and Keynote motion on my own, and handled on-site rehearsal and tuning. AI helped me generate options quickly; I selected, corrected and unified the visuals. More than 110 slides were used at the launch.'
+        }
       >
-        <div className="yunji-intro">
-          <p>
-            <TextReveal granularity="line">
-              {zh
-                ? '客户基本只提供了演讲文字稿，几乎没有现成配图。约一周内，我独立完成整场发布会的主视觉、全部配图、演示页面和 Keynote 动效，也负责现场试播与调试。AI 帮我加快出图和试方案，我负责筛选、修正与统一画面，最终有 110 多页用于正式发布。'
-                : 'The client provided little beyond a script, with almost no ready-to-use imagery. In about a week, I created the key visual, all slide imagery, the deck and Keynote motion on my own, and handled on-site rehearsal and tuning. AI helped me generate options quickly; I selected, corrected and unified the visuals. More than 110 slides were used at the launch.'}
-            </TextReveal>
-          </p>
-        </div>
         <dl className="yunji-facts">
           {[
             [

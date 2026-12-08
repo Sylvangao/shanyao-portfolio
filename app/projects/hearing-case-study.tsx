@@ -12,7 +12,6 @@ import {
 import { TiltCard } from '../components/tilt-card';
 import { useLanguage } from '../use-language';
 import { SiteHeader } from '../site-header';
-import { TextReveal } from '../text-reveal';
 import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
 import { HearingCover } from './hearing-cover';
 import { HearingConceptScreen, HearingScreen } from './hearing-visuals';
@@ -123,17 +122,11 @@ export function HearingCaseStudy() {
           '为长者设计的微信听力筛查体验',
           'A WeChat hearing-screening experience designed for older adults',
         ])}
+        intro={copy([
+          '听力筛查的门槛从按下「开始」之前就存在。我用亲和、易懂的提示帮助长者进入测试，让他们作答时专注于声音，测完后还能和家人一起理解结果。',
+          'The barriers to hearing screening begin before anyone taps Start. I used approachable, clear prompts to help older adults start the test, focus on listening while answering, and make sense of the results with their family afterward.',
+        ])}
       >
-        <div className="yunji-intro">
-          <p>
-            <TextReveal delay={300} granularity="line">
-              {copy([
-                '听力筛查的门槛从按下「开始」之前就存在。我用亲和、易懂的提示帮助长者进入测试，让他们作答时专注于声音，测完后还能和家人一起理解结果。',
-                'The barriers to hearing screening begin before anyone taps Start. I used approachable, clear prompts to help older adults start the test, focus on listening while answering, and make sense of the results with their family afterward.',
-              ])}
-            </TextReveal>
-          </p>
-        </div>
         <dl className="yunji-facts">
           {hearingFacts.map(([label, value], index) => (
             <div key={label[1]}>

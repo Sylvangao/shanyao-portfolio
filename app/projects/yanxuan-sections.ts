@@ -208,18 +208,11 @@ export const yanxuanSections: ArchiveSection[] = [
     id: 'shop-design',
     title: ['先提高决策效率，再缩短下单路径', 'Help users decide before shortening checkout'],
     body: [
-      '触达阶段先增加可发现的入口，再分清首页的推荐、分类和活动。我们比较了科技感、深色和沿用会员色系三种方案，最后选了第三种，把商城和既有权益连起来。进入商品详情后，重点变成帮助用户判断：把到手价、商品信息和推荐理由放在更容易扫到的位置。到了下单环节，再减少规格选择、确认与跳转之间的来回。',
-      'At discovery, the redesign added entry points and separated recommendations, categories, and campaigns on the home page. The original explorations compared tech-forward, dark, and membership-led directions. The last connected the store to existing benefits through the membership palette. On the product page, the priority was to make the price after coupons, item details, and the reason for recommending it easier to scan. Checkout then reduced back-and-forth between options, confirmation, and the next step.',
+      '首页解决的是从哪里开始逛，商品详情接着回答值不值得买。我们把到手价、规格、商品信息和推荐理由排到更容易扫到的位置。下单再单独处理：用户选好规格后，在确认环节看到同一件商品和费用，不必回详情页重新对照。',
+      'The store home showed people where to start. Product details then helped them decide whether an item was worth buying, with the price after coupons, options, and recommendation context easier to scan. Checkout was a separate problem: after choosing an option, shoppers could confirm the same item and costs without having to go back to the detail page to check.',
     ],
     evidenceLayout: 'feature',
     evidence: [
-      {
-        name: 'store-directions',
-        caption: [
-          '会员购首页：三种视觉方向与最终选择',
-          'Store home: three visual directions and the final choice',
-        ],
-      },
       {
         name: 'store-details',
         caption: [

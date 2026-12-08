@@ -9,11 +9,10 @@ const reading = {
 } as const;
 
 const community = {
-  context: ['项目背景', 'Context'],
-  'visual-language': ['视觉语言', 'Visual system'],
-  'emotional-design': ['社区表达', 'Community expression'],
-  onboarding: ['引导与验证', 'Onboarding'],
-  retrospective: ['项目复盘', 'Retrospective'],
+  context: ['7.0 品牌方向', '7.0 Brand direction'],
+  'proposal-comparison': ['7.0 界面与规范', '7.0 UI & guidelines'],
+  'emotional-design': ['8.0 社区体验', '8.0 Community experience'],
+  onboarding: ['8.0 引导与反馈', '8.0 Onboarding & feedback'],
 } as const;
 
 const flyme = {

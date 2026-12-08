@@ -299,9 +299,8 @@ export function YunjiCaseStudy() {
         title={zh ? '云迹' : 'Yunji'}
         context={zh ? '腾讯乐享 2.0' : 'Tencent Lexiang 2.0'}
         subtitle={zh ? '让内容，连接协作。' : 'Where content meets collaboration.'}
-      >
-        <div className="yunji-intro">
-          {[
+        intro={(
+          [
             [
               '云迹是腾讯事业部内部孵化的企业内容协作产品。我作为项目早期唯一的产品设计师，独立完成信息架构、交互与 UI 等全部产品设计。',
               'Yunji began as an internally incubated enterprise content collaboration product at Tencent. As its sole early-stage product designer, I independently delivered all product design, from information architecture and interaction design to UI.',
@@ -314,14 +313,9 @@ export function YunjiCaseStudy() {
               '产品演进阶段，我持续负责 PC 编辑器及全部 Block、任务系统、消息系统与智能表格等核心模块的设计，同时负责移动端产品设计与用户体验，并搭建完整的移动端数据看板。',
               'As the product evolved, I continued to design the PC editor and its full set of blocks, the task and messaging systems, and databases. I also owned mobile product design and user experience, and built a comprehensive mobile data dashboard.',
             ],
-          ].map((paragraph, index) => (
-            <p key={paragraph[1]}>
-              <TextReveal delay={300 + index * 80} granularity="line">
-                {copy(paragraph)}
-              </TextReveal>
-            </p>
-          ))}
-        </div>
+          ] as const
+        ).map(copy)}
+      >
         <dl className="yunji-facts">
           {[
             [
