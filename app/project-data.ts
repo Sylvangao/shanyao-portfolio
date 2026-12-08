@@ -1,4 +1,26 @@
+import { type ArchiveSlug } from './projects/archive-cover';
 import { archiveCases } from './projects/archive-content';
+
+type Tag = readonly [en: string, zh: string];
+type ProjectTags = readonly [Tag, Tag, Tag];
+
+const archiveTags = {
+  'growth-experience': [
+    ['Subscriptions', '订阅体验'],
+    ['Growth', '会员增长'],
+    ['Design system', '设计系统'],
+  ],
+  'zhihu-7-8': [
+    ['Rebrand', '品牌焕新'],
+    ['Emotional UX', '情感化设计'],
+    ['Onboarding', '新手引导'],
+  ],
+  'flyme-archive': [
+    ['UI design', '界面设计'],
+    ['System apps', '系统应用'],
+    ['Smart home', '智能家居'],
+  ],
+} as const satisfies Record<ArchiveSlug, ProjectTags>;
 
 export type Project = {
   slug: string;
@@ -10,7 +32,7 @@ export type Project = {
   period?: string;
   cover?: string;
   coverLayout?: 'bleed';
-  labels: readonly (readonly [string, string])[];
+  labels: ProjectTags;
 };
 
 export const projects: readonly Project[] = [
@@ -25,7 +47,7 @@ export const projects: readonly Project[] = [
     zh: '云迹 · 企业内容协作',
     labels: [
       ['SaaS', 'SaaS'],
-      ['Product', '产品设计'],
+      ['Collaboration', '内容协作'],
       ['Design system', '设计系统'],
     ],
     tone: 'blue',
@@ -39,9 +61,9 @@ export const projects: readonly Project[] = [
     en: 'X Square Robot · Launch presentation',
     zh: '自变量机器人 · 发布会演示设计',
     labels: [
-      ['Visual design', '视觉设计'],
-      ['Presentation', '演示设计'],
-      ['Motion', '动效'],
+      ['Keynote', '发布会演示'],
+      ['Storytelling', '技术叙事'],
+      ['Motion', '动效设计'],
     ],
     tone: 'coral',
   },
@@ -53,13 +75,13 @@ export const projects: readonly Project[] = [
     en: 'Hearing care for older adults',
     zh: '银发听力健康',
     labels: [
-      ['Product design', '产品设计'],
-      ['Accessibility', '适老化'],
-      ['Mini Program', '小程序'],
+      ['Hearing care', '听力健康'],
+      ['Age-friendly', '适老化设计'],
+      ['Mini app', '小程序'],
     ],
     tone: 'green',
   },
-  ...archiveCases.map(({ slug, title, company, period, labels, tone }): Project => ({
+  ...archiveCases.map(({ slug, title, company, period, tone }): Project => ({
     slug,
     en: title[1],
     zh: title[0],
@@ -67,6 +89,6 @@ export const projects: readonly Project[] = [
     companyZh: company[0],
     period,
     tone,
-    labels: labels.map(([zh, en]) => [en, zh]),
+    labels: archiveTags[slug],
   })),
 ] as const;

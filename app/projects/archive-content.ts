@@ -31,6 +31,7 @@ type ArchiveCase = {
   tone: string;
   accent: string;
   labels: readonly Localized[];
+  role?: Localized;
   coverAlt: Localized;
   sections: ArchiveSection[];
 };
@@ -48,6 +49,10 @@ export const archiveCases: ArchiveCase[] = [
     ],
     company: zhihu,
     period: '2018–2022',
+    role: [
+      '早期核心设计师 · 后期团队管理',
+      'Core designer early on · Later managed the design team',
+    ],
     tone: 'amber',
     accent: '#f0d7ae',
     labels: [
@@ -73,6 +78,7 @@ export const archiveCases: ArchiveCase[] = [
     ],
     company: zhihu,
     period: '7.0 · 8.0',
+    role: ['项目经理、设计 Owner', 'Project Manager, Design Owner'],
     tone: 'blue',
     accent: '#d3e5ff',
     labels: [

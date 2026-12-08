@@ -843,8 +843,18 @@ main[lang='zh-CN'] .value-card p {
   .footer-divider {
     margin-top: 56px;
   }
+  /* Keep the same reveal offsets without creating a containing block for
+     the viewport-fixed contact panel in the mobile footer. */
+  .footer-cta {
+    top: var(--footer-content-shift);
+    transform: none;
+    will-change: auto;
+  }
   .footer-divider > .footer-contact-root {
-    right: 4px;
+    right: calc(4px - var(--footer-button-shift));
+    margin-top: -54px;
+    transform: none;
+    will-change: opacity;
   }
   .footer-contact-trigger.contact-trigger {
     width: 108px;
@@ -878,6 +888,7 @@ main[lang='zh-CN'] .value-card p {
     transform: translate(-50%, -50%) scale(1);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .overlap-heading {
     top: 0;

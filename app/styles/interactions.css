@@ -632,3 +632,11 @@ html[data-preview-theme='dark'] .project-tag {
     width: 84%;
   }
 }
+
+/* The runtime only marks managed content after hydration. Reduced-motion,
+   keyboard focus and browsers without script get the readable state. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-content-entrance][data-entrance-state='waiting']:not(:focus-within) {
+    opacity: 0;
+  }
+}

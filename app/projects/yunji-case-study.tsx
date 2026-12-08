@@ -336,15 +336,11 @@ export function YunjiCaseStudy() {
               ['乐享 2.0 · 持续迭代至 2026.09', 'Lexiang 2.0 · Through Sep 2026'],
             ],
           ].map(([label, value, nextPhase], index) => (
-            <div key={label[1]}>
+            <div key={label[1]} data-reveal-surface>
               <ProjectFactLabel icon={factIcons[index]}>{copy(label)}</ProjectFactLabel>
               <dd>
-                <TextReveal delay={400}>{copy(value)}</TextReveal>
-                {nextPhase && (
-                  <span className="yunji-fact-phase">
-                    <TextReveal delay={440}>{copy(nextPhase)}</TextReveal>
-                  </span>
-                )}
+                {copy(value)}
+                {nextPhase && <span className="yunji-fact-phase">{copy(nextPhase)}</span>}
               </dd>
             </div>
           ))}

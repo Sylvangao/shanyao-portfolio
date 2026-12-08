@@ -1918,6 +1918,233 @@ try {
       await call('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     }
   }
+  // The normal 1440/390 layout matrix cannot see the English tablet overflow
+  // or an open, clipped footer popover. Exercise those actual interaction states.
+  async function verifyAuditRepairs() {
+    const included = (path) => selectedPaths.some(([value]) => value === path);
+    async function until(expression) {
+      for (let attempt = 0; attempt < 55; attempt++) {
+        const value = await evaluate(expression);
+        if (value) return value;
+        await sleep(75);
+      }
+      assert.fail('Timed out waiting for ' + expression.slice(0, 140));
+    }
+    async function navigateForAudit(path, width, lang, reduced = true) {
+      const target = new URL(path + '?lang=' + lang, root);
+      target.searchParams.set('audit', '1');
+      context = target.href + ' at ' + width + 'px, approved audit fixes';
+      await call('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 880,
+        deviceScaleFactor: 1,
+        mobile: width < 600,
+      });
+      await call('Emulation.setTouchEmulationEnabled', { enabled: width < 600, maxTouchPoints: 1 });
+      await call('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }],
+      });
+      await call('Page.navigate', { url: target.href });
+      await until(
+        `location.href===${JSON.stringify(target.href)} && document.readyState==='complete' && document.querySelector('main')?.getAttribute('lang')===${JSON.stringify(lang === 'zh' ? 'zh-CN' : 'en')}`,
+      );
+      await evaluate('document.fonts.ready.then(()=>true)');
+    }
+    async function clickForAudit(selector, touch = false) {
+      const point = await until(`(()=>{
+        const node=document.querySelector(${JSON.stringify(selector)});
+        if(!node || node.closest('[inert]'))return null;
+        const b=node.getBoundingClientRect(), x=b.x+b.width/2, y=b.y+b.height/2;
+        return node.contains(document.elementFromPoint(x,y))?[x,y]:null;
+      })()`);
+      const [x, y] = point;
+      if (touch) {
+        await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      } else {
+        for (const type of ['mousePressed', 'mouseReleased'])
+          await call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+      }
+    }
+    for (const path of ['projects/growth-experience/', 'projects/zhihu-7-8/'].filter(included)) {
+      await navigateForAudit(path, 768, 'en');
+      const index = await evaluate(`(()=>{
+        const links=[...document.querySelectorAll('.archive-index a')];
+        return links.map(a=>{const r=a.getBoundingClientRect();return {
+          y:Math.round(r.top), width:a.clientWidth, content:a.scrollWidth,
+        };});
+      })()`);
+      assert(index.length >= 4 && new Set(index.map((r) => r.y)).size >= 2, context);
+      assert(
+        index.every((r) => r.content <= r.width + 1),
+        context + ' index labels fit their columns',
+      );
+      await evaluate(`window.scrollTo(0,document.querySelector('.archive-index').offsetTop+240)`);
+      await until(`document.querySelector('.site-header')?.dataset.caseNav==='true'`);
+      assert(
+        await evaluate(
+          `document.documentElement.scrollWidth<=document.documentElement.clientWidth+1`,
+        ),
+        context + ' no page overflow',
+      );
+      await clickForAudit('.header-case-toggle');
+      const last = await until(`(()=>{
+        const box=document.querySelector('.header-case-links a:last-child');
+        if(!box||!box.getClientRects().length)return null;
+        const r=box.getBoundingClientRect();
+        return r.left>=0 && r.right<=document.documentElement.clientWidth+1 ? box.hash : null;
+      })()`);
+      await clickForAudit('.header-case-links a:last-child');
+      await until(
+        `location.hash===${JSON.stringify(last)} && document.querySelector('.header-case-toggle').getAttribute('aria-expanded')==='false'`,
+      );
+      assert(
+        await evaluate(
+          `document.documentElement.scrollWidth<=document.documentElement.clientWidth+1`,
+        ),
+        context + ' after chapter jump',
+      );
+      if (path.includes('zhihu-7-8')) {
+        assert(
+          await evaluate(`(()=>{
+          const panel=document.querySelector('.zhihu-journey-table-scroll');
+          panel.scrollLeft=500;
+          return panel.scrollLeft>0 && window.scrollX===0;
+        })()`),
+          context + ' journey still pans separately',
+        );
+      }
+    }
+    for (const [width, lang] of [
+      [390, 'zh'],
+      [320, 'en'],
+    ]) {
+      for (const path of ['work/', 'resume/', 'projects/hearing-health/'].filter(included)) {
+        await navigateForAudit(path, width, lang);
+        await evaluate(
+          `document.querySelector('.footer-contact-trigger').scrollIntoView({block:'center',behavior:'instant'})`,
+        );
+        await clickForAudit('.footer-contact-trigger', true);
+        await until(`(()=>{
+          const button=document.querySelector('.footer-contact-trigger'), panel=document.querySelector('.footer-contact-popover'), qr=panel.querySelector('img');
+          const b=panel.getBoundingClientRect(), q=qr.getBoundingClientRect();
+          const copy=panel.querySelector('.contact-popover-copy');
+          const w=document.documentElement.clientWidth;
+          return button.getAttribute('aria-expanded')==='true' && getComputedStyle(panel).opacity==='1' && b.left>=15 && b.right<=w-15 && b.top>=0 && b.bottom<=innerHeight
+            && Math.abs((b.left+b.right)/2-w/2)<2 && q.left>=b.left && q.right<=b.right && qr.complete && qr.naturalWidth>0
+            && copy.scrollWidth<=copy.clientWidth+1;
+        })()`);
+        await call('Input.dispatchKeyEvent', {
+          type: 'keyDown',
+          key: 'Escape',
+          code: 'Escape',
+          windowsVirtualKeyCode: 27,
+        });
+        await until(
+          `document.querySelector('.footer-contact-trigger').getAttribute('aria-expanded')==='false'`,
+        );
+        assert(
+          await evaluate(
+            `document.documentElement.scrollWidth===document.documentElement.clientWidth`,
+          ),
+          context + ' footer has no overflow',
+        );
+      }
+    }
+    if (included('projects/growth-experience/')) {
+      await navigateForAudit('projects/growth-experience/', 320, 'en');
+      assert(
+        await evaluate(`(()=>{
+        const d=document.querySelector('.yanxuan-map-detours > div:last-child');
+        const title=d.querySelector('strong').getBoundingClientRect(), p=d.querySelector('p').getBoundingClientRect();
+        return p.top>=title.bottom && p.width>=d.clientWidth-1 && d.scrollWidth<=d.clientWidth+1
+          && document.documentElement.scrollWidth===document.documentElement.clientWidth;
+      })()`),
+        context + ' membership detour answer reads on its own line',
+      );
+    }
+    if (included('work/')) {
+      for (const lang of ['zh', 'en']) {
+        await navigateForAudit('work/', 390, lang);
+        assert(
+          await evaluate(`(()=>{
+          const cards=[...document.querySelectorAll('.portfolio-grid .project-card')];
+          return cards.length===6 && cards.every(card=>{
+            const tags=[...card.querySelectorAll('.project-tag')];
+            return tags.length===3 && tags.every(tag=>tag.textContent.trim() && getComputedStyle(tag).opacity==='1')
+              && new Set(tags.map(tag=>Math.round(tag.getBoundingClientRect().top))).size===1;
+          });
+        })()`),
+          context + ' six sets of three visible tags',
+        );
+      }
+    }
+    if (included('projects/zhihu-7-8/')) {
+      for (const [lang, label] of [
+        ['zh', '项目经理、设计 Owner'],
+        ['en', 'Project Manager, Design Owner'],
+      ]) {
+        await navigateForAudit('projects/zhihu-7-8/', 390, lang);
+        assert(
+          await evaluate(
+            `[...document.querySelectorAll('.archive-facts dd')].some(e=>e.textContent===${JSON.stringify(label)})`,
+          ),
+          context + ' updated project role',
+        );
+      }
+    }
+    console.log(
+      'Audit repairs: tablet chapter jumps, phone contact and journey, homepage tags and project role verified.',
+    );
+    if (liveRoot) return;
+
+    for (const [path] of selectedPaths.filter(
+      ([value]) => value.startsWith('projects/') || value === 'studio/',
+    )) {
+      const studio = path === 'studio/';
+      const heading = studio
+        ? '[data-content-entrance="heading"]'
+        : '.yunji-story [data-content-entrance="heading"]';
+      const visual = studio
+        ? 'article [data-content-entrance="visual"]'
+        : '.yunji-story [data-content-entrance="visual"]';
+      await navigateForAudit(path, 390, 'en', false);
+      await until(
+        `!!document.querySelector(${JSON.stringify(heading)}) && !!document.querySelector(${JSON.stringify(visual)})`,
+      );
+      if (!studio) {
+        assert(
+          await evaluate(`(()=>{
+          const facts=[...document.querySelectorAll('.yunji-facts > div')];
+          return facts.length>=3 && facts.every(f=>f.hasAttribute('data-reveal-surface')
+            && f.querySelector('dt').closest('[data-reveal-surface]')===f
+            && f.querySelector('dd').closest('[data-reveal-surface]')===f);
+        })()`),
+          context + ' each fact enters as one group',
+        );
+      }
+      for (const selector of [heading, visual]) {
+        const target = JSON.stringify(selector);
+        await evaluate(
+          `document.querySelector(${target}).scrollIntoView({block:'center',behavior:'instant'})`,
+        );
+        await until(
+          `document.querySelector(${target}).dataset.entranceState==='visible' && getComputedStyle(document.querySelector(${target})).opacity==='1'`,
+        );
+      }
+      await call('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+      });
+      await until(
+        `!document.querySelector('[data-entrance-state="waiting"],[data-entrance-state="entering"]')`,
+      );
+    }
+    await call('Emulation.setTouchEmulationEnabled', { enabled: false });
+    console.log(
+      'All case studies and Studio: chapter and visual entrances settle; reduced motion reveals pending content.',
+    );
+  }
+  await verifyAuditRepairs();
   if (liveRoot) {
     console.log(
       'Public route and asset checks passed. Animation timing is checked on the local export.',

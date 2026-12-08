@@ -108,7 +108,7 @@ export function RobotLaunchCaseStudy() {
               ['110 多页', '110+ slides'],
             ],
           ].map(([label, value], index) => (
-            <div key={label[1]}>
+            <div key={label[1]} data-reveal-surface>
               <ProjectFactLabel icon={factIcons[index]}>
                 {copy(label as [string, string])}
               </ProjectFactLabel>

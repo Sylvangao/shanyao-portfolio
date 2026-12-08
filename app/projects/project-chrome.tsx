@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '../site-footer';
 import type { Language } from '../use-language';
 import { TextReveal } from '../text-reveal';
+import { useContentEntrance } from '../motion/use-content-entrance';
 
 // Shared project chrome: icon and label reveal as one surface, and metadata
 // stays limited to company + period. Future cases supply their own values.
@@ -44,8 +45,14 @@ export function ProjectDetailShell({
 }) {
   const zh = lang === 'zh';
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const detail = useContentEntrance();
   return (
-    <main id="top" className={`project-detail-page ${className}`.trim()} lang={zh ? 'zh-CN' : 'en'}>
+    <main
+      ref={detail}
+      id="top"
+      className={`project-detail-page ${className}`.trim()}
+      lang={zh ? 'zh-CN' : 'en'}
+    >
       {children}
       <nav
         className="project-detail-return yunji-width"
@@ -147,7 +154,7 @@ export function ProjectCaseHero({
 
 export function ProjectFactLabel({ icon: Icon, children }: { icon: TablerIcon; children: string }) {
   return (
-    <dt data-reveal-surface>
+    <dt>
       <Icon className="yunji-fact-icon" size={19} stroke={1.5} aria-hidden="true" />
       <TextReveal delay={350}>{children}</TextReveal>
     </dt>

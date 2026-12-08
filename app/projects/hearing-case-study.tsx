@@ -129,7 +129,7 @@ export function HearingCaseStudy() {
       >
         <dl className="yunji-facts">
           {hearingFacts.map(([label, value], index) => (
-            <div key={label[1]}>
+            <div key={label[1]} data-reveal-surface>
               <ProjectFactLabel icon={factIcons[index]}>{copy(label)}</ProjectFactLabel>
               <dd>{copy(value)}</dd>
             </div>

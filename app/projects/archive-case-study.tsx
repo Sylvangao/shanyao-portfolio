@@ -189,29 +189,25 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
         subtitle={copy(project.subtitle)}
         intro={copy(project.intro)}
       >
-        <dl className="yunji-facts archive-facts">
-          <div>
+        <dl className="yunji-facts archive-facts" data-has-role={project.role ? true : undefined}>
+          <div data-reveal-surface>
             <ProjectFactLabel icon={IconBuilding}>{zh ? '项目团队' : 'Team'}</ProjectFactLabel>
             <dd>{copy(project.company)}</dd>
           </div>
-          <div>
+          <div data-reveal-surface>
             <ProjectFactLabel icon={IconCalendar}>
               {slug === 'zhihu-7-8' ? (zh ? '产品版本' : 'Releases') : zh ? '项目阶段' : 'Period'}
             </ProjectFactLabel>
             <dd>{project.period}</dd>
           </div>
-          <div>
+          <div data-reveal-surface>
             <ProjectFactLabel icon={IconTools}>{zh ? '设计范围' : 'Design scope'}</ProjectFactLabel>
             <dd>{project.labels.map(copy).join(' · ')}</dd>
           </div>
-          {slug === 'growth-experience' && (
-            <div>
+          {project.role && (
+            <div data-reveal-surface>
               <ProjectFactLabel icon={IconUserCircle}>{zh ? '角色' : 'Role'}</ProjectFactLabel>
-              <dd>
-                {zh
-                  ? '早期核心设计师 · 后期团队管理'
-                  : 'Core designer early on · Later managed the design team'}
-              </dd>
+              <dd>{copy(project.role)}</dd>
             </div>
           )}
         </dl>

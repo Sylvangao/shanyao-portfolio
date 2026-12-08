@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import styles from './studio.module.css';
 import { useLanguage, useLanguageHref } from '../use-language';
+import { useContentEntrance } from '../motion/use-content-entrance';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -162,11 +163,12 @@ function Artwork({ kind, zh }: { kind: string; zh: boolean }) {
 
 export default function StudioPage() {
   const lang = useLanguage();
+  const content = useContentEntrance('studio');
   const zh = lang === 'zh';
   const t = (cn: string, en: string) => (zh ? cn : en);
   const languageHref = useLanguageHref(zh ? 'en' : 'zh', `${basePath}/studio/`);
   return (
-    <main className={styles.page} lang={zh ? 'zh-CN' : 'en'}>
+    <main ref={content} className={styles.page} lang={zh ? 'zh-CN' : 'en'}>
       <a href="#projects" className={styles.skip}>
         {t('跳到项目', 'Skip to projects')}
       </a>
@@ -223,7 +225,7 @@ export default function StudioPage() {
             </a>
           </div>
         </div>
-        <div className={styles.heroPortrait}>
+        <div className={styles.heroPortrait} data-case-block>
           <img
             src={`${basePath}/profile/shanyao-portrait-optimized.jpg`}
             alt={t('山药在山林公路前的照片', 'Shanyao on a wooded mountain road')}
@@ -261,7 +263,7 @@ export default function StudioPage() {
         </div>
         {cases.map((project, i) => (
           <article key={project.kind} className={styles.case} id={`case-${i}`}>
-            <div className={styles.caseArt}>
+            <div className={styles.caseArt} data-case-block>
               <Artwork kind={project.kind} zh={zh} />
               <span className={styles.artCaption}>
                 {t(

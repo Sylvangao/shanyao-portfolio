@@ -968,6 +968,10 @@
   .yunji-case .yunji-index {
     width: calc(100% - 16px);
   }
+}
+/* English chapter names and both language hit targets need more room than
+   the regular phone layout breakpoint supplies. */
+@media (max-width: 960px) {
   .header-case-navigation {
     gap: 4px;
     padding-inline: 8px;
