@@ -1,8 +1,8 @@
 :HL["/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/f34a5f6e9647e5a0.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/226f8e56ff1b2f67.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/7e7e4c412b7da16b.css","style"]
+:HL["/shanyao-portfolio/_next/static/css/141fb2551f236dec.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/01e85e22b1ebbf9d.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"studio","h":96,"c":"$Q2"}]]
-0:{"b":"RzYpyXucWzg0_alEOHFXq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"P6OqAnRnlMCIrcDeVAlxB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
