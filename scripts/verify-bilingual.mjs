@@ -1925,17 +1925,20 @@ try {
       }
       assert.fail('Timed out waiting for ' + expression.slice(0, 140));
     }
-    async function navigateForAudit(path, width, lang, reduced = true) {
+    async function navigateForAudit(path, width, lang, reduced = true, height = 880) {
       const target = new URL(path + '?lang=' + lang, root);
       target.searchParams.set('audit', '1');
       context = target.href + ' at ' + width + 'px, approved audit fixes';
       await call('Emulation.setDeviceMetricsOverride', {
         width,
-        height: 880,
+        height,
         deviceScaleFactor: 1,
-        mobile: width < 600,
+        mobile: width < 600 || height < 480,
       });
-      await call('Emulation.setTouchEmulationEnabled', { enabled: width < 600, maxTouchPoints: 1 });
+      await call('Emulation.setTouchEmulationEnabled', {
+        enabled: width < 600 || height < 480,
+        maxTouchPoints: 1,
+      });
       await call('Emulation.setEmulatedMedia', {
         features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }],
       });
@@ -2044,6 +2047,26 @@ try {
           ),
           context + ' footer has no overflow',
         );
+      }
+    }
+    if (included('work/')) {
+      for (const [width, height] of [
+        [844, 390],
+        [667, 375],
+      ]) {
+        await navigateForAudit('work/', width, 'en', true, height);
+        await evaluate(
+          `document.querySelector('.footer-contact-trigger').scrollIntoView({block:'center',behavior:'instant'})`,
+        );
+        await clickForAudit('.footer-contact-trigger', true);
+        await until(`(()=>{
+          const el=document.querySelector('.footer-contact-popover');
+          const b=el.getBoundingClientRect();
+          const img=el.querySelector('img');
+          return el.getAttribute('aria-hidden')==='false' && getComputedStyle(el).opacity==='1'
+            && b.left>=15 && b.right<=innerWidth-15 && b.top>=15 && b.bottom<=innerHeight-15
+            && img.complete && img.naturalWidth>0;
+        })()`);
       }
     }
     if (included('projects/yunji/')) {

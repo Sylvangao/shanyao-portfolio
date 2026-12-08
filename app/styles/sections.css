@@ -889,6 +889,39 @@ main[lang='zh-CN'] .value-card p {
   }
 }
 
+/* Landscape phones can be wide enough for the anchored panel but too
+   short for it to open above or below the circular footer button. */
+@media (min-width: 561px) and (max-height: 480px) and (hover: none) {
+  .footer-cta {
+    top: var(--footer-content-shift);
+    transform: none;
+    will-change: auto;
+  }
+  .footer-divider > .footer-contact-root {
+    top: calc(50% - clamp(78px, 5.5vw, 88px));
+    margin-inline-end: calc(-1 * var(--footer-button-shift));
+    transform: none;
+    will-change: opacity;
+  }
+  .footer-contact-root .contact-action .footer-contact-popover {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    width: min(360px, calc(100vw - 40px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.97);
+    transform-origin: center;
+  }
+  .footer-contact-root .contact-action[data-open='true'] .footer-contact-popover {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@media (min-width: 561px) and (max-width: 760px) and (max-height: 480px) and (hover: none) {
+  .footer-divider > .footer-contact-root {
+    top: calc(50% - 62px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .overlap-heading {
     top: 0;
