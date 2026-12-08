@@ -1,0 +1,465 @@
+/* A small set of editorial surfaces replaces full-width design-board spreads. */
+.zhihu-versions-case .archive-topic {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: clamp(42px, 6vw, 88px);
+  scroll-margin-top: 94px;
+}
+.zhihu-versions-case .archive-topic-heading > .yunji-copy p:last-child {
+  margin-bottom: 0;
+}
+.zhihu-versions-case #mascot-ui .zhihu-version-evidence {
+  margin-top: clamp(14px, 2.5vw, 28px);
+}
+.zhihu-versions-case #mascot-ui .zhihu-version-evidence {
+  width: min(100%, 760px);
+}
+
+/* Brand extraction and concrete applications share one rhythm. */
+.zhihu-brand-rules {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  margin-top: clamp(22px, 3.5vw, 42px);
+}
+.zhihu-brand-extract,
+.zhihu-brand-shapes li,
+.zhihu-design-panel,
+.zhihu-icon-principles li {
+  border-radius: 17px;
+  background: #f2f6fd;
+  color: #182c4b;
+}
+.zhihu-brand-extract {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: clamp(18px, 4vw, 46px);
+}
+.zhihu-brand-extract p {
+  margin: 0;
+  color: #435774;
+  font-size: 14px;
+}
+.zhihu-brand-letter {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  place-items: center;
+  gap: clamp(9px, 2vw, 23px);
+  color: #8da9cf;
+}
+.zhihu-brand-letter svg:first-child {
+  width: clamp(55px, 8vw, 118px);
+}
+.zhihu-brand-letter img {
+  display: block;
+  width: clamp(78px, 10vw, 130px);
+  height: auto;
+}
+.zhihu-brand-shapes,
+.zhihu-icon-principles,
+.zhihu-launch-feedback ul {
+  display: grid;
+  gap: clamp(10px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zhihu-brand-shapes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.zhihu-brand-shapes li,
+.zhihu-icon-principles li {
+  padding: clamp(13px, 2vw, 25px);
+}
+.zhihu-brand-shapes li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  align-content: center;
+}
+.zhihu-brand-shapes li p {
+  grid-column: 2;
+  margin: 0;
+}
+.zhihu-brand-shapes img,
+.zhihu-icon-principles img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+.zhihu-brand-shapes img {
+  grid-row: span 2;
+  align-self: center;
+  width: clamp(54px, 5.4vw, 74px);
+  height: auto;
+}
+.zhihu-icon-principles img {
+  height: clamp(43px, 6.5vw, 92px);
+  margin: 0 0 12px;
+  object-fit: contain;
+  object-position: left;
+  mix-blend-mode: multiply;
+}
+.zhihu-brand-shapes h4,
+.zhihu-icon-principles h4 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.zhihu-brand-shapes p,
+.zhihu-icon-principles p,
+.zhihu-compare-copy > p:not(.zhihu-seven-note) {
+  margin: 6px 0 0;
+  color: #526076;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.zhihu-brand-palette {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3.8vw, 54px);
+  margin: 0;
+  padding: clamp(18px, 2.4vw, 30px) clamp(18px, 4vw, 48px);
+  border-radius: 17px;
+  background: #f2f6fd;
+  color: #182c4b;
+}
+.zhihu-brand-wheel {
+  display: block;
+  width: clamp(96px, 12vw, 142px);
+  height: auto;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+.zhihu-brand-palette h4 {
+  margin: 0;
+  color: #182c4b;
+  font-size: 16px;
+}
+.zhihu-brand-palette p {
+  margin: 5px 0 15px;
+  color: #526076;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.zhihu-brand-palette ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zhihu-brand-palette li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: 2px 7px;
+  align-items: baseline;
+  font-size: 12px;
+  font-weight: 500;
+}
+.zhihu-brand-palette li i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  align-self: center;
+}
+.zhihu-brand-palette li code {
+  grid-column: 2;
+  color: #526076;
+  font-size: 11px;
+}
+.zhihu-brand-palette .zhihu-brand-selected,
+.zhihu-brand-palette .zhihu-brand-selected code {
+  color: #0056d6;
+  font-weight: 700;
+}
+@media (max-width: 715px) {
+  .zhihu-brand-palette ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .zhihu-brand-palette {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+  .zhihu-brand-wheel,
+  .zhihu-brand-palette li {
+    justify-self: center;
+  }
+  .zhihu-brand-palette li {
+    width: min(100%, 112px);
+    text-align: left;
+  }
+}
+.zhihu-navigation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 22px);
+  margin-top: clamp(22px, 3.5vw, 42px);
+}
+.zhihu-navigation-main {
+  grid-row: span 2;
+}
+.zhihu-design-panel {
+  padding: clamp(16px, 2.6vw, 30px);
+}
+.zhihu-design-panel h4 {
+  margin: 0 0 13px;
+  font-size: clamp(16px, 1.7vw, 22px);
+  line-height: 1.3;
+}
+.zhihu-design-panel p {
+  margin: 0;
+  color: #526076;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.zhihu-design-panel .zhihu-original-caption {
+  margin: 13px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.zhihu-nav-source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.zhihu-nav-source-grid img {
+  display: block;
+  padding: 3px;
+  border-radius: 7px;
+  background: #fff;
+  width: 100%;
+  height: auto;
+}
+.zhihu-mascot-originals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 9px;
+}
+.zhihu-mascot-originals > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0 6px;
+}
+.zhihu-mascot-originals img {
+  display: block;
+  width: min(100%, 64px);
+  height: auto;
+}
+.zhihu-message-demo ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 7px 5px;
+  margin: 0;
+  list-style: none;
+  background: white;
+  border-radius: 10px;
+}
+.zhihu-message-demo li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  color: #465b77;
+  font-size: clamp(10px, 1.2vw, 12px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.zhihu-message-demo img {
+  width: min(100%, 57px);
+  height: auto;
+}
+@media (max-width: 560px) {
+  .zhihu-nav-source-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.zhihu-launch-feedback[data-version='7'] figure {
+  gap: 9px;
+}
+.zhihu-feedback-proof {
+  min-height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: white;
+  min-width: 0;
+}
+.zhihu-feedback-proof img {
+  height: 54px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+}
+@media (max-width: 715px) {
+  .zhihu-brand-rules,
+  .zhihu-navigation-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zhihu-navigation-main {
+    grid-row: auto;
+  }
+}
+@media (max-width: 480px) {
+  .zhihu-brand-shapes li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zhihu-brand-shapes li p {
+    grid-column: 1;
+  }
+  .zhihu-brand-shapes img {
+    grid-row: auto;
+  }
+}
+.zhihu-seven-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(16px, 3.5vw, 42px);
+  row-gap: clamp(18px, 2.5vw, 34px);
+  margin-top: clamp(24px, 4vw, 44px);
+}
+.zhihu-seven-compare > section {
+  min-width: 0;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  padding: clamp(16px, 2.5vw, 26px);
+  border-radius: 17px;
+  background: #f5f8fd;
+}
+.zhihu-compare-copy {
+  max-width: 54ch;
+}
+@media (max-width: 650px) {
+  .zhihu-seven-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.zhihu-compare-copy > .zhihu-seven-note {
+  margin: 0 0 6px;
+  color: #2458a7;
+  font-size: 12px;
+  font-weight: 640;
+  letter-spacing: 0.06em;
+}
+.zhihu-compare-copy > h4 {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1.25;
+}
+.zhihu-compare-copy small {
+  color: #526076;
+  font-size: 11px;
+}
+.zhihu-compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 22px);
+  width: min(100%, 332px);
+  justify-self: center;
+}
+.zhihu-compare-pair figure {
+  min-width: 0;
+  margin: 0;
+}
+.zhihu-compare-pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1125 / 2437;
+  object-fit: contain;
+  height: auto;
+  border-radius: clamp(10px, 2vw, 18px);
+  box-shadow:
+    0 0 0 1px #12294f16,
+    0 10px 19px -15px #11386350;
+}
+.zhihu-compare-pair figcaption {
+  margin-top: 8px;
+  color: #526076;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.zhihu-icon-principles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(22px, 4vw, 42px);
+}
+.zhihu-launch-feedback {
+  margin-top: clamp(24px, 5vw, 52px);
+}
+.zhihu-launch-feedback > h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.zhihu-launch-feedback ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.zhihu-launch-feedback li {
+  background: #f6f8fd;
+  border-radius: 16px;
+  padding: clamp(15px, 3vw, 28px);
+}
+.zhihu-launch-feedback figure {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.zhihu-launch-feedback :is(figure, blockquote, p) {
+  margin: 0;
+}
+.zhihu-launch-feedback blockquote p {
+  color: #172235;
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-weight: 610;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+.zhihu-launch-feedback figcaption,
+.zhihu-launch-feedback > p {
+  color: #526076;
+  font-size: 12px;
+}
+.zhihu-launch-feedback > p {
+  margin-top: 8px;
+}
+@media (max-width: 670px) {
+  .zhihu-icon-principles,
+  .zhihu-launch-feedback ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zhihu-brand-shapes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .zhihu-versions-case .archive-decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zhihu-versions-case .archive-decisions .case-detail-card {
+    min-width: 0;
+  }
+  .zhihu-versions-case .archive-decisions h4 {
+    overflow-wrap: anywhere;
+  }
+}

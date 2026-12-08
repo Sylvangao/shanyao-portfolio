@@ -1,7 +1,8 @@
 import type { ArchiveSlug } from './archive-cover';
 import { flymeArtwork } from './flyme-artwork';
 import { yanxuanSections } from './yanxuan-sections';
-import { zhihuVersionSections } from './zhihu-versions-content';
+import { zhihuSevenSections } from './zhihu-versions-content';
+import { zhihuEightSections } from './zhihu-versions-eight';
 
 export type Localized = readonly [zh: string, en: string];
 
@@ -16,7 +17,7 @@ export type ArchiveSection = {
   evidence?: { name: string; caption: Localized }[];
   evidenceLayout?: 'series' | 'feature';
   versionEvidence?: readonly { src: string; caption: Localized; width: number; height: number }[];
-  versionEvidenceLayout?: 'comparisons' | 'phones' | 'flow' | 'moments';
+  versionEvidenceLayout?: 'comparisons' | 'phones' | 'flow' | 'moments' | 'role';
   journey?: readonly { title: Localized; detail: Localized }[];
 };
 
@@ -67,8 +68,8 @@ export const archiveCases: ArchiveCase[] = [
       'Two major releases: a brand refresh and a more human community',
     ],
     intro: [
-      '知乎 7.0 和 8.0 分别解决两件事。7.0 把新的品牌色、图形和刘看山带进 App，建立一套团队能共用的界面规则。8.0 接着问：用户初次加入、遇到问题或迎来纪念日时，知乎该怎么回应？这篇案例按两次改版讲清各自的设计目标、界面和反馈。',
-      'Zhihu 7.0 and 8.0 tackled two different problems. Version 7.0 brought the new colors, shapes, and mascot into the app and established rules teams could share. Version 8.0 asked how Zhihu should respond when someone first joined, needed help, or reached a milestone. This case follows the goals, screens, and feedback for each release in turn.',
+      '7.0 把新的品牌色、图形和刘看山带进每天都用的首页、消息和刷新，并把这些取舍写成团队可用的规范。8.0 不只是加插画：一边继续统一基础体验，一边分清什么时候该解释、什么时候只需要把问题解决、什么时候值得给用户一个惊喜。',
+      'Version 7.0 brought color, shape, and Liu Kanshan into the feed, messages, and refresh gesture, then turned those decisions into shared rules. Version 8.0 made the underlying experience more consistent and decided when to explain, when to resolve a problem, and when a small surprise would actually matter.',
     ],
     company: zhihu,
     period: '7.0 · 8.0',
@@ -82,7 +83,7 @@ export const archiveCases: ArchiveCase[] = [
       '左侧是知乎 7.0 新版首页，右侧是 8.0 刘看山欢迎页与星球插画',
       'The 7.0 home feed on the left; the 8.0 mascot welcome screen and planet illustration on the right',
     ],
-    sections: zhihuVersionSections,
+    sections: [...zhihuSevenSections, ...zhihuEightSections],
   },
   {
     slug: 'flyme-archive',

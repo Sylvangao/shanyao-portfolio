@@ -22,6 +22,13 @@ import {
   PersonalizationResult,
   ZhihuVersionFigures,
 } from './zhihu-versions-evidence';
+import {
+  SevenComparison,
+  SevenIconSystem,
+  SevenNavigation,
+  ZhihuFeedback,
+  SevenVisualLanguage,
+} from './zhihu-versions-seven';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Copy = (value: Localized) => string;
@@ -108,8 +115,22 @@ function Evidence({ topic, copy, zh }: { topic: ArchiveSection; copy: Copy; zh: 
           })}
         </div>
       )}
+      {topic.id === 'visual-language' && <SevenVisualLanguage zh={zh} />}
+      {topic.id === 'mascot-ui' && <SevenNavigation zh={zh} />}
+      {topic.id === 'proposal-comparison' && <SevenComparison zh={zh} />}
+      {topic.id === 'icon-spec' && <SevenIconSystem zh={zh} />}
       {topic.id === 'emotional-design' && <CommunityJourney zh={zh} />}
-      {topic.versionEvidence && (
+      {topic.id === 'version-seven-feedback' && <ZhihuFeedback zh={zh} version="7" />}
+      {topic.id === 'community-feedback' && topic.versionEvidence && (
+        <div className="zhihu-moments-row">
+          <section className="zhihu-moment-designs" aria-labelledby="zhihu-greeting-heading">
+            <h4 id="zhihu-greeting-heading">{zh ? '祝福设计' : 'Greeting designs'}</h4>
+            <ZhihuVersionFigures evidence={topic.versionEvidence} layout="moments" zh={zh} />
+          </section>
+          <ZhihuFeedback zh={zh} version="8" />
+        </div>
+      )}
+      {topic.versionEvidence && topic.id !== 'community-feedback' && (
         <ZhihuVersionFigures
           evidence={topic.versionEvidence}
           layout={topic.versionEvidenceLayout}

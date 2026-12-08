@@ -911,22 +911,23 @@ try {
           ]);
           const evidence = await evaluate(`(async () => {
             const ids=['context','brand-qualities','visual-language','mascot-ui','proposal-comparison',
-              'icon-spec','version-seven-feedback','emotional-design','interaction-rules','onboarding','community-feedback'];
+              'icon-spec','version-seven-feedback','emotional-design','onboarding','community-feedback'];
             const inOrder=ids.map(id=>document.getElementById(id)).every((x,i,a)=>x && (i===0 || a[i-1].compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING));
             const images=[...document.querySelectorAll('.zhihu-version-evidence img')];
             const fit=await Promise.all(images.map(async img=>{img.loading='eager'; await img.decode();const r=img.getBoundingClientRect();return r.width>0 && Math.abs(r.height/r.width-img.naturalHeight/img.naturalWidth)<0.05;}));
-            const stages=document.querySelectorAll('.zhihu-journey-summary > li').length;
-            const journeyDetails=document.querySelectorAll('.zhihu-journey-details > li').length;
+            const stages=document.querySelectorAll('.zhihu-journey-table thead th strong').length;
+            const journeyDetails=Array.from(document.querySelectorAll('.zhihu-journey-table tbody tr')).map(row=>row.querySelectorAll('td').length);
             const rows=Object.values([...document.querySelectorAll('#onboarding .zhihu-version-evidence[data-layout=flow] img')].reduce((p,img)=>{const y=Math.round(img.getBoundingClientRect().top);p[y]=(p[y]??0)+1;return p;},{})).sort((a,b)=>b-a);
-            const onboarding=document.querySelector('.zhihu-result-main')?.textContent;
+            const onboarding=document.querySelector('[data-metric=completion]')?.textContent;
             return {inOrder, media: images.length, fit:fit.every(Boolean), stages, journeyDetails, rows, onboarding};
           })()`);
           assert(
             evidence.inOrder &&
-              evidence.media >= 12 &&
+              evidence.media === 7 &&
               evidence.fit &&
               evidence.stages === 7 &&
-              evidence.journeyDetails === 7 &&
+              evidence.journeyDetails.length === 4 &&
+              evidence.journeyDetails.every((count) => count === 7) &&
               /67/.test(evidence.onboarding),
             `${label}: fifth case evidence and version order ${JSON.stringify(evidence)}`,
           );
@@ -935,6 +936,97 @@ try {
             width === 390 ? [3, 2] : [5],
             label + ': onboarding screens stay aligned in rows',
           );
+          const revisions = await evaluate(`(async () => {
+            const comparison=document.querySelector('.zhihu-seven-compare');
+            const journey=document.querySelector('.zhihu-community-journey');
+            const pairs=[...comparison.querySelectorAll('.zhihu-compare-pair')];
+            const results=[];
+            for(const pair of pairs){
+              const images=[...pair.querySelectorAll('img')];
+              for(const image of images) { image.loading='eager'; await image.decode(); }
+              const heights=images.map(i=>i.getBoundingClientRect().height);
+              results.push({files:images.map(i=>i.getAttribute('src').split('/').pop()),
+                match:images.length===2&&Math.abs(heights[0]-heights[1])<=1&&heights[0]>0});
+            }
+            const stages=[...journey.querySelectorAll('.zhihu-journey-table thead tr:last-child th:not(:first-child)')];
+            const visible=stages.filter(stage=>stage.getBoundingClientRect().height>0).length;
+            const feedback=[...document.querySelectorAll('.zhihu-launch-feedback ul')].map(ul=>[...ul.children].map(q=>q.getBoundingClientRect().top));
+            const moment=document.querySelector('.zhihu-moments-row');
+            const screenshots=moment.querySelector('.zhihu-version-evidence').getBoundingClientRect();
+            const comments=moment.querySelector('aside').getBoundingClientRect();
+            const momentSameRow=screenshots.right<=comments.left+1 && Math.min(screenshots.bottom,comments.bottom)>Math.max(screenshots.top,comments.top);
+            const momentImages=[...moment.querySelectorAll('img')].map(img=>img.getBoundingClientRect());
+            const momentEqualHeight=momentImages.length===5 && momentImages.every(r=>r.height>0 && Math.abs(r.height-momentImages[0].height)<1);
+            const momentTopAligned=momentImages.length===5 && momentImages.every(r=>Math.abs(r.top-momentImages[0].top)<1);
+            const circles=[...journey.querySelectorAll('.zhihu-journey-dot')].map(dot=>dot.getBoundingClientRect());
+            const originals=[...document.querySelectorAll('.zhihu-navigation-layout img, .zhihu-brand-rules img, .zhihu-icon-principles img, .zhihu-post-shot img')];
+            const decoded=await Promise.all(originals.map(async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0;}));
+            const columnsAlign=circles.every((dot,i)=>{const stage=stages[i].getBoundingClientRect();return Math.abs(dot.left+dot.width/2-stage.left-stage.width/2)<2;});
+            const tops=[...comparison.children].map(section=>Math.round(section.getBoundingClientRect().top));
+            const gridRows=new Set(tops).size;
+            const scroll=journey.querySelector('.zhihu-journey-table-scroll');
+            return {results,visible,gridRows,columnsAlign,scrollWidth:scroll.scrollWidth,scrollClient:scroll.clientWidth,
+              cut:!document.querySelector('#interaction-rules, .zhihu-onboarding-evolution'),
+              originals:originals.length,decoded:decoded.every(Boolean),posts:document.querySelectorAll('.zhihu-post-shot img').length,
+              controls:comparison.querySelectorAll('button,[role=tab]').length+journey.querySelectorAll('button,[role=tab]').length+document.querySelectorAll('.zhihu-icon-principles button').length,
+              brand:document.querySelectorAll('.zhihu-brand-shapes li p').length,
+              icon:document.querySelectorAll('.zhihu-icon-principles li').length,
+              feedbackAligned:feedback.length===2 && feedback.every(row=>row.length===3) && new Set(feedback[0].map(Math.round)).size===${width === 390 ? 3 : 1},
+              momentSameRow,momentEqualHeight,momentTopAligned,roundDots:circles.length===7&&circles.every(box=>box.width>0&&box.width===box.height),
+              outcome:[...document.querySelectorAll('.zhihu-outcome-metrics [data-metric] > .yanxuan-roll-value > .sr-only')].map(n=>n.textContent.replace(/\\s/g, '')),
+              signals:document.querySelectorAll('.zhihu-onboarding-signals li').length};
+          })()`);
+          assert(
+            revisions.results.length === 4 && revisions.results.every((x) => x.match),
+            label + ' four visible equal-height comparisons',
+          );
+          assert.equal(
+            new Set(revisions.results.flatMap((x) => x.files)).size,
+            8,
+            label + ' all eight distinct comparison images decode',
+          );
+          assert.equal(revisions.visible, 7, label + ' all seven journey stages visible');
+          assert.equal(revisions.controls, 0, label + ' evidence and journey are static');
+          assert.equal(revisions.gridRows, width === 390 ? 4 : 2, label + ' comparison rows');
+          assert.equal(revisions.brand, 4, label + ' four brand applications with captions');
+          assert.equal(revisions.icon, 3, label + ' three illustrated icon principles');
+          assert(
+            revisions.feedbackAligned,
+            label + ' 7.0 feedback stays paired with its design evidence',
+          );
+          assert.deepEqual(
+            revisions.outcome,
+            ['58.6%', '67%'],
+            label + ' lift and full completion are distinct',
+          );
+          assert.equal(
+            revisions.momentSameRow,
+            width !== 390,
+            label + ' 8.0 greeting and feedback share one desktop row',
+          );
+          assert(
+            revisions.momentEqualHeight,
+            label + ' five original greeting and post screenshots are equal-height',
+          );
+          if (width !== 390)
+            assert(
+              revisions.momentTopAligned,
+              label + ' greeting designs and originals share a top edge',
+            );
+          assert(revisions.roundDots, label + ' seven circular nodes do not stretch');
+          assert(revisions.columnsAlign, label + ' journey dots align with stage columns');
+          if (width === 390) {
+            assert(
+              revisions.scrollWidth > revisions.scrollClient,
+              label + ' journey scrolls internally on mobile',
+            );
+          }
+          assert(revisions.cut, label + ' discarded sections do not render');
+          assert(
+            revisions.decoded && revisions.originals === 28 && revisions.posts === 3,
+            label + ' replacement originals and three platform posts',
+          );
+          assert.equal(revisions.signals, 3, label + ' onboarding data connects to design goal');
         }
         if (path.startsWith('projects/')) {
           assert(
@@ -1558,6 +1650,70 @@ try {
     );
   }
 
+  async function verifyZhihuDialReplay() {
+    const url = new URL('projects/zhihu-7-8/?lang=zh', root).href;
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 940,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    });
+    await call('Page.navigate', { url });
+    for (let i = 0; i < 80; i++) {
+      if (
+        await evaluate(
+          `location.href===${JSON.stringify(url)} && document.readyState==="complete" && !!document.querySelector(".zhihu-outcome-metrics")`,
+        )
+      )
+        break;
+      await sleep(100);
+    }
+    const dial = '.zhihu-outcome-metrics .yanxuan-roll-value';
+    for (let pass = 0; pass < 2; pass++) {
+      await evaluate('window.scrollTo({top:0,behavior:"instant"});true');
+      await sleep(250);
+      assert.equal(
+        await evaluate(`document.querySelectorAll("${dial}[data-flipped]").length`),
+        0,
+        'Zhihu dials reset offscreen',
+      );
+      await evaluate(
+        'document.querySelector(".zhihu-outcome-metrics").scrollIntoView({block:"center",behavior:"instant"});true',
+      );
+      let state;
+      for (let i = 0; i < 30; i++) {
+        state = await evaluate(
+          `(()=>{const first=document.querySelector(".zhihu-outcome-metrics"); const arrow=first.querySelector(".yanxuan-roll-arrow"); return {playing:first.querySelectorAll("[data-flipped=true]").length,digits:[...first.querySelectorAll(".yanxuan-flap-rotor")].map(e=>getComputedStyle(e).animationName),arrow:getComputedStyle(arrow).animationName,path:arrow.querySelector("path").getAttribute("fill")};})()`,
+        );
+        if (state?.playing === 2 && state.arrow === 'yanxuan-dial-arrow') break;
+        await sleep(100);
+      }
+      assert.equal(state.playing, 2, 'Both Zhihu dials replay');
+      assert.equal(state.digits.length, 5, 'five independent Zhihu digit flaps');
+      assert(
+        state.digits.every((name) => name === 'yanxuan-dial-turn'),
+        'Zhihu reuses Yanxuan digit flaps',
+      );
+      assert.equal(state.arrow, 'yanxuan-dial-arrow', 'Zhihu lift arrow flips vertically');
+      assert.equal(state.path, 'currentColor', 'Zhihu triangle follows number color');
+    }
+    await call('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    });
+    await sleep(220);
+    assert.equal(
+      await evaluate(`document.querySelectorAll("${dial}[data-flipped]").length`),
+      0,
+      'Zhihu respects reduced motion',
+    );
+    console.log(
+      'Zhihu onboarding: two automatic replays, independent digits, and lift-only triangle verified.',
+    );
+  }
+
   async function verifyInteractions() {
     context = `${new URL('work/?lang=en', root).href} at 1440px — cover hover and playback`;
     await call('Emulation.setDeviceMetricsOverride', {
@@ -1768,6 +1924,8 @@ try {
     );
   } else {
     await verifyHeroIntroEntrance();
+    if (requestedRoutes.length === 0 || requestedRoutes.includes('projects/zhihu-7-8'))
+      await verifyZhihuDialReplay();
     if (requestedRoutes.length === 0) await verifyInteractions();
     if (selectedPaths.some(([path]) => path === 'projects/growth-experience/')) {
       if (process.env.YANXUAN_VISUAL_QA === '1') await verifyYanxuanVisuals();
