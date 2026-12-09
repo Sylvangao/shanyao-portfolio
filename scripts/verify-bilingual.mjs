@@ -741,10 +741,17 @@ try {
             casePaths.every((pathname) => paths.some(([entry]) => prefix + entry === pathname)),
             `${label} every linked project must be covered by the release checks`,
           );
-          assert.equal(
-            await evaluate("document.querySelectorAll('.portfolio-grid > a')[2]?.pathname"),
-            prefix + 'projects/hearing-health/',
-            label,
+          assert.deepEqual(
+            casePaths,
+            [
+              'yunji',
+              'robot-launch',
+              'growth-experience',
+              'zhihu-7-8',
+              'hearing-health',
+              'flyme-archive',
+            ].map((slug) => prefix + 'projects/' + slug + '/'),
+            label + ' homepage project order',
           );
         }
         if (path === 'projects/growth-experience/') {
@@ -1080,6 +1087,27 @@ try {
           );
         }
         if (path === 'projects/hearing-health/') {
+          const feathered = await evaluate(`(async () =>
+            Promise.all([['12', 155], ['13', 176]].map(async ([file, firstClearRow]) => {
+              const portrait = document.querySelector('.hearing-illustration-grid img[src$="/' + file + '.svg"]');
+              portrait.loading = 'eager';
+              await portrait.decode();
+              const { width, height } = portrait.getBoundingClientRect();
+              const canvas = document.createElement('canvas');
+              canvas.width = portrait.naturalWidth;
+              canvas.height = portrait.naturalHeight;
+              const context = canvas.getContext('2d');
+              context.drawImage(portrait, 0, 0);
+              const hasAlpha = (y, rows) => context.getImageData(0, y, canvas.width, rows).data
+                .some((value, index) => index % 4 === 3 && value > 0);
+              return width > 0 && height > 0 && hasAlpha(0, 100)
+                && !hasAlpha(firstClearRow, canvas.height - firstClearRow);
+            })))()`);
+          assert.deepEqual(
+            feathered,
+            [true, true],
+            label + ' two portraits have transparent bottom edges',
+          );
           assert.deepEqual(state.chapterLinks, [
             '#hearing-research',
             '#hearing-illustrations',

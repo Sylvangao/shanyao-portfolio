@@ -35,6 +35,22 @@ export type Project = {
   labels: ProjectTags;
 };
 
+function archiveProject(slug: ArchiveSlug): Project {
+  const project = archiveCases.find((entry) => entry.slug === slug);
+  if (!project) throw new Error(`Missing archive project: ${slug}`);
+  const { title, company, period, tone } = project;
+  return {
+    slug,
+    en: title[1],
+    zh: title[0],
+    company: company[1],
+    companyZh: company[0],
+    period,
+    tone,
+    labels: archiveTags[slug],
+  };
+}
+
 export const projects: readonly Project[] = [
   {
     slug: 'yunji',
@@ -67,6 +83,8 @@ export const projects: readonly Project[] = [
     ],
     tone: 'coral',
   },
+  archiveProject('growth-experience'),
+  archiveProject('zhihu-7-8'),
   {
     slug: 'hearing-health',
     company: 'TENCENT SSV',
@@ -81,14 +99,5 @@ export const projects: readonly Project[] = [
     ],
     tone: 'green',
   },
-  ...archiveCases.map(({ slug, title, company, period, tone }): Project => ({
-    slug,
-    en: title[1],
-    zh: title[0],
-    company: company[1],
-    companyZh: company[0],
-    period,
-    tone,
-    labels: archiveTags[slug],
-  })),
+  archiveProject('flyme-archive'),
 ] as const;
