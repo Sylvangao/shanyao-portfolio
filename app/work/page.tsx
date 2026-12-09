@@ -67,7 +67,7 @@ export default function WorkPage() {
       <section className="work-hero">
         <div className="ambient-feather" aria-hidden="true" />
         <div className="hero-copy">
-          <FocusHeadline words={zh ? ['化繁为简，','设计真正有效的产品。'] : ['Complexity made clear.','Designing products that work.']} label={zh ? '化繁为简，设计真正有效的产品' : 'Complexity made clear. Designing products that work'} href={`${basePath}/?lang=${lang}`} emphasis={zh ? ['化繁为简', '有效', '产品'] : ['Complexity', 'clear', 'work']} />
+          <FocusHeadline words={zh ? ['化繁为简，','设计真正有效的产品。'] : ['Complexity made clear.','Designing products that work.']} label={zh ? '化繁为简，设计真正有效的产品' : 'Complexity made clear. Designing products that work'} href={`/?lang=${lang}`} emphasis={zh ? ['化繁为简', '有效', '产品'] : ['Complexity', 'clear', 'work']} />
           <div className="intro-row" data-reveal-scope>
             <img data-reveal-media className="profile-avatar" src={`${basePath}/profile/shanyao-rome-avatar.webp`} width="58" height="58" alt={zh ? '山药的头像' : 'Portrait of Shanyao'} />
             <div className="hero-note"><p className="hero-introduction">
