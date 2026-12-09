@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve, extname, sep } from 'node:path';
 
 const root = resolve(process.env.PREVIEW_DIR ?? 'out');
-const prefix = '/shanyao-portfolio';
+const prefix = process.env.PORTFOLIO_BASE_PATH ?? '';
 const types = {
   '.html': 'text/html',
   '.css': 'text/css',
@@ -30,11 +30,7 @@ createServer((request, response) => {
     response.writeHead(400).end();
     return;
   }
-  if (pathname === '/') {
-    response.writeHead(302, { Location: `${prefix}/work/${search}` }).end();
-    return;
-  }
-  if (pathname === prefix) {
+  if (prefix && (pathname === '/' || pathname === prefix)) {
     response.writeHead(308, { Location: `${prefix}/${search}` }).end();
     return;
   }
@@ -55,7 +51,5 @@ createServer((request, response) => {
   response.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' });
   response.end(readFileSync(file));
 }).listen(Number(process.env.PORT ?? 4173), '127.0.0.1', () =>
-  console.log(
-    `Production preview: http://localhost:${process.env.PORT ?? 4173}${prefix}/work/?lang=en`,
-  ),
+  console.log(`Production preview: http://localhost:${process.env.PORT ?? 4173}${prefix}/?lang=en`),
 );

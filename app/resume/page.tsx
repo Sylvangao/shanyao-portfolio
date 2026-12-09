@@ -209,10 +209,12 @@ export default function ResumePage() {
       <div className="resume-layout">
         <aside className="resume-photo">
           <RevealImage
-            src={`${base}/profile/shanyao-portrait-optimized.jpg`}
+            src={`${base}/profile/shanyao-rome-640.webp`}
+            srcSet={`${base}/profile/shanyao-rome-640.webp 640w, ${base}/profile/shanyao-rome-768.webp 768w, ${base}/profile/shanyao-rome-1120.webp 1120w`}
+            sizes="(max-width: 760px) calc(100vw - 48px), 460px"
             alt={zh ? '山药的照片' : 'Portrait of Shanyao'}
-            width="1620"
-            height="1080"
+            width="1120"
+            height="1493"
           />
           <div>
             <span>

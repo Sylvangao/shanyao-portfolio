@@ -50,7 +50,6 @@ const chromePath = [
 ].find((file) => file && existsSync(file));
 assert(chromePath, 'Set CHROME_BIN to your Chrome or Chromium executable.');
 const output = resolve('out');
-const prefix = '/shanyao-portfolio/';
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript',
@@ -73,6 +72,7 @@ if (liveRoot) {
     'Run npm run build before local verification.',
   );
 }
+const prefix = liveRoot?.pathname ?? `${process.env.PORTFOLIO_BASE_PATH ?? ''}/`;
 const server = liveRoot
   ? null
   : createServer(async (req, res) => {
@@ -574,6 +574,7 @@ try {
     const opposite = main.lang === 'en' ? 'zh' : 'en';
     const toggles = [...main.querySelectorAll('a')].filter(a => !a.closest('[inert]') && (a.dataset.siteLang || a.getAttribute('aria-label') === '切换到中文' || a.getAttribute('aria-label') === 'Switch to English'));
     return {
+      stylesReady: [...document.querySelectorAll('link[rel="stylesheet"]')].every(link => !!link.sheet),
       path: location.pathname, language: main.lang, documentLanguage: document.documentElement.lang,
       end: endNav && {
         count: main.querySelectorAll('.project-detail-return').length,
@@ -634,13 +635,14 @@ try {
         }
         const expected = language === 'en' ? en : zh;
         const doc = language === 'en' ? 'en' : 'zh-CN';
-        const finalPath = path ? target.pathname : new URL('work/', root).pathname;
+        const finalPath = target.pathname;
         let state;
         for (let attempt = 0; attempt < 80; attempt++) {
           state = await evaluate(observe);
           if (
             state?.path === finalPath &&
             state.footer &&
+            state.stylesReady &&
             state.language === doc &&
             state.documentLanguage === doc &&
             state.body.toLowerCase().includes(expected.toLowerCase()) &&
@@ -677,6 +679,37 @@ try {
           },
           `${label} footer contact`,
         );
+        if (['', 'work/', 'resume/', 'studio/', 'projects/hearing-health/'].includes(path)) {
+          const photos = await evaluate(`(async () => {
+            const avatars = [...document.querySelectorAll('main img[src$="/shanyao-rome-avatar.webp"]')];
+            const photos = [...document.querySelectorAll('main img[src$="/shanyao-rome-640.webp"]')];
+            const icon = document.querySelector('link[rel="icon"][href$="/favicon-rome.png"]');
+            const favicon = new Image();
+            favicon.src = icon?.href ?? '';
+            await Promise.all([...avatars, ...photos, favicon].map(image => image.decode()));
+            return {
+              avatars: avatars.length,
+              portraits: photos.length,
+              crops: photos.every(p => {
+                const box = p.getBoundingClientRect();
+                return box.width > 0 && box.height > 0 && box.right <= innerWidth + 1 &&
+                  Math.abs(p.naturalWidth / p.naturalHeight - 0.75) < 0.002 &&
+                  p.srcset.split(',').length === 3;
+              }),
+              favicon: favicon.naturalWidth,
+            };
+          })()`);
+          assert.deepEqual(
+            photos,
+            {
+              avatars: path === '' || path === 'work/' ? 2 : 1,
+              portraits: path === 'resume/' || path === 'studio/' ? 1 : 0,
+              crops: true,
+              favicon: 64,
+            },
+            label + ' current profile art and tab icon',
+          );
+        }
         if (sections[path]) {
           assert.equal(state.hash, sections[path], label);
           await evaluate(
@@ -698,7 +731,7 @@ try {
               links: [
                 {
                   label: language === 'zh' ? '返回全部作品' : 'Back to all projects',
-                  path: prefix + 'work/',
+                  path: prefix,
                   search: `?lang=${language}`,
                   hash: '#portfolio-title',
                   visible: true,
@@ -715,7 +748,7 @@ try {
             `${label} must use the shared project end navigation before the footer`,
           );
         }
-        if (path === 'work/') {
+        if (path === '' || path === 'work/') {
           if (liveRoot && width === 1440) {
             const covers = await evaluate(`(async () => {
               const cards = [...document.querySelectorAll('.portfolio-grid .project-card')];
@@ -1233,7 +1266,7 @@ try {
       for (const field of ['structure', 'media', 'chapterLinks']) {
         assert.deepEqual(first[field], second[field], `${path} ${width}px ${field}`);
       }
-      console.log(`Bilingual: ${path || '/ → work/'} at ${width}px`);
+      console.log(`Bilingual: ${path || '/'} at ${width}px`);
     }
   }
   async function verifyYanxuanVisuals() {

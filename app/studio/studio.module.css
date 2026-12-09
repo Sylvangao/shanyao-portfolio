@@ -143,7 +143,7 @@
   height: 100%;
   position: absolute;
   object-fit: cover;
-  object-position: 57% 50%;
+  object-position: 50% 39%;
 }
 .portraitCaption {
   position: absolute;
@@ -685,7 +685,7 @@
     border-top-left-radius: 65px;
   }
   .heroPortrait > img {
-    object-position: 55% 40%;
+    object-position: 50% 36%;
   }
   .companies {
     gap: 22px;

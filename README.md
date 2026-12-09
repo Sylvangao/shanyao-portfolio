@@ -1,13 +1,13 @@
 # Shanyao portfolio
 
-A static Next.js portfolio published to GitHub Pages from `main:/docs`.
+A static Next.js portfolio published at [shanyaogao.github.io](https://shanyaogao.github.io/) from `main:/docs` in the public Pages mirror. The original project URL remains live with a compatible build.
 
 ## Local development
 
 - `npm ci` installs the locked dependencies (Node 22.13+).
 - `npm run dev` starts Next.js at http://localhost:5173/work/?lang=en.
-- `npm run build` creates the production static export in `out/`, including the `/shanyao-portfolio` base path.
-- `npm run preview` serves that exact export at http://localhost:4173/shanyao-portfolio/work/?lang=en.
+- `npm run build` creates the production static export in `out/`, at the root path by default.
+- `npm run preview` serves that exact export at http://localhost:4173/?lang=en.
 - `npm run check` runs lint, TypeScript, shared-motion tests and formatting checks.
 - `npm test` checks shared entrance observation, font readiness, reduced motion and scroll batching.
 - `npm run format` formats maintained source files.
@@ -22,15 +22,15 @@ export validator checks every `srcset` link.
 
 ## Publishing
 
-Commit source changes, then run `npm run deploy`. This checks the source, builds,
-verifies exported local assets and links, backs up the previous `docs/` under ignored `work/deploy-backups/`, copies the
-export, commits only generated `docs/`, pushes `main`, and waits for the matching
-GitHub Pages deployment for that commit. It then checks bilingual routes and key cover images
-on the public site before reporting success. Git authentication and GitHub CLI authentication must
-already be available. Source changes are never automatically staged by the deploy
-command. A failed check/build does not replace the currently published files.
+Commit source changes on `main` in `shanyaogao/shanyao-portfolio`, then run `npm run deploy`.
+The deploy command validates the root export, publishes its static files to the separate
+`shanyaogao.github.io` Pages repository, and refreshes the compatible `/shanyao-portfolio/`
+export in the source repository. It waits for both deployments and verifies their public
+pages. The root mirror contains only static output; no unpublished source files are copied.
 
-For preparing output without publishing, use `npm run build && npm run prepare:pages`.
+For local root output, use `npm run build && npm run preview`. To check the companion
+project-path export locally, set `PORTFOLIO_BASE_PATH=/shanyao-portfolio` for the build,
+preview and browser verifier.
 
 ## Project cover rules
 
@@ -43,7 +43,7 @@ For preparing output without publishing, use `npm run build && npm run prepare:p
 - Edit English and Chinese copy together, including titles, chapter labels, captions, links, and dates. Keep one shared structure and the same source artwork in both languages.
 - After a build, run `npm run check:bilingual`. It opens every public route in both languages at desktop and mobile widths, compares section and media order, and checks that the language control keeps the current case and section. Set `CHROME_BIN` if Chrome or Chromium is not installed at its standard location.
 - For quick iteration after a build, run `npm run check:bilingual -- --route projects/hearing-health/`. Repeat `--route` to select multiple pages. Scoped runs check both languages and widths for those pages. Run the full suite for release and for the separate cover-hover, playback, and language-switch interaction checks.
-- To retry public verification after Pages has deployed, run `PORTFOLIO_URL=https://sylvangao.github.io/shanyao-portfolio/ npm run check:bilingual`. Public verification checks pages and key images. Timing-sensitive interaction checks run on the local export before deployment.
+- To retry public verification after Pages has deployed, run `PORTFOLIO_URL=https://shanyaogao.github.io/ npm run check:bilingual`. Public verification checks pages and key images. Timing-sensitive interaction checks run on the local export before deployment.
 - A final editorial pass still needs to compare the meaning of both versions. The browser check compares structure and checks selected copy.
 
 ## Code ownership

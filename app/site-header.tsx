@@ -54,7 +54,7 @@ export function SiteHeader({
   const suffix = lang === 'zh' ? '?lang=zh' : '?lang=en';
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   const zh = lang === 'zh';
-  const fallback = `${basePath}${languagePath ?? `/${active}/`}`;
+  const fallback = `${basePath}${languagePath ?? (active === 'work' ? '/' : '/resume/')}`;
   return (
     <header
       ref={headerRef}
@@ -65,7 +65,7 @@ export function SiteHeader({
         inert={caseMode}
         aria-hidden={caseMode || undefined}
         className="wordmark"
-        href={`${basePath}/work/${suffix}`}
+        href={`${basePath}/${suffix}`}
         aria-label={zh ? '山药的作品' : 'Shanyao’s work'}
       >
         <b>
@@ -83,7 +83,7 @@ export function SiteHeader({
           className={active === 'work' ? 'active' : ''}
           data-reveal-nav={active === 'work' ? '' : undefined}
           aria-current={active === 'work' ? 'page' : undefined}
-          href={`${basePath}/work/${suffix}`}
+          href={`${basePath}/${suffix}`}
         >
           <TextReveal delay={50}>{zh ? '作品' : 'Work'}</TextReveal>
         </a>
@@ -104,7 +104,7 @@ export function SiteHeader({
           aria-hidden={!caseMode || undefined}
           aria-label={lang === 'zh' ? '项目导航' : 'Project navigation'}
         >
-          <a className="header-case-back" href={`${basePath}/work/${suffix}#portfolio-title`}>
+          <a className="header-case-back" href={`${basePath}/${suffix}#portfolio-title`}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path
                 d="M16 10H4m5-5-5 5 5 5"

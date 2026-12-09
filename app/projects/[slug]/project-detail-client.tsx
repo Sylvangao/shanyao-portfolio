@@ -13,7 +13,7 @@ export function ProjectDetailClient({ project }: { project: Project }) {
     <ProjectDetailShell lang={lang}>
       <SiteHeader active="work" lang={lang} languagePath={`/projects/${project.slug}/`} />
       <section className="project-detail-hero">
-        <ProjectBack href={`../../work/?lang=${lang}`} className="project-back" zh={zh} />
+        <ProjectBack href={`../../?lang=${lang}`} className="project-back" zh={zh} />
         <ProjectMeta
           company={zh ? (project.companyZh ?? project.company) : project.company}
           period={project.period}

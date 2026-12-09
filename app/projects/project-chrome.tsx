@@ -58,7 +58,7 @@ export function ProjectDetailShell({
         className="project-detail-return yunji-width"
         aria-label={zh ? '案例页尾导航' : 'Project end navigation'}
       >
-        <a href={`${basePath}/work/?lang=${lang}#portfolio-title`} data-reveal-surface>
+        <a href={`${basePath}/?lang=${lang}#portfolio-title`} data-reveal-surface>
           <TextReveal>{zh ? '返回全部作品' : 'Back to all projects'}</TextReveal>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path
@@ -119,11 +119,7 @@ export function ProjectCaseHero({
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   return (
     <header className="yunji-hero yunji-width">
-      <ProjectBack
-        href={`${basePath}/work/?lang=${lang}`}
-        className="yunji-back"
-        zh={lang === 'zh'}
-      />
+      <ProjectBack href={`${basePath}/?lang=${lang}`} className="yunji-back" zh={lang === 'zh'} />
       <ProjectMeta company={company} period={period} className="yunji-eyebrow" />
       <h1>
         <span className={context ? 'yunji-title-row' : 'yunji-title-row project-case-title-single'}>

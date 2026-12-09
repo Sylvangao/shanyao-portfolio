@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-const siteUrl = new URL('https://sylvangao.github.io/shanyao-portfolio/');
+const siteUrl = new URL('https://shanyaogao.github.io/');
 const shareImage = new URL('og.png', siteUrl);
 
 export const metadata: Metadata = {
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description:
     'Thoughtful design for useful things. Portfolio of Shanyao, an independent designer.',
   icons: {
-    icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon-avatar-circle-v2.svg`,
-    shortcut: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon-avatar-circle-v2.svg`,
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon-rome.png`,
+    shortcut: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon-rome.png`,
   },
   openGraph: {
     title: 'Shanyao — Designer',

@@ -227,10 +227,12 @@ export default function StudioPage() {
         </div>
         <div className={styles.heroPortrait} data-case-block>
           <img
-            src={`${basePath}/profile/shanyao-portrait-optimized.jpg`}
-            alt={t('山药在山林公路前的照片', 'Shanyao on a wooded mountain road')}
-            width="1620"
-            height="1080"
+            src={`${basePath}/profile/shanyao-rome-640.webp`}
+            srcSet={`${basePath}/profile/shanyao-rome-640.webp 640w, ${basePath}/profile/shanyao-rome-768.webp 768w, ${basePath}/profile/shanyao-rome-1120.webp 1120w`}
+            sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1360px) 42vw, 540px"
+            alt={t('山药在罗马斗兽场前的照片', 'Shanyao in front of the Colosseum in Rome')}
+            width="1120"
+            height="1493"
             fetchPriority="high"
           />
           <div className={styles.portraitCaption}>
@@ -349,12 +351,7 @@ export default function StudioPage() {
       </section>
       <footer className={styles.footer}>
         <div className={styles.footerTop}>
-          <img
-            src={`${basePath}/profile/shanyao-avatar-optimized.svg`}
-            alt=""
-            width="64"
-            height="64"
-          />
+          <img src={`${basePath}/profile/shanyao-rome-avatar.webp`} alt="" width="64" height="64" />
           <div>
             <h2>
               {t('下一个好产品，', 'The next good product')}

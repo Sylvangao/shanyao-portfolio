@@ -44,7 +44,7 @@ export function SiteFooter({ lang }: { lang: 'zh' | 'en' }) {
         <div className="footer-message">
           <div className="footer-heading">
             <img
-              src={`${basePath}/profile/shanyao-avatar-optimized.svg`}
+              src={`${basePath}/profile/shanyao-rome-avatar.webp`}
               alt={zh ? '山药头像' : 'Portrait of Shanyao'}
             />
             <div className="footer-heading-copy">
