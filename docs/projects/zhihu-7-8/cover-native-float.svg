@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="3180" height="2385" viewBox="0 0 3180 2385" fill="none">
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  .drift-left-front { animation: lift 8.8s ease-in-out infinite; }
-  .drift-left-back { animation: sink 10.4s ease-in-out .26s infinite; }
-  .drift-planet { animation: lift 9.6s ease-in-out .18s infinite; }
-  .drift-cloud-left { animation: drift-low 7.8s ease-in-out .3s infinite; }
-  .drift-cloud-right { animation: drift-upper 11s ease-in-out .9s infinite; }
-  .drift-mascot { animation: drift-upper 8.4s ease-in-out .54s infinite; }
-  .drift-stars { animation: drift-upper 7.7s ease-in-out .62s infinite; }
-  .drift-spheres { animation: lift 12s ease-in-out .29s infinite; }
-  .drift-symbols { animation: sink 10.1s ease-in-out .72s infinite; }
+  .drift-left-front { animation: lift 4.4s ease-in-out infinite; }
+  .drift-left-back { animation: sink 5.2s ease-in-out 0.13s infinite; }
+  .drift-planet { animation: lift 4.8s ease-in-out 0.09s infinite; }
+  .drift-cloud-left { animation: drift-low 3.9s ease-in-out 0.15s infinite; }
+  .drift-cloud-right { animation: drift-upper 5.5s ease-in-out 0.45s infinite; }
+  .drift-mascot { animation: drift-upper 4.2s ease-in-out 0.27s infinite; }
+  .drift-stars { animation: drift-upper 3.85s ease-in-out 0.31s infinite; }
+  .drift-spheres { animation: lift 6s ease-in-out 0.145s infinite; }
+  .drift-symbols { animation: sink 5.05s ease-in-out 0.36s infinite; }
 }
 @keyframes lift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-33px); } }
 @keyframes sink { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(28px); } }
