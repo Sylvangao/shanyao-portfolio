@@ -536,9 +536,10 @@ main[lang='zh-CN'] .value-card p {
   --contact-label-y: 0px;
   width: clamp(156px, 11vw, 176px);
   height: clamp(156px, 11vw, 176px);
-  padding: 0 24px;
-  display: grid;
-  place-items: center;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
   background: linear-gradient(145deg, rgba(20, 20, 22, 0.98), rgba(0, 0, 0, 0.96));
@@ -782,8 +783,8 @@ main[lang='zh-CN'] .value-card p {
   .footer-contact-trigger.contact-trigger {
     width: 124px;
     height: 124px;
-    padding: 0 18px;
-    font-size: 17px;
+    padding: 0 12px;
+    font-size: clamp(13px, 2.6vw, 16px);
   }
   .footer-contacts a {
     min-width: 170px;
@@ -859,11 +860,6 @@ main[lang='zh-CN'] .value-card p {
   .footer-contact-trigger.contact-trigger {
     width: 108px;
     height: 108px;
-    padding: 0 14px;
-    font-size: 15px;
-  }
-  .footer-contact-trigger .contact-label {
-    white-space: nowrap;
   }
   .footer-contacts {
     margin-top: 76px;
@@ -950,13 +946,9 @@ main[lang='zh-CN'] .value-card p {
   display: block;
   flex: none;
 }
-@media (max-width: 560px) {
-  .footer-contact-trigger .contact-label {
-    gap: 6px;
-  }
+@media (max-width: 760px) {
   .footer-contact-arrow {
-    width: 16px;
-    height: 16px;
+    display: none;
   }
 }
 

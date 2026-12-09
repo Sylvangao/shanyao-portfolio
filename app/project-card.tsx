@@ -45,7 +45,7 @@ export function ProjectCard({
         return `path("M${radius} 0H${w - radius} Q${w} 0 ${w} ${radius} V${h - radius} Q${w} ${h} ${w - radius} ${h} H${n + c} Q${n} ${h} ${n} ${h - c} V${h - t + c} Q${n} ${h - t} ${n - c} ${h - t} H${radius} Q0 ${h - t} 0 ${h - t - radius} V${radius} Q0 0 ${radius} 0Z")`;
       };
       card.style.setProperty('--project-clip-rest', path(false));
-      card.style.setProperty('--project-clip-hover', path(true));
+      card.style.setProperty('--project-clip-for-tags', path(true));
     };
     const detachTilt = attachProjectTilt(card);
     const observer = new ResizeObserver(update);

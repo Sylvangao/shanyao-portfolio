@@ -105,7 +105,7 @@ function Artwork({ kind, zh }: { kind: string; zh: boolean }) {
             <i />
             <i />
           </div>
-          <div className={styles.people}>
+          <div className={styles.people} data-studio-people>
             <i>山</i>
             <i>林</i>
             <i>陈</i>

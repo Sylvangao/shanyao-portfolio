@@ -235,57 +235,55 @@ function LearningJourney({ zh }: Props) {
               </li>
             ))}
           </ol>
-          <svg
-            className="yanxuan-map-curve"
-            viewBox="0 0 1000 128"
-            preserveAspectRatio="none"
-            role="img"
-            aria-label={moods.join(' → ')}
-          >
-            <defs>
-              <linearGradient id="yx-journey-fill" x2="0" y2="1">
-                <stop stopColor="#d29b8466" />
-                <stop offset="1" stopColor="#f4e2d621" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 105Q20 103 36 99C85 97 117 45 163 44S226 89 288 91C351 95 425 27 481 28S566 84 631 83C673 81 712 40 749 40S813 68 855 69C905 69 925 19 966 15L1000 12V128H0Z"
-              fill="url(#yx-journey-fill)"
-            />
-            <path
-              d="M0 105Q20 103 36 99C85 97 117 45 163 44S226 89 288 91C351 95 425 27 481 28S566 84 631 83C673 81 712 40 749 40S813 68 855 69C905 69 925 19 966 15L1000 12"
-              fill="none"
-              stroke="#a45741"
-              strokeWidth="2.1"
-              vectorEffect="non-scaling-stroke"
-            />
-            {nodes.map(([x, y]) => (
-              <circle
-                key={x}
-                cx={x}
-                cy={y}
-                r="4"
-                fill="#a45741"
-                stroke="#fff9f1"
-                strokeWidth="1.5"
+          <div className="yanxuan-map-chart">
+            <svg
+              className="yanxuan-map-curve"
+              viewBox="0 0 1000 128"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label={moods.join(' → ')}
+            >
+              <defs>
+                <linearGradient id="yx-journey-fill" x2="0" y2="1">
+                  <stop stopColor="#d29b8466" />
+                  <stop offset="1" stopColor="#f4e2d621" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 105Q20 103 36 99C85 97 117 45 163 44S226 89 288 91C351 95 425 27 481 28S566 84 631 83C673 81 712 40 749 40S813 68 855 69C905 69 925 19 966 15L1000 12V128H0Z"
+                fill="url(#yx-journey-fill)"
+              />
+              <path
+                d="M0 105Q20 103 36 99C85 97 117 45 163 44S226 89 288 91C351 95 425 27 481 28S566 84 631 83C673 81 712 40 749 40S813 68 855 69C905 69 925 19 966 15L1000 12"
+                fill="none"
+                stroke="#a45741"
+                strokeWidth="2.1"
                 vectorEffect="non-scaling-stroke"
               />
-            ))}
-          </svg>
-          <div className="yanxuan-map-moods" aria-hidden="true">
-            {moods.map((m, i) => (
+            </svg>
+            {nodes.map(([x, y]) => (
               <span
-                key={m}
-                style={
-                  {
-                    '--emotion-x': `${nodes[i][0] / 10}%`,
-                    '--emotion-y': `${nodes[i][1] / 1.28}%`,
-                  } as CSSProperties
-                }
-              >
-                {m}
-              </span>
+                key={x}
+                className="yanxuan-map-dot"
+                style={{ left: `${x / 10}%`, top: `${y / 1.28}%` }}
+                aria-hidden="true"
+              />
             ))}
+            <div className="yanxuan-map-moods" aria-hidden="true">
+              {moods.map((m, i) => (
+                <span
+                  key={m}
+                  style={
+                    {
+                      '--emotion-x': `${nodes[i][0] / 10}%`,
+                      '--emotion-y': `${nodes[i][1] / 1.28}%`,
+                    } as CSSProperties
+                  }
+                >
+                  {m}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
         <ol className="yanxuan-map-stages">

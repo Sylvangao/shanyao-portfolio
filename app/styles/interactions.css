@@ -50,6 +50,7 @@
 .notched-project {
   position: relative;
   isolation: isolate;
+  --project-clip-hover: var(--project-clip-for-tags);
 }
 .notched-project .portfolio-thumb {
   /* The animated path is the single corner geometry. A native circular
@@ -101,23 +102,12 @@ html[data-preview-theme='dark'] .project-tag {
   background: rgba(41, 43, 53, 0.56);
   color: #f0f0f3;
 }
-@media (max-width: 560px) {
-  .project-independent-tags {
-    gap: 6px;
-    max-width: calc(100% - 56px);
-  }
-  .project-tag {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-}
-@media (hover: none) {
-  .notched-project .portfolio-thumb {
-    clip-path: var(--project-clip-hover, inset(0));
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .notched-project {
+    --project-clip-hover: var(--project-clip-rest, inset(0 round 28px));
   }
   .project-independent-tags {
-    opacity: 1;
-    transform: none;
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -365,15 +355,6 @@ html[data-preview-theme='dark'] .project-tag {
 .notched-project:is(:hover, :focus-visible) .project-tag {
   opacity: 1;
   transform: none;
-}
-@media (hover: none) {
-  .notched-project .project-shadow-outline {
-    d: var(--project-clip-hover);
-  }
-  .project-tag {
-    opacity: 1;
-    transform: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-shadow-outline {

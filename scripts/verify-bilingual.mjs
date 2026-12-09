@@ -640,6 +640,7 @@ try {
           state = await evaluate(observe);
           if (
             state?.path === finalPath &&
+            state.footer &&
             state.language === doc &&
             state.documentLanguage === doc &&
             state.body.toLowerCase().includes(expected.toLowerCase()) &&
@@ -1037,6 +1038,14 @@ try {
         }
         if (path === 'projects/flyme-archive/') {
           assert.deepEqual(state.chapterLinks, ['#lifekit', '#weather', '#notes', '#maps']);
+          assert.deepEqual(
+            await evaluate(`Array.from(
+              document.querySelectorAll('.archive-facts[data-has-role] > div:last-child :is(dt, dd)'),
+              (value) => value.textContent.trim(),
+            )`),
+            language === 'zh' ? ['角色', '主设计师'] : ['Role', 'Lead Designer'],
+            label + ' Flyme project role',
+          );
           const artwork = await evaluate(`(async () => {
             const images = [...document.querySelectorAll('.flyme-hero-art img, .archive-artwork img')];
             const panels = await Promise.all(images.map(async (image) => {
@@ -2083,6 +2092,103 @@ try {
         );
       }
     }
+    if (included('work/')) {
+      for (const [width, height] of [
+        [320, 844],
+        [390, 844],
+        [667, 375],
+        [760, 900],
+        [761, 900],
+        [844, 390],
+        [1440, 960],
+      ]) {
+        for (const lang of ['zh', 'en']) {
+          await navigateForAudit('work/', width, lang, true, height);
+          assert(
+            await evaluate(`(() => {
+              const button = document.querySelector('.footer-contact-trigger');
+              const label = button.querySelector('.contact-label');
+              const arrow = button.querySelector('.footer-contact-arrow');
+              const frame = button.getBoundingClientRect(), box = label.getBoundingClientRect();
+              const round = Math.abs(frame.width - frame.height) < 0.5;
+              const centered = Math.abs((box.left + box.right - frame.left - frame.right) / 2) < 1;
+              const padded = box.left >= frame.left + 8 && box.right <= frame.right - 8;
+              const iconVisible = getComputedStyle(arrow).display !== 'none';
+              return round && centered && padded && iconVisible === ${width > 760};
+            })()`),
+            context +
+              ' centered footer text stays within the circle and narrow screens drop the arrow',
+          );
+        }
+      }
+    }
+    for (const path of ['projects/hearing-health/', 'projects/robot-launch/'].filter(included)) {
+      for (const width of [320, 667, 761, 768, 844, 960]) {
+        await navigateForAudit(path, width, 'en');
+        assert(
+          await evaluate(`(() => {
+            const links = [...document.querySelectorAll('.yunji-index a')];
+            return links.length >= 4 && links.every(link => {
+              const bounds = link.getBoundingClientRect();
+              const label = document.createRange();
+              label.selectNodeContents(link);
+              return [...label.getClientRects()].every(
+                rect => rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1,
+              );
+            });
+          })()`),
+          context + ' chapter index labels fit within their link cells',
+        );
+      }
+    }
+    for (const [path, marker, count] of [
+      ['projects/growth-experience/', '.yanxuan-map-dot', 8],
+      ['projects/zhihu-7-8/', '.zhihu-journey-dot', 7],
+    ]) {
+      if (!included(path)) continue;
+      for (const width of [320, 390, 760, 768, 1440]) {
+        for (const lang of ['zh', 'en']) {
+          await navigateForAudit(path, width, lang);
+          const dots = await until(`(() => {
+            const markers = [...document.querySelectorAll(${JSON.stringify(marker)})];
+            if (!markers.length) return null;
+            return markers.map(dot => {
+              const { x, y, width, height } = dot.getBoundingClientRect();
+              const svg = dot.parentElement.querySelector('svg');
+              const point = new DOMPoint(
+                parseFloat(dot.style.left) / 100 * svg.viewBox.baseVal.width,
+                parseFloat(dot.style.top) / 100 * svg.viewBox.baseVal.height,
+              ).matrixTransform(svg.getScreenCTM());
+              return {
+                round: width >= 7 && Math.abs(width - height) < 0.1,
+                aligned: Math.abs(x + width / 2 - point.x) < 0.5 &&
+                  Math.abs(y + height / 2 - point.y) < 0.5,
+              };
+            });
+          })()`);
+          assert.equal(dots.length, count, context + ' journey marker count');
+          assert(
+            dots.every(({ round, aligned }) => round && aligned),
+            context + ' round markers centered on the path',
+          );
+        }
+      }
+    }
+    if (included('studio/')) {
+      for (const lang of ['zh', 'en']) {
+        await navigateForAudit('studio/', 320, lang);
+        assert(
+          await evaluate(`(() => {
+            const avatars = [...document.querySelectorAll('[data-studio-people] > i')];
+            return avatars.length === 3 && avatars.every(avatar => {
+              const { width, height } = avatar.getBoundingClientRect();
+              return width >= 19 && Math.abs(width - height) < 0.1;
+            });
+          })()`),
+          context + ' Studio avatars do not shrink beside text',
+        );
+      }
+    }
     if (included('projects/growth-experience/')) {
       await navigateForAudit('projects/growth-experience/', 320, 'en');
       assert(
@@ -2096,19 +2202,51 @@ try {
       );
     }
     if (included('work/')) {
+      for (const [width, height] of [
+        [320, 844],
+        [390, 844],
+        [844, 390],
+      ]) {
+        for (const lang of ['zh', 'en']) {
+          await navigateForAudit('work/', width, lang, true, height);
+          assert(
+            await evaluate(`(() => {
+              const cards = [...document.querySelectorAll('.portfolio-grid .project-card')];
+              return cards.length === 6 && cards.every(card => {
+                const labels = card.querySelector('.project-independent-tags');
+                const style = getComputedStyle(card);
+                return getComputedStyle(labels).display === 'none' && labels.getClientRects().length === 0
+                  && style.getPropertyValue('--project-clip-hover') === style.getPropertyValue('--project-clip-rest');
+              });
+            })()`),
+            context + ' mobile cards hide tags and keep an unnotched outline',
+          );
+        }
+      }
       for (const lang of ['zh', 'en']) {
+        await navigateForAudit('work/', 1440, lang);
+        for (let index = 0; index < 6; index++) {
+          const selector = `.portfolio-grid > .project-card:nth-child(${index + 1})`;
+          const center = await evaluate(`(() => {
+            const card = document.querySelector(${JSON.stringify(selector)});
+            card.scrollIntoView({ block: 'center', behavior: 'instant' });
+            const bounds = card.getBoundingClientRect();
+            return { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+          })()`);
+          await call('Input.dispatchMouseEvent', { type: 'mouseMoved', ...center });
+          await until(`(() => {
+            const card = document.querySelector(${JSON.stringify(selector)});
+            const tags = [...card.querySelectorAll('.project-tag')];
+            const style = getComputedStyle(card);
+            return tags.length === 3 && tags.every(tag => tag.textContent.trim() && getComputedStyle(tag).opacity === '1')
+              && new Set(tags.map(tag => Math.round(tag.getBoundingClientRect().top))).size === 1
+              && style.getPropertyValue('--project-clip-hover') !== style.getPropertyValue('--project-clip-rest');
+          })()`);
+        }
+      }
+      await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 });
+      for (const lang of ['zh']) {
         await navigateForAudit('work/', 390, lang);
-        assert(
-          await evaluate(`(()=>{
-          const cards=[...document.querySelectorAll('.portfolio-grid .project-card')];
-          return cards.length===6 && cards.every(card=>{
-            const tags=[...card.querySelectorAll('.project-tag')];
-            return tags.length===3 && tags.every(tag=>tag.textContent.trim() && getComputedStyle(tag).opacity==='1')
-              && new Set(tags.map(tag=>Math.round(tag.getBoundingClientRect().top))).size===1;
-          });
-        })()`),
-          context + ' six sets of three visible tags',
-        );
         if (lang === 'zh') {
           const cover = await evaluate(`(()=>{
             const el=document.querySelector('.zhihu-cover-native-stage');

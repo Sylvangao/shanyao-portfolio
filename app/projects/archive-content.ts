@@ -101,6 +101,7 @@ export const archiveCases: ArchiveCase[] = [
     ],
     company: ['魅族', 'Meizu'],
     period: '2014–2016',
+    role: ['主设计师', 'Lead Designer'],
     tone: 'cyan',
     accent: '#cfdcf5',
     labels: [

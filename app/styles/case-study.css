@@ -980,6 +980,14 @@
 /* English chapter names and both language hit targets need more room than
    the regular phone layout breakpoint supplies. */
 @media (max-width: 960px) {
+  .yunji-index a {
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+  }
+  .yunji-index a > span {
+    flex: none;
+  }
   .header-case-navigation {
     gap: 4px;
     padding-inline: 8px;

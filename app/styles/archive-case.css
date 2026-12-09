@@ -581,6 +581,7 @@
   gap: 6px;
 }
 .yanxuan-plans i {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1040,6 +1041,7 @@
 }
 .yanxuan-chart-legend i {
   display: inline-block;
+  flex: none;
   width: 8px;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -2394,6 +2396,9 @@
   font-size: 12px;
   font-weight: 650;
 }
+.yanxuan-map-chart {
+  position: relative;
+}
 .yanxuan-map-curve {
   display: block;
   height: 132px;
@@ -2401,12 +2406,20 @@
   overflow: visible;
   background: repeating-linear-gradient(90deg, #95735829 0 1px, transparent 1px 20%);
 }
+.yanxuan-map-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid #fff9f1;
+  background: #a45741;
+  pointer-events: none;
+}
 .yanxuan-map-moods {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 132px;
+  inset: 0;
   pointer-events: none;
 }
 .yanxuan-map-moods span {
@@ -2503,8 +2516,7 @@
   .yanxuan-map-moods span:nth-child(even):not(:last-child) {
     display: none;
   }
-  .yanxuan-map-curve,
-  .yanxuan-map-moods {
+  .yanxuan-map-curve {
     height: 95px;
   }
   .yanxuan-map-stages {
