@@ -425,7 +425,7 @@ try {
         const state = await evaluate(`(() => ({
           query: new URLSearchParams(location.search).get('lang'),
           locale: document.querySelector('main')?.lang,
-          root: document.documentElement.lang,
+          root: document.documentElement?.lang,
           text: document.querySelector(${JSON.stringify(selector)})?.textContent,
           selected: [...document.querySelectorAll('[data-site-lang][aria-current=page]')].map(a => a.dataset.siteLang),
           path: location.pathname, hash: location.hash, timeOrigin: performance.timeOrigin
