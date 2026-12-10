@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { YunjiCaseStudy } from '../yunji-case-study';
 import { notFound } from 'next/navigation';
 import { projects } from '../../project-data';
+import { canonical } from '../../seo';
 import { ProjectDetailClient } from './project-detail-client';
 
 export function generateStaticParams() {
@@ -31,9 +32,14 @@ export async function generateMetadata({
   const { slug } = await params;
   if (slug === 'yunji' || slug === 'product-experience')
     return {
-      title: '云迹 Yunji — Shanyao',
-      description: '企业内容协作产品的早期体验设计：将文档、任务与智能表格组织进统一工作空间。',
+      title: 'Tencent Yunji | Enterprise Collaboration UX Case Study',
+      description:
+        'How Shanyao Gao led early product design for Tencent Yunji, bringing documents, tasks and databases into a shared enterprise collaboration workspace.',
+      alternates: canonical('/projects/yunji/'),
     };
   const project = projects.find((item) => item.slug === slug);
-  return { title: `${project?.en ?? 'Project'} — Shanyao` };
+  return {
+    title: `${project?.en ?? 'Project'} — Shanyao`,
+    alternates: project ? canonical(`/projects/${project.slug}/`) : undefined,
+  };
 }

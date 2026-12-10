@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { siteUrl } from './seo';
 
-const siteUrl = new URL('https://shanyaogao.github.io/');
 const shareImage = new URL('og.png', siteUrl);
 
 export const metadata: Metadata = {
