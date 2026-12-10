@@ -1,5 +1,6 @@
 'use client';
 
+import { languageQuery } from './use-language';
 import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { whenFontsReady } from './motion/runtime';
 import { attachProjectTilt } from './motion/project-tilt';
@@ -66,7 +67,7 @@ export function ProjectCard({
     <a
       ref={root}
       className="project-card portfolio-card notched-project"
-      href={`${basePath}/projects/${project.slug}/?lang=${lang}`}
+      href={`${basePath}/projects/${project.slug}/${languageQuery(lang)}`}
       aria-label={lang === 'zh' ? `查看${project.zh}` : `View ${project.en}`}
     >
       <div className="project-tilt-surface">

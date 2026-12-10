@@ -2,6 +2,11 @@
 
 import { useEffect, useSyncExternalStore, type MouseEvent } from 'react';
 export type Language = 'zh' | 'en';
+
+export function languageQuery(language: Language) {
+  return language === 'zh' ? '?lang=zh' : '';
+}
+
 const languageChange = 'portfolio:languagechange';
 const serverLanguage = (): Language => 'en';
 const browserLanguage = (): Language =>
@@ -39,10 +44,11 @@ export function useLanguageHref(target: Language, fallbackPath: string) {
     () => {
       const { pathname, search, hash } = window.location;
       const query = new URLSearchParams(search);
-      query.set('lang', target);
-      return `${pathname}?${query}${hash}`;
+      if (target === 'zh') query.set('lang', target);
+      else query.delete('lang');
+      return `${pathname}${query.size ? `?${query}` : ''}${hash}`;
     },
-    () => `${fallbackPath}?lang=${target}`,
+    () => `${fallbackPath}${languageQuery(target)}`,
   );
 }
 
@@ -60,7 +66,7 @@ export function changePageLanguage(event: MouseEvent<HTMLAnchorElement>) {
   const here = new URL(window.location.href);
   if (target.origin !== here.origin || target.pathname !== here.pathname) return;
   event.preventDefault();
-  if (target.searchParams.get('lang') === browserLanguage()) return;
+  if (target.href === here.href) return;
   window.history.pushState(window.history.state, '', target.pathname + target.search + target.hash);
   window.dispatchEvent(new Event(languageChange));
 }
