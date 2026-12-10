@@ -1,9 +1,9 @@
 :HL["/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/bf2f109864fccf57.css","style"]
+:HL["/shanyao-portfolio/_next/static/css/7f27de35a1f0ec0f.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/8ad1ead2b81ca3e8.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/b61ff13ff8de1adc.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/89d5926c617f895e.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"robot-launch","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"zYTR_5Z94-8lPl9OLvMd5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"4yG1oMZVgX-CLeY_6-fmP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
