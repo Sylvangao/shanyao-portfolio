@@ -757,6 +757,12 @@ try {
           );
         }
         if (path === '' || path === 'work/') {
+          assert(
+            await evaluate(
+              'document.querySelectorAll("main h1").length === 1 && !!document.querySelector(".focus-clear[aria-hidden=true]")',
+            ),
+            `${label} has one semantic heading and keeps the decorative layer`,
+          );
           if (liveRoot && width === 1440) {
             const covers = await evaluate(`(async () => {
               const cards = [...document.querySelectorAll('.portfolio-grid .project-card')];

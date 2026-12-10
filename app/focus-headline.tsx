@@ -58,9 +58,9 @@ export function FocusHeadline({
       <h1 className="focus-title focus-base" aria-label={label}>
         {renderLines()}
       </h1>
-      <h1 className="focus-title focus-clear" aria-hidden="true">
+      <div className="focus-title focus-clear" aria-hidden="true">
         {renderLines()}
-      </h1>
+      </div>
     </Link>
   );
 }
