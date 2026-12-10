@@ -3,7 +3,7 @@
 import type { TablerIcon } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '../site-footer';
-import type { Language } from '../use-language';
+import { languageQuery, type Language } from '../use-language';
 import { TextReveal } from '../text-reveal';
 import { useContentEntrance } from '../motion/use-content-entrance';
 
@@ -58,7 +58,7 @@ export function ProjectDetailShell({
         className="project-detail-return yunji-width"
         aria-label={zh ? '案例页尾导航' : 'Project end navigation'}
       >
-        <a href={`${basePath}/?lang=${lang}#portfolio-title`} data-reveal-surface>
+        <a href={`${basePath}/${languageQuery(lang)}#portfolio-title`} data-reveal-surface>
           <TextReveal>{zh ? '返回全部作品' : 'Back to all projects'}</TextReveal>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path
@@ -119,7 +119,11 @@ export function ProjectCaseHero({
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   return (
     <header className="yunji-hero yunji-width">
-      <ProjectBack href={`${basePath}/?lang=${lang}`} className="yunji-back" zh={lang === 'zh'} />
+      <ProjectBack
+        href={`${basePath}/${languageQuery(lang)}`}
+        className="yunji-back"
+        zh={lang === 'zh'}
+      />
       <ProjectMeta company={company} period={period} className="yunji-eyebrow" />
       <h1>
         <span className={context ? 'yunji-title-row' : 'yunji-title-row project-case-title-single'}>

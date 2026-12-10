@@ -2,7 +2,7 @@
 
 import { TiltCard } from '../components/tilt-card';
 import { useEffect } from 'react';
-import { useLanguage } from '../use-language';
+import { languageQuery, useLanguage } from '../use-language';
 import { whenFontsReady } from '../motion/runtime';
 import { useWorkMotion } from '../motion/use-work-motion';
 import { TextReveal } from '../text-reveal';
@@ -67,7 +67,7 @@ export default function WorkPage() {
       <section className="work-hero">
         <div className="ambient-feather" aria-hidden="true" />
         <div className="hero-copy">
-          <FocusHeadline words={zh ? ['化繁为简，','设计真正有效的产品。'] : ['Complexity made clear.','Designing products that work.']} label={zh ? '化繁为简，设计真正有效的产品' : 'Complexity made clear. Designing products that work'} href={`/?lang=${lang}`} emphasis={zh ? ['化繁为简', '有效', '产品'] : ['Complexity', 'clear', 'work']} />
+          <FocusHeadline words={zh ? ['化繁为简，','设计真正有效的产品。'] : ['Complexity made clear.','Designing products that work.']} label={zh ? '化繁为简，设计真正有效的产品' : 'Complexity made clear. Designing products that work'} href={`/${languageQuery(lang)}`} emphasis={zh ? ['化繁为简', '有效', '产品'] : ['Complexity', 'clear', 'work']} />
           <div className="intro-row" data-reveal-scope>
             <img data-reveal-media className="profile-avatar" src={`${basePath}/profile/shanyao-rome-avatar.webp`} width="58" height="58" alt={zh ? '山药的头像' : 'Portrait of Shanyao'} />
             <div className="hero-note"><p className="hero-introduction">
@@ -79,7 +79,7 @@ export default function WorkPage() {
           </div>
           <div className="hero-bottom-actions">
             <ContactPopover lang={lang} />
-            <a className="hero-resume-link" data-reveal-surface href={`${basePath}/resume/?lang=${lang}`} aria-label={zh ? '查看我的简历' : 'View my resume'}
+            <a className="hero-resume-link" data-reveal-surface href={`${basePath}/resume/${languageQuery(lang)}`} aria-label={zh ? '查看我的简历' : 'View my resume'}
               onPointerMove={(event) => {
                 if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 const rect = event.currentTarget.getBoundingClientRect();

@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from 'react';
 import styles from './studio.module.css';
-import { useLanguage, useLanguageHref } from '../use-language';
+import { languageQuery, useLanguage, useLanguageHref } from '../use-language';
 import { useContentEntrance } from '../motion/use-content-entrance';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -180,7 +180,7 @@ export default function StudioPage() {
         <nav aria-label={t('主导航', 'Primary navigation')}>
           <a href="#projects">{t('项目', 'Projects')}</a>
           <a href="#about">{t('关于', 'About')}</a>
-          <a href={`${basePath}/resume/?lang=${lang}`}>{t('简历', 'Resume')}</a>
+          <a href={`${basePath}/resume/${languageQuery(lang)}`}>{t('简历', 'Resume')}</a>
           <a
             className={styles.languageSwitch}
             href={languageHref}
@@ -220,7 +220,7 @@ export default function StudioPage() {
                 <path d="M10 3v13m-5-5 5 5 5-5" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </a>
-            <a href={`${basePath}/resume/?lang=${lang}`}>
+            <a href={`${basePath}/resume/${languageQuery(lang)}`}>
               {t('了解我的经历', 'See my experience')}
             </a>
           </div>
@@ -312,7 +312,7 @@ export default function StudioPage() {
             <br />
             {t('也把事情想清楚。', 'and clarify the problem behind it.')}
           </h2>
-          <a className={styles.caseLink} href={`${basePath}/resume/?lang=${lang}`}>
+          <a className={styles.caseLink} href={`${basePath}/resume/${languageQuery(lang)}`}>
             {t('查看完整简历', 'View my full resume')}
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" />

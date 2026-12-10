@@ -230,7 +230,7 @@ try {
     assert.equal(state.controls, 0, 'No manual carousel controls');
     const link = new URL(state.link);
     assert(link.pathname.endsWith('/projects/robot-launch/'));
-    assert.equal(link.searchParams.get('lang'), language);
+    assert.equal(link.searchParams.get('lang'), language === 'zh' ? 'zh' : null);
     assert(state.backs.length >= 2);
     assert(state.backs.every((value) => value === 'rgb(230, 231, 233)'));
   }
@@ -428,10 +428,11 @@ try {
           root: document.documentElement?.lang,
           text: document.querySelector(${JSON.stringify(selector)})?.textContent,
           selected: [...document.querySelectorAll('[data-site-lang][aria-current=page]')].map(a => a.dataset.siteLang),
-          path: location.pathname, hash: location.hash, timeOrigin: performance.timeOrigin
+          path: location.pathname, hash: location.hash, timeOrigin: performance.timeOrigin,
+          source: new URLSearchParams(location.search).get('utm_source')
         }))()`);
         if (
-          state?.query === language &&
+          state?.query === (language === 'zh' ? 'zh' : null) &&
           state.locale === locale &&
           state.root === locale &&
           state.text?.includes(text) &&
@@ -487,7 +488,10 @@ try {
         ['.language-switch', ''],
         ['.header-case-language', section],
       ]) {
-        const url = new URL(`projects/${project}/?lang=zh` + anchor, root);
+        const url = new URL(
+          `projects/${project}/?lang=zh&utm_source=portfolio-test` + anchor,
+          root,
+        );
         await call('Page.navigate', { url: url.href });
         const initial = await expectLang('zh', 'Direct Chinese entry');
         assert.equal(initial.path, url.pathname);
@@ -515,6 +519,7 @@ try {
           );
           assert.equal(current.path, url.pathname);
           assert.equal(current.hash, anchor);
+          assert.equal(current.source, 'portfolio-test');
         }
         console.log(
           'Actual clicks: Chinese → English → Chinese at ' + width + 'px, ' + (anchor || 'top'),
@@ -600,7 +605,7 @@ try {
       chapterLinks: [...main.querySelectorAll('.yunji-index a')].map(a => a.hash),
       togglesOK: toggles.length > 0 && toggles.every(a =>
         a.pathname === location.pathname && (!location.hash || a.hash === location.hash) &&
-        new URL(a.href).searchParams.get('lang') === (a.dataset.siteLang || opposite)),
+        new URL(a.href).searchParams.get('lang') === ((a.dataset.siteLang || opposite) === 'zh' ? 'zh' : null)),
       stickyVisible: [...main.querySelectorAll('.header-case-language')].some(a =>
         getComputedStyle(a).visibility === 'visible' && !a.closest('[inert]')),
       tag: visibleCopy(main.querySelector('.project-tag')),
@@ -624,7 +629,10 @@ try {
     for (const [path, en, zh] of selectedPaths) {
       const snapshots = [];
       for (const language of ['en', 'zh']) {
-        const target = new URL(`${path}?lang=${language}${sections[path] || ''}`, root);
+        const target = new URL(
+          `${path}${language === 'zh' ? '?lang=zh' : ''}${sections[path] || ''}`,
+          root,
+        );
         context = `${target.href} at ${width}px`;
         if (language === 'zh' && sections[path]) {
           await evaluate(
@@ -732,14 +740,14 @@ try {
                 {
                   label: language === 'zh' ? '返回全部作品' : 'Back to all projects',
                   path: prefix,
-                  search: `?lang=${language}`,
+                  search: language === 'zh' ? '?lang=zh' : '',
                   hash: '#portfolio-title',
                   visible: true,
                 },
                 {
                   label: language === 'zh' ? '回到顶部' : 'Back to top',
                   path: finalPath,
-                  search: `?lang=${language}`,
+                  search: language === 'zh' ? '?lang=zh' : '',
                   hash: '#top',
                   visible: true,
                 },

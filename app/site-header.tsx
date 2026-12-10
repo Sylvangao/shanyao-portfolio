@@ -1,5 +1,6 @@
 'use client';
 
+import { languageQuery } from './use-language';
 import { useId, useEffect, useRef, useState } from 'react';
 import { TextReveal } from './text-reveal';
 import { observeScroll } from './motion/runtime';
@@ -51,7 +52,7 @@ export function SiteHeader({
       setChapter(current);
     });
   }, [caseNavigation]);
-  const suffix = lang === 'zh' ? '?lang=zh' : '?lang=en';
+  const suffix = languageQuery(lang);
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   const zh = lang === 'zh';
   const fallback = `${basePath}${languagePath ?? (active === 'work' ? '/' : '/resume/')}`;

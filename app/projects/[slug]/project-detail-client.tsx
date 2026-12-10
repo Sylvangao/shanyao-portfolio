@@ -1,6 +1,6 @@
 'use client';
 
-import { useLanguage } from '../../use-language';
+import { languageQuery, useLanguage } from '../../use-language';
 import { TextReveal } from '../../text-reveal';
 import { ProjectBack, ProjectDetailShell, ProjectMeta } from '../project-chrome';
 import type { Project } from '../../project-data';
@@ -13,7 +13,7 @@ export function ProjectDetailClient({ project }: { project: Project }) {
     <ProjectDetailShell lang={lang}>
       <SiteHeader active="work" lang={lang} languagePath={`/projects/${project.slug}/`} />
       <section className="project-detail-hero">
-        <ProjectBack href={`../../?lang=${lang}`} className="project-back" zh={zh} />
+        <ProjectBack href={`../../${languageQuery(lang)}`} className="project-back" zh={zh} />
         <ProjectMeta
           company={zh ? (project.companyZh ?? project.company) : project.company}
           period={project.period}

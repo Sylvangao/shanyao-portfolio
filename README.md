@@ -5,9 +5,9 @@ A static Next.js portfolio published at [shanyaogao.github.io](https://shanyaoga
 ## Local development
 
 - `npm ci` installs the locked dependencies (Node 22.13+).
-- `npm run dev` starts Next.js at http://localhost:5173/work/?lang=en.
+- `npm run dev` starts Next.js at http://localhost:5173/work/.
 - `npm run build` creates the production static export in `out/`, at the root path by default.
-- `npm run preview` serves that exact export at http://localhost:4173/?lang=en.
+- `npm run preview` serves that exact export at http://localhost:4173/.
 - `npm run check` runs lint, TypeScript, shared-motion tests and formatting checks.
 - `npm test` checks shared entrance observation, font readiness, reduced motion and scroll batching.
 - `npm run format` formats maintained source files.
@@ -37,6 +37,12 @@ preview and browser verifier.
 - Homepage covers use the shared `ProjectCard` reveal, clip, tilt and keyboard behavior. Full-frame compositions use the same centered 4:3 crop, easing and touch fallback. Keep artwork and the brand row in that same moving layer.
 - Use the shared brand treatment for paired marks. Yunji uses a top-left row; Hearing Health uses an optically balanced top-right row; center the visible phone artwork beneath it without counting the source image’s uneven transparent margins. Keep each SVG's intrinsic aspect ratio and tune its optical **height** individually for whitespace, symbol size and visual weight. Do not force matching widths. Check Yunji / Lexiang and Hearing Health / Tencent SSV side by side at desktop and mobile sizes.
 - The Hearing Health card and case hero use the same alpha WebP and staggered line-only ripple. The artwork and ripple backgrounds are transparent; the homepage still uses its shared glass surface. Reduced-motion users see static rings. The case hero uses the Tencent SSV asset above its bold title and stacks the artwork below the copy on small screens.
+
+## Search and link previews
+
+- English is the default at clean URLs. Chinese links use `?lang=zh`, and existing `?lang=en` URLs still open in English. The language switch preserves the current route, other query parameters, and the section anchor.
+- Case pages define their SEO descriptions and share cards in `app/projects/[slug]/page.tsx`. Use an existing exported project image and keep Open Graph and Twitter titles and descriptions aligned with the page metadata. The old Yunji route shares the canonical URL and card of the current route.
+- Both exports point canonical links and the sitemap to the account homepage. Next.js generates `robots.txt` and `sitemap.xml` from `app/`. Keep the Google ownership verification metadata on the homepage and use Search Console to check indexing and sitemap reads.
 
 ## Bilingual release checks
 
