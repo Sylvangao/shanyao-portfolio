@@ -73,7 +73,7 @@ preview and browser verifier.
 - `useLanguage` supplies a consistent static-export-safe query language.
 - `ProjectCard` measures its tags and shares a single path between the clipped
   glass and its separate shadow. Do not clip an ancestor around that shadow.
-- `SiteHeader`, `SiteFooter` and `ContactPopover` are shared between pages.
+- `SiteHeader`, `SiteFooter` and `ContactPopover` are shared between pages. The Work page passes its bilingual service and case links into the footer’s optional services slot.
 - Use `ProjectCaseHero` for the three featured case-study headers so the back link, project metadata, titles and reveal order follow Yunji.
 - Use `ProjectFactLabel` for case-study facts. It pairs the label reveal with a 19 px Tabler outline icon using a 1.5 stroke. Choose the icon by meaning, not by column position.
 

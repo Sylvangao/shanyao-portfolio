@@ -39,6 +39,45 @@ const advantages = [
   },
 ];
 
+const services = [
+  {
+    title: ['产品全链路体验设计', 'End-to-end product design'],
+    copy: [
+      '从零做新产品，或打磨已有产品的关键体验。',
+      'Design a product from scratch or refine the experience that already exists.',
+    ],
+    cases: [
+      ['yunji', '腾讯云迹', 'Tencent Yunji'],
+      ['growth-experience', '知乎盐选会员', 'Zhihu Yanxuan Membership'],
+      ['zhihu-7-8', '知乎 7.0 / 8.0 改版', 'Zhihu 7.0 and 8.0'],
+    ],
+  },
+  {
+    title: ['小程序体验设计', 'Mini program design'],
+    copy: [
+      '围绕具体使用场景，把小程序的关键流程做得更清楚、更易用。',
+      'Make key mini program flows clearer and easier to use in real situations.',
+    ],
+    cases: [['hearing-health', '银发听力健康', 'Hearing care for older adults']],
+  },
+  {
+    title: ['软硬件发布会设计', 'Software and hardware launches'],
+    copy: [
+      '把产品讲清楚，从发布会叙事到主视觉、演示页面与动效。',
+      'Tell the product story through the launch narrative, key visuals, slides, and motion.',
+    ],
+    cases: [['robot-launch', '自变量机器人发布会', 'X Square Robot launch']],
+  },
+  {
+    title: ['设计咨询', 'Design consulting'],
+    copy: [
+      '一起梳理产品点子、体验问题和接下来该做什么，也欢迎独立开发者来聊。',
+      'Let’s talk through a product idea, an experience problem, or what to build next. Independent developers are welcome.',
+    ],
+    cases: [],
+  },
+] as const;
+
 export default function WorkPage() {
   const lang = useLanguage();
   useEffect(() => {
@@ -131,7 +170,30 @@ export default function WorkPage() {
           ))}
         </div>
       </GlassSection>
-      <SiteFooter lang={lang} />
+      <SiteFooter
+        lang={lang}
+        services={
+          <div className="footer-services" id="project-services">
+            {services.map(({ title, copy, cases }) => (
+              <div className="footer-service" key={title[1]}>
+                <h3>{title[zh ? 0 : 1]}</h3>
+                <p>{copy[zh ? 0 : 1]}</p>
+                {cases.length > 0 && (
+                  <ul>
+                    {cases.map(([slug, zhName, enName]) => (
+                      <li key={slug}>
+                        <a href={`${basePath}/projects/${slug}/${languageQuery(lang)}`}>
+                          {zh ? zhName : enName}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        }
+      />
     </main>
   );
 }

@@ -1,9 +1,9 @@
 'use client';
 import { TextReveal } from './text-reveal';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ContactPopover } from './contact-popover';
 import { observeScroll, prefersReducedMotion } from './motion/runtime';
-export function SiteFooter({ lang }: { lang: 'zh' | 'en' }) {
+export function SiteFooter({ lang, services }: { lang: 'zh' | 'en'; services?: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const [revealReady, setRevealReady] = useState(false);
   const zh = lang === 'zh';
@@ -64,6 +64,7 @@ export function SiteFooter({ lang }: { lang: 'zh' | 'en' }) {
             <div className="footer-rule" aria-hidden="true" />
             <ContactPopover lang={lang} variant="footer" revealReady={revealReady} />
           </div>
+          {services}
           <div className="footer-contacts">
             <a href="mailto:nealgao@163.com" data-reveal-surface>
               <TextReveal active={revealReady} granularity="line" delay={200}>
