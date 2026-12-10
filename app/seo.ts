@@ -7,9 +7,9 @@ export function canonical(path: string): Metadata['alternates'] {
   return { canonical: new URL(path, siteUrl).href };
 }
 
-const homeTitle = 'Shanyao Gao | Independent Product Designer for B2B SaaS';
+const homeTitle = 'Shanyao Gao | Independent Product Designer';
 const homeDescription =
-  'Shanyao Gao is an independent product designer with 13 years of experience, designing complex B2B SaaS workflows, collaboration tools and design systems.';
+  'Shanyao Gao is an independent product designer offering end-to-end digital product design, software and hardware launch presentations, and design consulting.';
 const homeImages = [new URL('og.png', siteUrl)];
 
 export const homeMetadata: Metadata = {
