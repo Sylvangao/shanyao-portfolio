@@ -9,6 +9,19 @@ import { projects } from '../../project-data';
 import { canonical } from '../../seo';
 import { ProjectDetailClient } from './project-detail-client';
 
+const caseDescriptions: Readonly<Partial<Record<string, string>>> = {
+  'growth-experience':
+    'How Zhihu Yanxuan grew from paid content into a membership service with a dedicated reading experience, community benefits, and a member store.',
+  'robot-launch':
+    'How Shanyao Gao designed the key visual, imagery, and Keynote motion for X Square Robot’s WALL-B launch, delivering over 110 slides in about a week.',
+  'zhihu-7-8':
+    'How Zhihu 7.0 brought a refreshed brand into everyday interactions and Zhihu 8.0 improved onboarding and made the community experience more human.',
+  'hearing-health':
+    'A Tencent SSV WeChat Mini Program for older adults, designed to make hearing screening easier to start, follow, and discuss with family.',
+  'flyme-archive':
+    'Selected interface work by Shanyao Gao for Meizu Flyme from 2014 to 2016, covering LifeKit smart-device controls, Weather, Notes, and Maps.',
+};
+
 export function generateStaticParams() {
   return [...projects.map(({ slug }) => ({ slug })), { slug: 'product-experience' }];
 }
@@ -40,6 +53,7 @@ export async function generateMetadata({
   const project = projects.find((item) => item.slug === slug);
   return {
     title: `${project?.en ?? 'Project'} — Shanyao`,
+    description: project ? caseDescriptions[project.slug] : undefined,
     alternates: project ? canonical(`/projects/${project.slug}/`) : undefined,
   };
 }
