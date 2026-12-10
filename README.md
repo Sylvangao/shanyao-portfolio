@@ -41,6 +41,7 @@ preview and browser verifier.
 ## Search and link previews
 
 - English is the default at clean URLs. Chinese links use `?lang=zh`, and existing `?lang=en` URLs still open in English. The language switch preserves the current route, other query parameters, and the section anchor.
+- The homepage and its Work alias share Open Graph and Twitter metadata from `app/seo.ts`. The resume emits `ProfilePage` JSON-LD from `app/resume/layout.tsx` using public profile information.
 - Case pages define their SEO descriptions and share cards in `app/projects/[slug]/page.tsx`. Use an existing exported project image and keep Open Graph and Twitter titles and descriptions aligned with the page metadata. The old Yunji route shares the canonical URL and card of the current route.
 - Both exports point canonical links and the sitemap to the account homepage. Next.js generates `robots.txt` and `sitemap.xml` from `app/`. Keep the Google ownership verification metadata on the homepage and use Search Console to check indexing and sitemap reads.
 
