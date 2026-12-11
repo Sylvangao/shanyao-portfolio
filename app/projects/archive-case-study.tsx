@@ -29,6 +29,17 @@ import {
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Copy = (value: Localized) => string;
 
+const relatedProjects: Partial<Record<ArchiveSlug, { slug: ArchiveSlug; title: Localized }>> = {
+  'growth-experience': {
+    slug: 'zhihu-7-8',
+    title: ['知乎 7.0 / 8.0 改版', 'Zhihu 7.0 and 8.0'],
+  },
+  'zhihu-7-8': {
+    slug: 'growth-experience',
+    title: ['知乎盐选会员', 'Zhihu Yanxuan Membership'],
+  },
+};
+
 function Evidence({
   topic,
   copy,
@@ -169,6 +180,7 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
   const copy: Copy = (pair) => pair[zh ? 0 : 1];
   const project = archiveCases.find((item) => item.slug === slug)!;
   const labels = archiveChapterLabels[slug];
+  const related = relatedProjects[slug];
   const chapters: { label: Localized; topics: ArchiveSection[] }[] = [];
   for (const topic of project.sections) {
     const label = labels[topic.id];
@@ -183,6 +195,7 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
   return (
     <ProjectDetailShell
       lang={lang}
+      relatedProject={related && { slug: related.slug, title: copy(related.title) }}
       className={`yunji-case archive-case${slug === 'growth-experience' ? ' yanxuan-case' : slug === 'zhihu-7-8' ? ' zhihu-versions-case' : ''}`}
     >
       <SiteHeader

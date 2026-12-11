@@ -37,10 +37,12 @@ export function ProjectBack({
 export function ProjectDetailShell({
   lang,
   className = '',
+  relatedProject,
   children,
 }: {
   lang: Language;
   className?: string;
+  relatedProject?: { slug: string; title: string };
   children: ReactNode;
 }) {
   const zh = lang === 'zh';
@@ -54,6 +56,14 @@ export function ProjectDetailShell({
       lang={zh ? 'zh-CN' : 'en'}
     >
       {children}
+      {relatedProject && (
+        <p id="related-project" className="project-related yunji-width">
+          <span>{zh ? '相关案例' : 'Related project'}</span>
+          <a href={`${basePath}/projects/${relatedProject.slug}/${languageQuery(lang)}`}>
+            {relatedProject.title}
+          </a>
+        </p>
+      )}
       <nav
         className="project-detail-return yunji-width"
         aria-label={zh ? '案例页尾导航' : 'Project end navigation'}

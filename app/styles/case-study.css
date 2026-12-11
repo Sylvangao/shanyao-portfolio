@@ -708,6 +708,24 @@
   border-top: 1px solid #17171717;
   padding-top: 70px;
 }
+.project-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-bottom: 16px;
+  scroll-margin-top: 100px;
+  color: var(--muted, #696973);
+  font-size: 13px;
+}
+.project-related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink, #171717);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .project-detail-return {
   margin-bottom: 130px;
   display: flex;
