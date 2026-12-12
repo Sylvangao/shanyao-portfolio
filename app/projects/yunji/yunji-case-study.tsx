@@ -1,13 +1,12 @@
 'use client';
 
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 import { IconUser, IconTools, IconUsers, IconCalendar } from '@tabler/icons-react';
-import { OverlayScrollArea } from '../components/overlay-scroll-area';
-import { TiltCard } from '../components/tilt-card';
-import { useLanguage } from '../use-language';
-import { SiteHeader } from '../site-header';
-import { TextReveal } from '../text-reveal';
-import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
+import { OverlayScrollArea } from '../../components/overlay-scroll-area';
+import { TiltCard } from '../../components/tilt-card';
+import { useLanguage } from '../../use-language';
+import { TextReveal } from '../../text-reveal';
+import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from '../shared/project-chrome';
 import { yunjiChapters } from './yunji-content';
 import { YunjiMobileEvidence } from './yunji-mobile-evidence';
 
@@ -289,13 +288,12 @@ export function YunjiCaseStudy() {
   const zh = lang === 'zh';
   const copy = (text: readonly string[]) => text[zh ? 0 : 1];
   return (
-    <ProjectDetailShell lang={lang} className="yunji-case">
-      <SiteHeader
-        active="work"
-        lang={lang}
-        languagePath="/projects/yunji/"
-        caseNavigation={caseNavigation}
-      />
+    <ProjectDetailShell
+      lang={lang}
+      languagePath="/projects/yunji/"
+      caseNavigation={caseNavigation}
+      className="yunji-case"
+    >
       <div className="yunji-ambient" aria-hidden="true" />
       <ProjectCaseHero
         lang={lang}

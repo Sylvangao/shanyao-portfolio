@@ -7,10 +7,12 @@
 @import './styles/theme-preview.css';
 @import './styles/interactions.css';
 
-@import './styles/case-study.css';
-@import './styles/hearing-case.css';
-@import './styles/archive-case.css';
-@import './styles/zhihu-versions.css';
-@import './styles/zhihu-versions-eight.css';
-@import './styles/zhihu-versions-seven.css';
+@import './projects/shared/case-study.css';
+@import './projects/robot-launch/launch-case.css';
+@import './projects/hearing/hearing-case.css';
+@import './projects/archive/archive-case.css';
+@import './projects/yanxuan/yanxuan-case.css';
+@import './projects/zhihu-versions/zhihu-versions.css';
+@import './projects/zhihu-versions/zhihu-versions-eight.css';
+@import './projects/zhihu-versions/zhihu-versions-seven.css';
 @import './styles/typography.css';

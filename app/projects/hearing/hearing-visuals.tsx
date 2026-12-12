@@ -1,4 +1,4 @@
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 import type { LocalCopy } from './hearing-content';
 
 type Copy = (value: LocalCopy) => string;

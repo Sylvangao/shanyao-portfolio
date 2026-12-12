@@ -1,8 +1,8 @@
 import type { ArchiveSlug } from './archive-cover';
-import { flymeArtwork } from './flyme-artwork';
-import { yanxuanSections } from './yanxuan-sections';
-import { zhihuSevenSections } from './zhihu-versions-content';
-import { zhihuEightSections } from './zhihu-versions-eight';
+import { flymeArtwork } from '../flyme/flyme-artwork';
+import { yanxuanSections } from '../yanxuan/yanxuan-sections';
+import { zhihuSevenSections } from '../zhihu-versions/zhihu-versions-content';
+import { zhihuEightSections } from '../zhihu-versions/zhihu-versions-eight';
 
 export type Localized = readonly [zh: string, en: string];
 

@@ -1,12 +1,11 @@
 'use client';
 
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 import { IconUser, IconTools, IconCalendar, IconPresentation } from '@tabler/icons-react';
-import { TiltCard } from '../components/tilt-card';
-import { useLanguage } from '../use-language';
-import { SiteHeader } from '../site-header';
-import { TextReveal } from '../text-reveal';
-import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
+import { TiltCard } from '../../components/tilt-card';
+import { useLanguage } from '../../use-language';
+import { TextReveal } from '../../text-reveal';
+import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from '../shared/project-chrome';
 import {
   launchChapters,
   launchDecisions,
@@ -66,13 +65,12 @@ export function RobotLaunchCaseStudy() {
   const zh = lang === 'zh';
   const copy = (pair: readonly [string, string]) => pair[zh ? 0 : 1];
   return (
-    <ProjectDetailShell lang={lang} className="yunji-case launch-case">
-      <SiteHeader
-        active="work"
-        lang={lang}
-        languagePath="/projects/robot-launch/"
-        caseNavigation={navigation}
-      />
+    <ProjectDetailShell
+      lang={lang}
+      languagePath="/projects/robot-launch/"
+      caseNavigation={navigation}
+      className="yunji-case launch-case"
+    >
       <div className="yunji-ambient" aria-hidden="true" />
       <ProjectCaseHero
         lang={lang}

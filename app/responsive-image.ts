@@ -10,9 +10,18 @@ export const imageSizes = {
   popover: '(max-width: 640px) 74vw, 400px',
 } as const;
 
+type ImageCandidate = { url: string; width: number };
+
+export function imageSourceSet(sizes: string, candidates: readonly ImageCandidate[]) {
+  return { sizes, srcSet: candidates.map(({ url, width }) => `${url} ${width}w`).join(', ') };
+}
+
 export function responsiveImage(src: string | undefined, sizes: string) {
   if (!src || (base && !src.startsWith(`${base}/`))) return {};
   const entry = variants[src.slice(base.length)];
   if (!entry?.length) return {};
-  return { sizes, srcSet: entry.map(({ url, width }) => `${base}${url} ${width}w`).join(', ') };
+  return imageSourceSet(
+    sizes,
+    entry.map(({ url, width }) => ({ url: `${base}${url}`, width })),
+  );
 }

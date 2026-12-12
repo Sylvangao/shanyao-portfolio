@@ -1,6 +1,6 @@
 'use client';
 
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 import {
   IconArrowUpRight,
   IconCalendar,
@@ -10,10 +10,9 @@ import {
   IconUsers,
 } from '@tabler/icons-react';
 
-import { TiltCard } from '../components/tilt-card';
-import { useLanguage } from '../use-language';
-import { SiteHeader } from '../site-header';
-import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
+import { TiltCard } from '../../components/tilt-card';
+import { useLanguage } from '../../use-language';
+import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from '../shared/project-chrome';
 import { HearingCover } from './hearing-cover';
 import { HearingConceptScreen, HearingScreen } from './hearing-visuals';
 import {
@@ -106,13 +105,12 @@ export function HearingCaseStudy() {
     ],
   ] as const;
   return (
-    <ProjectDetailShell lang={lang} className="yunji-case hearing-case">
-      <SiteHeader
-        active="work"
-        lang={lang}
-        languagePath="/projects/hearing-health/"
-        caseNavigation={navigation}
-      />
+    <ProjectDetailShell
+      lang={lang}
+      languagePath="/projects/hearing-health/"
+      caseNavigation={navigation}
+      className="yunji-case hearing-case"
+    >
       <div className="yunji-ambient hearing-ambient" aria-hidden="true" />
       <ProjectCaseHero
         lang={lang}

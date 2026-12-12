@@ -67,7 +67,16 @@ preview and browser verifier.
   retain the existing cascade order; change the relevant rule rather than adding
   a second override at the end of the entry file.
 - `foundation.css`: base typography, hero, contacts and responsive foundations.
-- `sections.css`: Why me, project grid, footer and project detail shells.
+- `sections.css`: Why me, project grid, and footer.
+- Case-study modules live under `app/projects/` by case. The dynamic route owns
+  route dispatch and metadata. `projects/shared/project-chrome.tsx` owns the
+  case header, chapter navigation hookup, end navigation and entrance setup.
+- Keep case styles next to their modules. The archive template shares its
+  base styles across Yanxuan, Zhihu versions and Flyme. The launch and
+  Yanxuan styles follow their shared styles in `globals.css` to preserve the cascade.
+- Route image candidate formatting through `app/responsive-image.ts`. The
+  manifest and case-specific crops both use it. Own the custom animation
+  timelines within their cases and reuse the shared entrance runtime.
 - `page-layouts.css`: ambient background and resume layouts.
 - `shared-controls.css`: navigation, common frost, reveals and disclosure states.
 - `theme-preview.css`: optional `?theme=dark` local design study.

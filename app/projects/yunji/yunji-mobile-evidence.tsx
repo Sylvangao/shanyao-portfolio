@@ -1,6 +1,6 @@
-import { OverlayScrollArea } from '../components/overlay-scroll-area';
-import { TiltCard } from '../components/tilt-card';
-import { TextReveal } from '../text-reveal';
+import { OverlayScrollArea } from '../../components/overlay-scroll-area';
+import { TiltCard } from '../../components/tilt-card';
+import { TextReveal } from '../../text-reveal';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 

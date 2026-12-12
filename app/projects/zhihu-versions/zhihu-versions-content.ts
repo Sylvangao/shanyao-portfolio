@@ -1,4 +1,4 @@
-import type { ArchiveSection } from './archive-content';
+import type { ArchiveSection } from '../archive/archive-content';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 

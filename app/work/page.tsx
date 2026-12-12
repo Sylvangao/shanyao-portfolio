@@ -13,9 +13,9 @@ import { SiteFooter } from '../site-footer';
 import { GlassSection } from '../glass-section';
 import { projects } from '../project-data';
 import { ProjectCard } from '../project-card';
-import { ArchiveCover, ArchiveCoverBrand, isArchiveSlug, YanxuanHomeBrand, YanxuanHomeCover } from '../projects/archive-cover';
-import { HearingHomeBrand, HearingHomeCover } from '../projects/hearing-cover';
-import { YunjiHomeBrand, YunjiHomeCover } from '../projects/yunji-home-cover';
+import { ArchiveCover, ArchiveCoverBrand, isArchiveSlug, YanxuanHomeBrand, YanxuanHomeCover } from '../projects/archive/archive-cover';
+import { HearingHomeBrand, HearingHomeCover } from '../projects/hearing/hearing-cover';
+import { YunjiHomeBrand, YunjiHomeCover } from '../projects/yunji/yunji-home-cover';
 import { LaunchProjectStack } from '../launch-project-stack';
 
 const advantages = [

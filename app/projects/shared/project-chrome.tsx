@@ -2,10 +2,11 @@
 
 import type { TablerIcon } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
-import { SiteFooter } from '../site-footer';
-import { languageQuery, type Language } from '../use-language';
-import { TextReveal } from '../text-reveal';
-import { useContentEntrance } from '../motion/use-content-entrance';
+import { SiteHeader, type CaseNavigation } from '../../site-header';
+import { SiteFooter } from '../../site-footer';
+import { languageQuery, type Language } from '../../use-language';
+import { TextReveal } from '../../text-reveal';
+import { useContentEntrance } from '../../motion/use-content-entrance';
 
 // Shared project chrome: icon and label reveal as one surface, and metadata
 // stays limited to company + period. Future cases supply their own values.
@@ -38,10 +39,14 @@ export function ProjectDetailShell({
   lang,
   className = '',
   relatedProject,
+  languagePath,
+  caseNavigation,
   children,
 }: {
   lang: Language;
   className?: string;
+  languagePath: string;
+  caseNavigation?: CaseNavigation;
   relatedProject?: { slug: string; title: string };
   children: ReactNode;
 }) {
@@ -55,6 +60,12 @@ export function ProjectDetailShell({
       className={`project-detail-page ${className}`.trim()}
       lang={zh ? 'zh-CN' : 'en'}
     >
+      <SiteHeader
+        active="work"
+        lang={lang}
+        languagePath={languagePath}
+        caseNavigation={caseNavigation}
+      />
       {children}
       {relatedProject && (
         <p id="related-project" className="project-related yunji-width">

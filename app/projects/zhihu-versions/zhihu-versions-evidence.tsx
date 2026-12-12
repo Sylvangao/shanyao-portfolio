@@ -1,9 +1,9 @@
 'use client';
 
 import { useId } from 'react';
-import { RollingValue } from '../components/rolling-value';
-import { imageSizes, responsiveImage } from '../responsive-image';
-import type { ArchiveSection } from './archive-content';
+import { RollingValue } from '../../components/rolling-value';
+import { imageSizes, imageSourceSet, responsiveImage } from '../../responsive-image';
+import type { ArchiveSection } from '../archive/archive-content';
 
 const stages = [
   {
@@ -340,13 +340,10 @@ function versionImageWidths(
           : count === 1
             ? '(max-width: 940px) calc(100vw - 24px), 900px'
             : '(max-width: 560px) calc(100vw - 24px), (max-width: 1240px) 48vw, 576px';
-  return {
-    sizes,
-    srcSet: [
-      ...variants.map((size) => `${src.slice(0, -5)}-${size}w.webp ${size}w`),
-      `${src} ${width}w`,
-    ].join(', '),
-  };
+  return imageSourceSet(sizes, [
+    ...variants.map((size) => ({ url: `${src.slice(0, -5)}-${size}w.webp`, width: size })),
+    { url: src, width },
+  ]);
 }
 
 export function ZhihuVersionFigures({

@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react';
-import type { Language } from '../use-language';
-import { ProjectCoverStack } from '../project-cover-stack';
-import { flymeArtwork } from './flyme-artwork';
-import { YanxuanMountainRings } from './yanxuan-mountain-rings';
-import { YanxuanDetailMotion } from './yanxuan-detail-motion';
-import { ZhihuVersionsCover } from './zhihu-versions-cover';
+import type { Language } from '../../use-language';
+import { ProjectCoverStack } from '../../project-cover-stack';
+import { flymeArtwork } from '../flyme/flyme-artwork';
+import { YanxuanMountainRings } from '../yanxuan/yanxuan-mountain-rings';
+import { YanxuanDetailMotion } from '../yanxuan/yanxuan-detail-motion';
+import { ZhihuVersionsCover } from '../zhihu-versions/zhihu-versions-cover';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const yanxuan = `${basePath}/projects/growth-experience`;

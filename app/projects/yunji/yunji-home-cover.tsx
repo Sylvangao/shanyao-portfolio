@@ -1,4 +1,4 @@
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 export function YunjiHomeCover({ cover, basePath }: { cover: string; basePath: string }) {
   return (
     <div className="yunji-home-cover portfolio-cover-bleed" aria-hidden="true">

@@ -1,4 +1,4 @@
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 const coverAssets = '/projects/hearing-health';
 
 function HearingArtwork({ basePath }: { basePath: string }) {

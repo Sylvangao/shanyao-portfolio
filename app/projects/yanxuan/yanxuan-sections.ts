@@ -1,4 +1,4 @@
-import type { ArchiveSection } from './archive-content';
+import type { ArchiveSection } from '../archive/archive-content';
 
 export const yanxuanSections: ArchiveSection[] = [
   {

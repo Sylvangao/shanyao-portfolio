@@ -1,30 +1,29 @@
 'use client';
 
-import { ZhihuVersionsDetailHero } from './zhihu-versions-cover';
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { ZhihuVersionsDetailHero } from '../zhihu-versions/zhihu-versions-cover';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 import type { CSSProperties } from 'react';
 import { IconBuilding, IconCalendar, IconTools, IconUserCircle } from '@tabler/icons-react';
-import { TiltCard } from '../components/tilt-card';
-import { SiteHeader } from '../site-header';
-import { useLanguage } from '../use-language';
-import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from './project-chrome';
+import { TiltCard } from '../../components/tilt-card';
+import { useLanguage } from '../../use-language';
+import { ProjectCaseHero, ProjectDetailShell, ProjectFactLabel } from '../shared/project-chrome';
 import { archiveCases, type Localized, type ArchiveSection } from './archive-content';
 import { YanxuanHomeCover, type ArchiveSlug } from './archive-cover';
 import { archiveChapterLabels } from './archive-chapters';
-import { flymeArtwork } from './flyme-artwork';
-import { YanxuanStory } from './yanxuan-story';
+import { flymeArtwork } from '../flyme/flyme-artwork';
+import { YanxuanStory } from '../yanxuan/yanxuan-story';
 import {
   CommunityJourney,
   PersonalizationResult,
   ZhihuVersionFigures,
-} from './zhihu-versions-evidence';
+} from '../zhihu-versions/zhihu-versions-evidence';
 import {
   SevenComparison,
   SevenIconSystem,
   SevenNavigation,
   ZhihuFeedback,
   SevenVisualLanguage,
-} from './zhihu-versions-seven';
+} from '../zhihu-versions/zhihu-versions-seven';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Copy = (value: Localized) => string;
@@ -195,15 +194,11 @@ export function ArchiveCaseStudy({ slug }: { slug: ArchiveSlug }) {
   return (
     <ProjectDetailShell
       lang={lang}
+      languagePath={`/projects/${slug}/`}
+      caseNavigation={navigation}
       relatedProject={related && { slug: related.slug, title: copy(related.title) }}
       className={`yunji-case archive-case${slug === 'growth-experience' ? ' yanxuan-case' : slug === 'zhihu-7-8' ? ' zhihu-versions-case' : ''}`}
     >
-      <SiteHeader
-        active="work"
-        lang={lang}
-        languagePath={`/projects/${slug}/`}
-        caseNavigation={navigation}
-      />
       <div className="yunji-ambient" aria-hidden="true" />
       <ProjectCaseHero
         lang={lang}

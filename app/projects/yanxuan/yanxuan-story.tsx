@@ -1,10 +1,10 @@
-import { imageSizes, responsiveImage } from '../responsive-image';
+import { imageSizes, responsiveImage } from '../../responsive-image';
 import type { CSSProperties, ReactNode } from 'react';
-import { RollingValue, useReplayOnView } from '../components/rolling-value';
-import { OverlayScrollArea } from '../components/overlay-scroll-area';
-import { TiltCard } from '../components/tilt-card';
+import { RollingValue, useReplayOnView } from '../../components/rolling-value';
+import { OverlayScrollArea } from '../../components/overlay-scroll-area';
+import { TiltCard } from '../../components/tilt-card';
 import { IconBook2, IconBrandAppstore } from '@tabler/icons-react';
-import type { Localized } from './archive-content';
+import type { Localized } from '../archive/archive-content';
 import { yanxuanSections } from './yanxuan-sections';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';

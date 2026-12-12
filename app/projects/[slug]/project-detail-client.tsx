@@ -2,16 +2,14 @@
 
 import { languageQuery, useLanguage } from '../../use-language';
 import { TextReveal } from '../../text-reveal';
-import { ProjectBack, ProjectDetailShell, ProjectMeta } from '../project-chrome';
+import { ProjectBack, ProjectDetailShell, ProjectMeta } from '../shared/project-chrome';
 import type { Project } from '../../project-data';
-import { SiteHeader } from '../../site-header';
 
 export function ProjectDetailClient({ project }: { project: Project }) {
   const lang = useLanguage();
   const zh = lang === 'zh';
   return (
-    <ProjectDetailShell lang={lang}>
-      <SiteHeader active="work" lang={lang} languagePath={`/projects/${project.slug}/`} />
+    <ProjectDetailShell lang={lang} languagePath={`/projects/${project.slug}/`}>
       <section className="project-detail-hero">
         <ProjectBack href={`../../${languageQuery(lang)}`} className="project-back" zh={zh} />
         <ProjectMeta

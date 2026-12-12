@@ -1,5 +1,5 @@
-import { type ArchiveSlug } from './projects/archive-cover';
-import { archiveCases } from './projects/archive-content';
+import { type ArchiveSlug } from './projects/archive/archive-cover';
+import { archiveCases } from './projects/archive/archive-content';
 
 type Tag = readonly [en: string, zh: string];
 type ProjectTags = readonly [Tag, Tag, Tag];

@@ -1,9 +1,9 @@
-import { ArchiveCaseStudy } from '../archive-case-study';
-import { isArchiveSlug } from '../archive-cover';
-import { HearingCaseStudy } from '../hearing-case-study';
-import { RobotLaunchCaseStudy } from '../robot-launch-case-study';
+import { ArchiveCaseStudy } from '../archive/archive-case-study';
+import { isArchiveSlug } from '../archive/archive-cover';
+import { HearingCaseStudy } from '../hearing/hearing-case-study';
+import { RobotLaunchCaseStudy } from '../robot-launch/robot-launch-case-study';
 import type { Metadata } from 'next';
-import { YunjiCaseStudy } from '../yunji-case-study';
+import { YunjiCaseStudy } from '../yunji/yunji-case-study';
 import { notFound } from 'next/navigation';
 import { projects } from '../../project-data';
 import { canonical, siteUrl } from '../../seo';
