@@ -24,21 +24,7 @@ export function isArchiveSlug(slug: string): slug is ArchiveSlug {
   return slug === 'flyme-archive' || Object.hasOwn(design, slug);
 }
 
-export function ArchiveCoverBrand({ slug }: { slug: ArchiveSlug; lang: Language }) {
-  if (slug === 'growth-experience') {
-    return (
-      <span className="project-cover-brand yanxuan-cover-brand">
-        <img
-          src={`${yanxuan}/cover-logo.png`}
-          width={841}
-          height={148}
-          alt=""
-          decoding="async"
-          draggable={false}
-        />
-      </span>
-    );
-  }
+export function ArchiveCoverBrand({ slug }: { slug: Exclude<ArchiveSlug, 'growth-experience'> }) {
   if (slug === 'flyme-archive') {
     return (
       <span className="project-cover-brand">

@@ -70,7 +70,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'robot-launch',
-    cover: '/projects/robot-launch/cover-draft.png',
     company: 'X SQUARE ROBOT',
     companyZh: '自变量机器人',
     period: '2026',

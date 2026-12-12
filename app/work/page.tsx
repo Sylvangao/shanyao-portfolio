@@ -162,7 +162,7 @@ export default function WorkPage() {
               brand={project.slug === 'yunji' ? <YunjiHomeBrand basePath={basePath} />
                 : project.slug === 'hearing-health' ? <HearingHomeBrand basePath={basePath} />
                 : project.slug === 'growth-experience' ? <YanxuanHomeBrand />
-                : isArchiveSlug(project.slug) ? <ArchiveCoverBrand slug={project.slug} lang={lang} /> : undefined}
+                : project.slug === 'flyme-archive' || project.slug === 'zhihu-7-8' ? <ArchiveCoverBrand slug={project.slug} /> : undefined}
               preview={project.slug === 'yunji' && project.cover ? (
                 <YunjiHomeCover basePath={basePath} cover={project.cover} />
               ) : project.slug === 'hearing-health' ? <HearingHomeCover basePath={basePath} /> : project.slug === 'growth-experience' ? <YanxuanHomeCover /> : isArchiveSlug(project.slug) ? <ArchiveCover slug={project.slug} lang={lang} /> : undefined}
