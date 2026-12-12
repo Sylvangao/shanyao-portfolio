@@ -1,31 +1,73 @@
 1:"$Sreact.fragment"
-2:I[6878,[],""]
-3:I[1332,[],""]
-9:I[5095,[],"OutletBoundary"]
-a:"$Sreact.suspense"
-c:"ViewportBoundary"
-d:I[5095,[],"$c"]
-f:"MetadataBoundary"
-10:I[5095,[],"$f"]
+3:I[6878,[],""]
+4:I[1332,[],""]
+b:"ViewportBoundary"
+c:I[5095,[],"$b"]
+e:"MetadataBoundary"
+f:I[5095,[],"$e"]
+10:"$Sreact.suspense"
 12:I[4502,[],"default",1]
 :HL["/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/7f27de35a1f0ec0f.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/988b6fc35d4d9f00.css","style"]
+:HL["/shanyao-portfolio/_next/static/css/ed0d5bfc759ff94c.css","style"]
+:HL["/shanyao-portfolio/_next/static/css/825efa947c8fdea5.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/b61ff13ff8de1adc.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/89d5926c617f895e.css","style"]
-5:X
-7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/89d5926c617f895e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
-6:[["children",{"s":{"n":"slug","t":"d","k":"yunji","s":[]},"h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q7"}]]
-4:[["children",{"s":"projects","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q6"}]]
-0:{"P":null,"c":["","projects","yunji",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/7f27de35a1f0ec0f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/988b6fc35d4d9f00.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b61ff13ff8de1adc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"suppressHydrationWarning":true,"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"X6oz3EWpF8Z2YuQSFsWUD"}
-13:"static/chunks/516-42a0ce93df42a3a8.js"
-14:"static/chunks/844-38be354ace20d6d0.js"
-15:"static/chunks/160-f60c0ff327d318b2.js"
-16:"static/chunks/app/projects/%5Bslug%5D/page-1c3c5cb30acf541d.js"
-17:I[9543,["516","$13","844","$14","160","$15","419","$16"],"YunjiCaseStudy"]
-5:C
-8:["$","$L17",null,{}]
-e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-18:I[7766,[],"IconMark"]
-b:null
-11:[["$","title","0",{"children":"Tencent Yunji | Enterprise Collaboration UX Case Study"}],["$","meta","1",{"name":"description","content":"How Shanyao Gao led early product design for Tencent Yunji, bringing documents, tasks and databases into a shared enterprise collaboration workspace."}],["$","link","2",{"rel":"canonical","href":"https://shanyaogao.github.io/projects/yunji/"}],["$","meta","3",{"property":"og:title","content":"Tencent Yunji | Enterprise Collaboration UX Case Study"}],["$","meta","4",{"property":"og:description","content":"How Shanyao Gao led early product design for Tencent Yunji, bringing documents, tasks and databases into a shared enterprise collaboration workspace."}],["$","meta","5",{"property":"og:url","content":"https://shanyaogao.github.io/projects/yunji/"}],["$","meta","6",{"property":"og:image","content":"https://shanyaogao.github.io/projects/yunji/cover-home.png"}],["$","meta","7",{"property":"og:image:alt","content":"Yunji · Content collaboration"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Tencent Yunji | Enterprise Collaboration UX Case Study"}],["$","meta","11",{"name":"twitter:description","content":"How Shanyao Gao led early product design for Tencent Yunji, bringing documents, tasks and databases into a shared enterprise collaboration workspace."}],["$","meta","12",{"name":"twitter:image","content":"https://shanyaogao.github.io/projects/yunji/cover-home.png"}],["$","meta","13",{"name":"twitter:image:alt","content":"Yunji · Content collaboration"}],["$","link","14",{"rel":"shortcut icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","link","15",{"rel":"icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","$L18","16",{}]]
+2:T5a4,
+(() => {
+  const root = document.documentElement;
+  root.setAttribute('data-reveal-boot', '');
+  setTimeout(() => root.removeAttribute('data-reveal-boot'), 4000);
+
+  const attempts = new WeakMap();
+  const pending = new Set();
+  const retry = (image) => {
+    if (!image.isConnected || image.naturalWidth) {
+      pending.delete(image);
+      return;
+    }
+    if (!navigator.onLine) return;
+    pending.delete(image);
+    const attempt = (attempts.get(image) || 0) + 1;
+    attempts.set(image, attempt);
+    const retryUrl = (source) => {
+      const url = new URL(source, location.href);
+      url.searchParams.set('image-retry', attempt);
+      return url.href;
+    };
+    if (image.srcset) {
+      image.srcset = image.srcset.split(',').map((candidate) => {
+        const [url, descriptor] = candidate.trim().split(/\s+/);
+        return [retryUrl(url), descriptor].filter(Boolean).join(' ');
+      }).join(', ');
+    }
+    image.src = retryUrl(image.src);
+  };
+  addEventListener('error', (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.src ||
+        new URL(image.currentSrc || image.src).origin !== location.origin ||
+        (attempts.get(image) || 0) >= 2 || pending.has(image)) return;
+    pending.add(image);
+    setTimeout(() => pending.has(image) && retry(image), attempts.has(image) ? 2000 : 600);
+  }, true);
+  addEventListener('online', () => pending.forEach(retry));
+})();
+6:X
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$La","p":false,"v":null}}]]
+7:[["children",{"s":{"n":"slug","t":"d","k":"yunji","s":[]},"h":512,"d":{"r":"$L8","p":false,"v":"$6"},"c":"$Q9"}]]
+5:[["children",{"s":"projects","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"}]]
+0:{"P":null,"c":["","projects","yunji",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/ed0d5bfc759ff94c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/825efa947c8fdea5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b61ff13ff8de1adc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"suppressHydrationWarning":true,"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lc",null,{"children":"$Ld"}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"FgBrPPIJU9bGQDtleOlho"}
+14:I[5095,[],"OutletBoundary"]
+6:C
+8:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+a:["$","$1","c",{"children":["$L13",[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/89d5926c617f895e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L14",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}]
+16:"static/chunks/516-42a0ce93df42a3a8.js"
+17:"static/chunks/844-04cc0eb2fc4a46da.js"
+18:"static/chunks/160-f60c0ff327d318b2.js"
+19:"static/chunks/app/projects/%5Bslug%5D/page-283547bfb66d6223.js"
+1a:I[9543,["516","$16","844","$17","160","$18","419","$19"],"YunjiCaseStudy"]
+13:["$","$L1a",null,{}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1b:I[7766,[],"IconMark"]
+11:[["$","title","0",{"children":"Tencent Yunji | Enterprise Collaboration UX Case Study"}],["$","meta","1",{"name":"description","content":"How Shanyao Gao led early product design for Tencent Yunji, bringing documents, tasks and databases into a shared enterprise collaboration workspace."}],["$","link","2",{"rel":"canonical","href":"https://shanyaogao.github.io/projects/yunji/"}],["$","meta","3",{"property":"og:title","content":"Tencent Yunji | Enterprise Collaboration UX Case Study"}],["$","meta","4",{"property":"og:description","content":"How Shanyao Gao led early product design for Tencent Yunji, bringing documents, tasks and databases into a shared enterprise collaboration workspace."}],["$","meta","5",{"property":"og:url","content":"https://shanyaogao.github.io/projects/yunji/"}],["$","meta","6",{"property":"og:image","content":"https://shanyaogao.github.io/projects/yunji/cover-home.png"}],["$","meta","7",{"property":"og:image:alt","content":"Yunji · Content collaboration"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Tencent Yunji | Enterprise Collaboration UX Case Study"}],["$","meta","11",{"name":"twitter:description","content":"How Shanyao Gao led early product design for Tencent Yunji, bringing documents, tasks and databases into a shared enterprise collaboration workspace."}],["$","meta","12",{"name":"twitter:image","content":"https://shanyaogao.github.io/projects/yunji/cover-home.png"}],["$","meta","13",{"name":"twitter:image:alt","content":"Yunji · Content collaboration"}],["$","link","14",{"rel":"shortcut icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","link","15",{"rel":"icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","$L1b","16",{}]]
+15:null

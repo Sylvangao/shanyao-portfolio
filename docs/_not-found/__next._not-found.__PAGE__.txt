@@ -1,29 +1,69 @@
 1:"$Sreact.fragment"
-2:I[6878,[],""]
-3:I[1332,[],""]
-a:I[5095,[],"OutletBoundary"]
-b:"$Sreact.suspense"
-e:"ViewportBoundary"
-f:I[5095,[],"$e"]
-10:"MetadataBoundary"
-11:I[5095,[],"$10"]
-12:I[7766,[],"IconMark"]
+3:I[6878,[],""]
+4:I[1332,[],""]
+b:I[5095,[],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[5095,[],"$f"]
+11:"MetadataBoundary"
+12:I[5095,[],"$11"]
+13:I[7766,[],"IconMark"]
 :HL["/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/7f27de35a1f0ec0f.css","style"]
-:HL["/shanyao-portfolio/_next/static/css/988b6fc35d4d9f00.css","style"]
+:HL["/shanyao-portfolio/_next/static/css/ed0d5bfc759ff94c.css","style"]
+:HL["/shanyao-portfolio/_next/static/css/825efa947c8fdea5.css","style"]
 :HL["/shanyao-portfolio/_next/static/css/b61ff13ff8de1adc.css","style"]
-5:X
-8:X
-8:C
-9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$5"}}]]
-6:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@7","v":"$8","s":"$5"},"c":"$Q9"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/7f27de35a1f0ec0f.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/988b6fc35d4d9f00.css","precedence":"next"}],["$","link","3",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b61ff13ff8de1adc.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"suppressHydrationWarning":true,"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Shanyao — Designer"}],["$","meta","1",{"name":"description","content":"Thoughtful design for useful things. Portfolio of Shanyao, an independent designer."}],["$","meta","2",{"property":"og:title","content":"Shanyao — Designer"}],["$","meta","3",{"property":"og:description","content":"Thoughtful design for useful things."}],["$","meta","4",{"property":"og:image","content":"https://shanyaogao.github.io/og.png"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:title","content":"Shanyao — Designer"}],["$","meta","8",{"name":"twitter:description","content":"Thoughtful design for useful things."}],["$","meta","9",{"name":"twitter:image","content":"https://shanyaogao.github.io/og.png"}],["$","link","10",{"rel":"shortcut icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","link","11",{"rel":"icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","$L12","12",{}]]}]}],null]}],null]}],"p":"$@13","v":null,"s":"$5"}},"a":"$@14","u":"$@15","b":"X6oz3EWpF8Z2YuQSFsWUD"}
-c:null
-5:300
-15:true
-5:C
-14:0
-7:"$undefined"
-4:"$undefined"
-13:"$undefined"
-d:"$undefined"
+2:T5a4,
+(() => {
+  const root = document.documentElement;
+  root.setAttribute('data-reveal-boot', '');
+  setTimeout(() => root.removeAttribute('data-reveal-boot'), 4000);
+
+  const attempts = new WeakMap();
+  const pending = new Set();
+  const retry = (image) => {
+    if (!image.isConnected || image.naturalWidth) {
+      pending.delete(image);
+      return;
+    }
+    if (!navigator.onLine) return;
+    pending.delete(image);
+    const attempt = (attempts.get(image) || 0) + 1;
+    attempts.set(image, attempt);
+    const retryUrl = (source) => {
+      const url = new URL(source, location.href);
+      url.searchParams.set('image-retry', attempt);
+      return url.href;
+    };
+    if (image.srcset) {
+      image.srcset = image.srcset.split(',').map((candidate) => {
+        const [url, descriptor] = candidate.trim().split(/\s+/);
+        return [retryUrl(url), descriptor].filter(Boolean).join(' ');
+      }).join(', ');
+    }
+    image.src = retryUrl(image.src);
+  };
+  addEventListener('error', (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.src ||
+        new URL(image.currentSrc || image.src).origin !== location.origin ||
+        (attempts.get(image) || 0) >= 2 || pending.has(image)) return;
+    pending.add(image);
+    setTimeout(() => pending.has(image) && retry(image), attempts.has(image) ? 2000 : 600);
+  }, true);
+  addEventListener('online', () => pending.forEach(retry));
+})();
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$6"}}]]
+7:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b86b764b626f0b8c.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/ed0d5bfc759ff94c.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/825efa947c8fdea5.css","precedence":"next"}],["$","link","3",{"rel":"stylesheet","href":"/shanyao-portfolio/_next/static/css/b61ff13ff8de1adc.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"suppressHydrationWarning":true,"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Shanyao — Designer"}],["$","meta","1",{"name":"description","content":"Thoughtful design for useful things. Portfolio of Shanyao, an independent designer."}],["$","meta","2",{"property":"og:title","content":"Shanyao — Designer"}],["$","meta","3",{"property":"og:description","content":"Thoughtful design for useful things."}],["$","meta","4",{"property":"og:image","content":"https://shanyaogao.github.io/og.png"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:title","content":"Shanyao — Designer"}],["$","meta","8",{"name":"twitter:description","content":"Thoughtful design for useful things."}],["$","meta","9",{"name":"twitter:image","content":"https://shanyaogao.github.io/og.png"}],["$","link","10",{"rel":"shortcut icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","link","11",{"rel":"icon","href":"/shanyao-portfolio/favicon-rome.png"}],["$","$L13","12",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$6"}},"a":"$@15","u":"$@16","b":"FgBrPPIJU9bGQDtleOlho"}
+d:null
+6:300
+16:true
+6:C
+15:0
+8:"$undefined"
+5:"$undefined"
+14:"$undefined"
+e:"$undefined"
