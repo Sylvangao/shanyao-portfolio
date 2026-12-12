@@ -109,23 +109,7 @@ try {
   const rootSha = stageDocs(mirror, 'Deploy static portfolio to the account homepage');
 
   run('npm', ['run', 'build'], { env: legacyEnv });
-  run(
-    'npm',
-    [
-      'run',
-      'check:bilingual',
-      '--',
-      '--route',
-      '/',
-      '--route',
-      'work',
-      '--route',
-      'resume',
-      '--route',
-      'projects/hearing-health',
-    ],
-    { env: legacyEnv },
-  );
+  run('npm', ['run', 'check:bilingual'], { env: legacyEnv });
   run('npm', ['run', 'prepare:pages'], { env: legacyEnv });
   const legacySha = stageDocs(
     process.cwd(),

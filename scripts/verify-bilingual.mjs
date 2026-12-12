@@ -6,6 +6,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { verifyMobileNetwork } from './verify-mobile-network.mjs';
 
 const paths = [
   ['', 'Why me', '为什么是我'],
@@ -73,16 +74,26 @@ if (liveRoot) {
   );
 }
 const prefix = liveRoot?.pathname ?? `${process.env.PORTFOLIO_BASE_PATH ?? ''}/`;
+const imageFault = { enabled: false, responses: [] };
 const server = liveRoot
   ? null
   : createServer(async (req, res) => {
       try {
-        const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+        const url = new URL(req.url, 'http://localhost');
+        const path = decodeURIComponent(url.pathname);
         if (!path.startsWith(prefix)) throw new Error('Unexpected base path');
         const local = path.slice(prefix.length);
         const file = resolve(output, local + (path.endsWith('/') ? 'index.html' : ''));
         if (!file.startsWith(output + '/')) throw new Error('Unexpected path');
         const content = await readFile(file);
+        if (imageFault.enabled && /\/projects\/yunji\/s01-v2[.]png(?:-\d+w[.]webp)?$/.test(local)) {
+          const status = url.searchParams.has('image-retry') ? 200 : 503;
+          imageFault.responses.push(status);
+          if (status === 503) {
+            res.writeHead(503, { 'Cache-Control': 'no-store' }).end();
+            return;
+          }
+        }
         res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
         res.end(content);
       } catch {
@@ -2437,6 +2448,10 @@ try {
       context = 'Yanxuan in-page language and mobile chapter navigation';
       await verifyCaseLanguageSwitch('growth-experience', '#member-shop');
     }
+  }
+  if (!liveRoot && requestedRoutes.length === 0) {
+    context = 'cold-cache mobile network, image recovery and script failure';
+    await verifyMobileNetwork({ call, evaluate, root, imageFault });
   }
 } catch (error) {
   console.error(`Browser verification failed: ${context}`);

@@ -57,6 +57,16 @@ preview and browser verifier.
 
 - Edit English and Chinese copy together, including titles, chapter labels, captions, links, and dates. Keep one shared structure and the same source artwork in both languages.
 - After a build, run `npm run check:bilingual`. It opens every public route in both languages at desktop and mobile widths, compares section and media order, and checks that the language control keeps the current case and section. Set `CHROME_BIN` if Chrome or Chromium is not installed at its standard location.
+- Before pushing either Pages deployment, `npm run deploy` runs the full browser
+  suite for the root and compatible exports. It covers desktop and mobile
+  language switching, chapter navigation, focus, image zoom, and key animation
+  and cover playback behavior.
+- Full local runs also test the Yunji lead image in Chrome at 390 px and 3× DPR
+  with a cold cache, 4 Mbps download bandwidth, and 150 ms latency. The local
+  server returns HTTP 503 for the original responsive image request, then
+  serves the retry. A separate run blocks the application scripts and checks
+  that the heading and image still become visible. These checks run against
+  each export's own asset prefix.
 - For quick iteration after a build, run `npm run check:bilingual -- --route projects/hearing-health/`. Repeat `--route` to select multiple pages. Scoped runs check both languages and widths for those pages. Run the full suite for release and for the separate cover-hover, playback, and language-switch interaction checks.
 - To retry public verification after Pages has deployed, run `PORTFOLIO_URL=https://shanyaogao.github.io/ npm run check:bilingual`. Public verification checks pages and key images. Timing-sensitive interaction checks run on the local export before deployment.
 - A final editorial pass still needs to compare the meaning of both versions. The browser check compares structure and checks selected copy.
