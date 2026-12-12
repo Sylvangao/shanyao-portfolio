@@ -544,7 +544,7 @@
     display: none;
   }
 }
-.yunji-case [data-reveal-surface]:not([data-revealed='true']) {
+:where(html[data-reveal-boot]) .yunji-case [data-reveal-surface]:not([data-revealed='true']) {
   opacity: 0;
 }
 .yunji-case .yunji-index {

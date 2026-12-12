@@ -1,5 +1,6 @@
 'use client';
 
+import { imageSizes, responsiveImage } from '../responsive-image';
 import {
   IconArrowUpRight,
   IconCalendar,
@@ -224,6 +225,10 @@ export function HearingCaseStudy() {
             <div className="hearing-home-illustration">
               <img
                 src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/projects/hearing-health/home-research-art.webp`}
+                {...responsiveImage(
+                  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/projects/hearing-health/home-research-art.webp`,
+                  imageSizes.column,
+                )}
                 width="1174"
                 height="1948"
                 alt={copy([

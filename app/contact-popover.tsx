@@ -191,6 +191,8 @@ export function ContactPopover({
         >
           <img
             className="wechat-qr"
+            loading="lazy"
+            decoding="async"
             src={`${basePath}/profile/shanyao-wechat-qr.svg`}
             alt={zh ? '山药的微信二维码' : 'Shanyao’s WeChat QR code'}
           />

@@ -169,10 +169,10 @@ html[data-preview-theme='dark'] .project-tag {
     animation: none;
   }
 }
-[data-reveal-surface]:not([data-revealed='true']) {
+:where(html[data-reveal-boot]) [data-reveal-surface]:not([data-revealed='true']) {
   opacity: 0.001;
 }
-[data-reveal-media]:not([data-revealed='true']) {
+:where(html[data-reveal-boot]) [data-reveal-media]:not([data-revealed='true']) {
   opacity: 0.001;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -185,6 +185,7 @@ function YunjiDesignFoundations({ zh }: { zh: boolean }) {
           <OverlayScrollArea className="yunji-guidelines-scroll" aria-labelledby={id}>
             <img
               src={`${basePath}/projects/yunji/${file}`}
+              {...responsiveImage(`${basePath}/projects/yunji/${file}`, imageSizes.full)}
               width={width}
               height={height}
               alt={alt}
@@ -260,6 +261,10 @@ function ProjectMilestones({ zh }: { zh: boolean }) {
                 >
                   <img
                     src={`${basePath}/projects/yunji/${group.id}-${index + 1}.webp`}
+                    {...responsiveImage(
+                      `${basePath}/projects/yunji/${group.id}-${index + 1}.webp`,
+                      imageSizes.column,
+                    )}
                     alt={caption}
                     loading="lazy"
                     decoding="async"

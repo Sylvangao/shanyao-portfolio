@@ -1,3 +1,4 @@
+import { imageSizes, responsiveImage } from '../responsive-image';
 import type { LocalCopy } from './hearing-content';
 
 type Copy = (value: LocalCopy) => string;
@@ -91,6 +92,7 @@ export function HearingScreen({
       >
         <img
           src={source}
+          {...responsiveImage(source, imageSizes.column)}
           width={width}
           height={height}
           alt={copy(caption)}
@@ -138,6 +140,7 @@ export function HearingConceptScreen({
     >
       <img
         src={source}
+        {...responsiveImage(source, imageSizes.column)}
         width={width}
         height="901"
         style={imageCrop}

@@ -1,7 +1,7 @@
 /* Base typography, hero, contact controls and responsive layout. */
 @font-face {
   font-family: 'Google Sans';
-  src: url('../fonts/GoogleSans-Variable.ttf') format('truetype');
+  src: url('../fonts/GoogleSans-Variable.woff2') format('woff2');
   font-style: normal;
   font-weight: 100 900;
   font-display: block;
@@ -1359,14 +1359,20 @@ a {
   max-width: none;
   white-space: nowrap;
   animation: hero-title-in 400ms cubic-bezier(0.44, 0, 0.56, 1) var(--word-delay, 0ms) both;
+}
+:where(html[data-reveal-boot]) .focus-title .headline-word {
   animation-play-state: paused;
 }
 .intro-row {
   animation: hero-support-in 400ms ease-in-out 680ms both;
+}
+:where(html[data-reveal-boot]) .intro-row {
   animation-play-state: paused;
 }
 .hero-actions {
   animation: hero-actions-in 400ms ease-in-out 1080ms both;
+}
+:where(html[data-reveal-boot]) .hero-actions {
   animation-play-state: paused;
 }
 .fonts-ready .focus-title .headline-word {

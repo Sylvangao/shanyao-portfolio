@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { mediaStartup } from './media-startup';
 import { siteUrl } from './seo';
 
 const shareImage = new URL('og.png', siteUrl);
@@ -30,6 +31,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   // Browser extensions can add attributes to these two tags before React hydrates.
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: mediaStartup }} />
+      </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

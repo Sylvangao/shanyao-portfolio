@@ -20,6 +20,14 @@ const groups = [
     87,
   ],
   [/^projects\/hearing-health\/home-cover[.]webp$/, [700, 1400], 0, 87],
+  [
+    /^projects\/yunji\/(?:color-guidelines|font-guidelines-content|sharing-[0-9]+|launch-[0-9]+)[.]webp$/,
+    [780, 1200, 1800],
+    120 * 1024,
+    92,
+    true,
+  ],
+  [/^projects\/hearing-health\//, [640, 960], 60 * 1024, 92, true],
   [/^projects\/flyme-archive\//, [760, 1520], 48 * 1024, 87],
   [
     /^projects\/growth-experience\/(?:story-(?:discover|rank|collection|reader)|first-(?:university|courses|ebooks|live)|tier-(?:super|yanxuan|guest)|membership-(?:standard|super)-comparison|super-ads|store-v[12]-(?:home|feed))[.]webp$/,

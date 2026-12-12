@@ -331,6 +331,8 @@ main[lang='zh-CN'] .project-detail-hero h1 {
   line-height: 1.3;
   overflow-wrap: anywhere;
   animation: hero-support-in 360ms ease-in-out calc(1160ms + var(--tag-index, 0) * 100ms) both;
+}
+:where(html[data-reveal-boot]) .service-tags :is(li, .service-label) {
   animation-play-state: paused;
 }
 .service-tags :is(li, .service-label):nth-child(2) {

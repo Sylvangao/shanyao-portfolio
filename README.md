@@ -20,6 +20,14 @@ variants under `public/responsive/` plus a shared size manifest. Keep the
 full-resolution source for images that open in a separate tab. The static
 export validator checks every `srcset` link.
 
+- Keep the original screenshots for full-size links. Select responsive preview
+  sizes with `responsiveImage` and retain a full-resolution candidate for dense
+  screenshots when smaller variants would reduce legibility.
+- The startup script limits same-origin image retries to two. To verify a media
+  change, force the first image request to fail and check that it recovers.
+  Block the application JavaScript separately and confirm that the static
+  headings and lead images become visible.
+
 ## Publishing
 
 Commit source changes on `main` in `shanyaogao/shanyao-portfolio`, then run `npm run deploy`.
